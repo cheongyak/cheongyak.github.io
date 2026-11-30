@@ -59,7 +59,8 @@ def test_guides_cite_law_not_notices():
     assert "[별표 1] 가점제 적용기준" in sc and "더샵 분당하이스트" not in sc and "모집공고문 가점표" not in sc
     assert "[별표 2] 민영주택 청약 예치기준금액" in dp and "광명 시티프라디움" not in dp
     assert "<td>1,500</td><td>1,000</td><td>500</td>" in dp and "<td>15년 이상</td><td>32</td>" in sc and "<td>15년 이상</td><td>17</td>" in sc
-    assert "법령 시행 2026.6.15." in sc and "별표 개정 2024.12.18." in sc and "별표 개정 2023.5.10." in dp
+    # 2026-11-30: 규칙 개정(공포·시행 2026.11.24., 제1635호) — 별표 1 부양가족 기준 개정, 가점 표 숫자는 그대로
+    assert "법령 시행 2026.11.24." in sc and "별표 개정 2026.11.24." in sc and "별표 개정 2023.5.10." in dp
 
 
 def _article(no: str) -> str:
@@ -88,3 +89,21 @@ def test_law_inelig_facts_present():
     t53 = _article("53")
     assert "분양권등을 갖고 있거나" in t53 and "60세 이상의 직계존속(배우자의 직계존속을 포함한다)" in t53 and "제46조" in t53
     assert "한 차례에 한정하여" in _article("55")
+
+
+def test_dependents_rule_20261124():
+    """규칙 개정(제1635호, 2026.11.24. 공포·시행) — 별표 1 부양가족: 같이 거주 요건은 바로, 30세 이상 직계비속 3년·해외 체류 제외는 공포 1년 뒤부터.
+    화면·가이드 문구가 이 원문과 같은 내용을 말하는지 묶어 둔다 (원문: evidence/law/byeolpyo_1.txt·rule.xml, 2026-11-30 세션이 읽음)"""
+    sq = lambda s: re.sub(r"\s+", "", s)
+    b1 = sq((ROOT / "evidence/law/byeolpyo_1.txt").read_text(encoding="utf-8"))
+    assert sq("등재된 경우로서 같이 거주하는 세대원으로 한다") in b1
+    assert sq("3년 이상 계속하여 주택공급신청자 또는 그 배우자와 같은 세대별 주민등록표에 등재된 경우로서 같이 거주하는 경우에 부양가족으로 본다. 다만, 직계존속과") in b1
+    assert sq("30세 이상인 직계비속은 입주자모집공고일을 기준으로 최근 3년 이상 계속하여") in b1
+    assert sq("최근 3년의 기간 내에 90일을 초과하여 지속하여 해외에 체류한 경우에는 부양가족으로 보지 않는다") in b1
+    x = sq((ROOT / "evidence/law/rule.xml").read_text(encoding="utf-8"))
+    assert sq('별표 1 제1호나목3)의 개정규정 중 "3년 이상"의 개정부분 및 같은 목 4)의 개정규정은 공포 후 1년이 경과한 날부터 시행한다') in x
+    assert sq("시행일 전에 입주자 모집공고를 한 경우에는") in x and sq("같은 세대별주민등록표상에 등재되어 있는 경우로서 같이 거주하는 경우로 한정한다") in x
+    h = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+    assert h.count("2026.11.24. 규칙 개정으로 등본만 같이 두고 따로") == 3 and "만 30세 이상은 1년 이상 같은 등본" in h and "2027.11.24. 이후 공고부터는 만 30세 이상 자녀도 3년" in h
+    g = (ROOT / "tools/guides/dependents.json").read_text(encoding="utf-8")
+    assert "같이 거주하는 세대원" in g and "2027.11.24.부터 시행" in g and "부칙 제1조·제2조" in g
