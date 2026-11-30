@@ -1,8 +1,142 @@
 {
- "updated": "2026-11-30 06:10",
+ "updated": "2026-11-30 11:59",
  "source": "SH 인터넷청약시스템 공고 및 공지 > 주택임대 (서울주택도시개발공사)",
- "count": 17,
+ "count": 19,
  "notices": [
+  {
+   "id": "SH-313947",
+   "org": "SH",
+   "name": "NEW [청년형] 특화형 매입임대주택(금천구) 입주자 모집 공고(운영기관 : 한지붕 협동조합)",
+   "type": "청년 매입임대",
+   "youth": true,
+   "judge_type": true,
+   "region": "서울특별시",
+   "posted": "2026-11-30",
+   "close": "2026-12-01",
+   "status": null,
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?multi_itm_seq=2&seq=313947",
+   "url_mobile": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=313947",
+   "schedule": [
+    {
+     "complex": null,
+     "apply_start": "2026-11-30",
+     "apply_end": "2026-12-01",
+     "docs_target": null,
+     "winner": null,
+     "rank1": false,
+     "quote": "서류접수 26.11.30 ~26.12.01"
+    }
+   ],
+   "complexes": [],
+   "units": [],
+   "rents": [],
+   "terms": {
+    "sh": true,
+    "income_basis": "도시근로자 월평균소득",
+    "birth_bonus": "none",
+    "relaxed": false,
+    "homeless_relaxed": false,
+    "groups": [
+     {
+      "key": "청년",
+      "name": "청년(미혼)",
+      "age_min": 19,
+      "age_max": 39,
+      "homeless": "self",
+      "income_household": true,
+      "hh_home_scan": true,
+      "income_pct": {
+       "1": 120,
+       "2": 110,
+       "3+": 100
+      },
+      "asset_manwon": 34500,
+      "car_manwon": 4542
+     }
+    ],
+    "issues": []
+   },
+   "files": [
+    {
+     "kind": "PDF 공고문",
+     "name": "[한지붕협동조합]SH특화형 매입임대주택(청년) 입주자 모집 공고문_20261130.pdf",
+     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313947&fileSeq=1&fileTp=A"
+    }
+   ],
+   "notice_pdf": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313947&fileSeq=1&fileTp=A",
+   "notice_text": 24901,
+   "office": {
+    "place": null,
+    "tel": null
+   }
+  },
+  {
+   "id": "SH-313943",
+   "org": "SH",
+   "name": "NEW [청년형] 특화형 매입임대주택(구로구) 입주자 모집 공고(운영기관 : 사단법인 길가온복지회)",
+   "type": "청년 매입임대",
+   "youth": true,
+   "judge_type": true,
+   "region": "서울특별시",
+   "posted": "2026-11-30",
+   "close": "2026-12-07",
+   "status": null,
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?multi_itm_seq=2&seq=313943",
+   "url_mobile": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=313943",
+   "schedule": [
+    {
+     "complex": null,
+     "apply_start": "2026-11-30",
+     "apply_end": "2026-12-07",
+     "docs_target": null,
+     "winner": null,
+     "rank1": false,
+     "quote": "신청접수 2026.11.30 ~ 2026.12.07"
+    }
+   ],
+   "complexes": [],
+   "units": [],
+   "rents": [],
+   "terms": {
+    "sh": true,
+    "income_basis": "도시근로자 월평균소득",
+    "birth_bonus": "none",
+    "relaxed": false,
+    "homeless_relaxed": false,
+    "groups": [
+     {
+      "key": "청년",
+      "name": "청년(미혼)",
+      "age_min": 19,
+      "age_max": 39,
+      "homeless": "self",
+      "income_household": true,
+      "hh_home_scan": true,
+      "income_pct": {
+       "1": 120,
+       "2": 110,
+       "3+": 100
+      },
+      "asset_manwon": 34500,
+      "car_manwon": 4542
+     }
+    ],
+    "issues": []
+   },
+   "files": [
+    {
+     "kind": "PDF 공고문",
+     "name": "[사단법인 길가온복지회]SH특화형 매입임대주택(청년) 입주자 모집 공고문_20261130.pdf",
+     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313943&fileSeq=1&fileTp=A"
+    }
+   ],
+   "notice_pdf": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313943&fileSeq=1&fileTp=A",
+   "notice_text": 21850,
+   "office": {
+    "place": null,
+    "tel": null
+   }
+  },
   {
    "id": "SH-313843",
    "org": "SH",
