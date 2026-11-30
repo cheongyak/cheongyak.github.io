@@ -1194,6 +1194,30 @@ def rent_ai_ref(n: dict) -> str:
             + f'<ul class="doclist">{"".join(li)}</ul>')
 
 
+def rent_extra(n: dict, where: str) -> str:
+    """GH 보강 데이터(기능 gh_extra) — 세션이 공고문 원문을 읽어 옮기고 수집이 근거 문장·숫자를 원문과 대조해 통과시킨 것만 실려 있다. 판정에는 쓰지 않는다."""
+    x = n.get("extra") if feature("gh_extra") else None
+    out = []
+    for c in ((x or {}).get("sections") or []):
+        if (c.get("where") or "sum") != where:
+            continue
+        h = f"<h3>{e(c.get('title') or '')}</h3>"
+        t = c.get("table")
+        if t:
+            h += ('<div class="gwrap"><table class="gtbl"><tr>' + "".join(f"<th>{e(str(v))}</th>" for v in t.get("head") or []) + "</tr>"
+                  + "".join("<tr>" + "".join(f"<td>{e(str(v))}</td>" for v in r) + "</tr>" for r in t.get("rows") or []) + "</table></div>")
+            if t.get("sum"):
+                h += ps(f"합계 {t['sum']['total']:,}명 (" + ", ".join(f"{e(k)} {v:,}명" for k, v in (t["sum"].get("groups") or {}).items()) + ")")
+        if c.get("rows"):
+            h += '<ul class="doclist">' + "".join(f"<li><b>{e(r.get('k') or '')}</b>: {e(r.get('v') or '')}</li>" for r in c["rows"]) + "</ul>"
+        if c.get("note"):
+            h += f'<p class="small muted">{e(c["note"])}</p>'
+        out.append(h)
+    if not out:
+        return ""
+    return "".join(out) + f'<p class="small muted">출처: 모집공고문 — 청약패스가 공고문 원문을 직접 읽어 옮긴 내용이에요({e(str(x.get("verified_at") or ""))} 확인). 자격 판정에는 쓰지 않았고, 최종 기준은 공고문 원문이에요.</p>'
+
+
 def rent_check(org: str, n: dict, has_terms: bool) -> str:
     """신청 전에 공고문에서 확인할 것 — 기준을 지어내지 않고 확인 항목만 적는다."""
     if not feature("rental_rich"):
@@ -1281,6 +1305,8 @@ def short_range(a: str | None, b: str | None) -> str:
 def rental_page(org: str, n: dict):
     name, typ = n["name"], n.get("type") or "임대"
     sch = (n.get("schedule") or [{}])[0] if n.get("schedule") else {}
+    if feature("gh_extra") and any(x.get("extra") for x in n.get("schedule") or []):   # 순위별로 나뉜 접수(보강 데이터) → 전체 기간
+        sch = dict(sch, apply_start=min(x["apply_start"] for x in n["schedule"]), apply_end=max(x["apply_end"] for x in n["schedule"]))
     ap = rent_apply(sch)
     closed = bool(n.get("close")) and str(n["close"])[:10] < TODAY
     p1 = (f"<b>{e(name)}</b>{josa(name, '은', '는')} {e(n.get('region') or '')}에서 모집하는 {e(typ)} 공고예요({e(RENT_ORG[org][0])}). "
@@ -1351,6 +1377,12 @@ def rental_page(org: str, n: dict):
     ai = rent_ai_ref(n) if not gs else ""
     if ai:
         parts.append(sec("04", "공고문에서 읽은 자격 기준 (참고)", ai))
+    xs, xc = rent_extra(n, "sum"), rent_extra(n, "crit")   # 기능 gh_extra
+    if xs:
+        parts.append(sec("03", "접수 방법·모집 인원·임대 조건 (공고문)", xs))
+    if xc and not gs:
+        parts.append(sec("04", "신청 자격·순위·소득·자산 기준 (공고문)", xc))
+        ai = ai or xc
     parts.append(rent_check(org, n, bool(gs)))
     # 기능 rental_noindex (2026-11-27 운영자: 광고 심사 '가치 없는 콘텐츠' 방지): 계층별 소득·자산 기준을 읽지 못했고 AI 참고 내용도 없는 공고는 본문이 얇다 →
     #   검색엔진이 색인하지 않게 하고(링크는 따라가게) sitemap 에서 뺀다. 페이지는 그대로 둔다(목록·앱에서 들어올 수 있게)

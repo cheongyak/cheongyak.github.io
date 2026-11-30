@@ -53,6 +53,13 @@ KINDS = [
 strip = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
 
 
+def feature_on(name: str) -> bool:
+    try:
+        return json.loads((ROOT / "docs" / "config.json").read_text(encoding="utf-8")).get("features", {}).get(name) is not False
+    except Exception:
+        return True
+
+
 def kind_of(title: str) -> str:
     return next((k for p, k in KINDS if re.search(p, title)), "기타 임대")
 
@@ -170,6 +177,9 @@ def main() -> int:
                     else:
                         msg = f"PDF 아님(HTTP {p.status_code}, {len(p.content)}바이트)"
                 rec = notice_record(x, files, text)
+                if feature_on("gh_extra"):   # 세션이 공고문을 읽어 써 둔 보강 데이터(검사 통과분만) — app/gh_extra.py
+                    from app import gh_extra
+                    log.extend(gh_extra.apply(rec, text))
                 notices.append(rec)
                 log.append(f"[공고] {nid} {x['title'][:40]} · {rec['type']} · 첨부 {len(files)} · {msg} · 접수 "
                            + (f"{rec['schedule'][0]['apply_start']}~{rec['schedule'][0]['apply_end']}" if rec["schedule"] else "못 읽음"))
