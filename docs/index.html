@@ -6039,7 +6039,9 @@ const rDday = N => { const t = rKst(), st = (N.schedule || []).map(x => x.apply_
   if (S0 === '일정 확인') return ['일정 공고문 확인', ''];
   if (S0 === '접수 중') return e && e > t ? ['접수 중 · ~' + e.slice(5).replace('-', '.'), 'd-now'] : ['오늘 마감', 'd-now'];
   const n = st ? Math.round((new Date(st) - new Date(t)) / 864e5) : null;
-  return n == null ? ['접수 예정', ''] : ['D-' + n + ' · ' + st.slice(5).replace('-', '.'), n <= 3 ? 'd-soon' : n <= 7 ? 'd-week' : '']; };
+  /* 기능 rent_dday_range (2026-11-30 운영자 'D-day · 12.09~12.11 형태로'): 접수 예정 배지에 시작일만이 아니라 접수 기간 전체 */
+  const rng = st ? st.slice(5).replace('-', '.') + (on('rent_dday_range') && e && e > st ? '~' + e.slice(5).replace('-', '.') : '') : '';
+  return n == null ? ['접수 예정', ''] : ['D-' + n + ' · ' + rng, n <= 3 ? 'd-soon' : n <= 7 ? 'd-week' : '']; };
 const rPeriod = N => { const st = (N.schedule || []).filter(x => x.apply_start); if (!st.length) return N.close ? '마감 ' + N.close.slice(5).replace('-', '.') : '';
   const a = st.map(x => x.apply_start).sort()[0], b = st.map(x => x.apply_end).filter(Boolean).sort().slice(-1)[0]; return a.slice(5).replace('-', '.') + (b && b !== a ? '~' + b.slice(5).replace('-', '.') : ''); };
 const rIsYouth = N => N.youth === true || !!(N.terms && N.terms.groups && N.terms.groups.some(g => g.key === '청년' || g.key === '대학생')) || /청년|대학생/.test(N.name || '');
@@ -6279,7 +6281,7 @@ function vRDetail(){
     <div class="rows">${(N.schedule || []).map(s => `<div class="row small"><span>${esc(s.complex || '접수')}${s.rank1 ? ' (1순위)' : ''}</span><span>${esc((s.apply_start || '').slice(5).replace('-', '.'))}${s.apply_end && s.apply_end !== s.apply_start ? '~' + esc(s.apply_end.slice(5).replace('-', '.')) : ''}</span></div>${s.docs_target ? `<div class="row small muted"><span>서류 제출 대상 발표</span><span>${esc(s.docs_target.slice(5).replace('-', '.'))}</span></div>` : ''}${s.winner ? `<div class="row small muted"><span>당첨자 발표</span><span>${esc(s.winner)}</span></div>` : ''}`).join('') || '<span class="small muted">일정은 공고문 확인</span>'}</div>
     ${(N.units || []).length ? `<div class="rows" style="margin-top:4px">${N.units.map(u => `<div class="row small"><span>${esc(u.complex || '')} ${esc(u.type || '')}</span><span>${u.area ? '전용 ' + u.area + '㎡' : ''}${u.now_households != null ? (u.area ? ' · ' : '') + u.now_households + '세대' : ''}</span></div>`).join('')}</div>` : ''}
     ${rIsPVT(N) ? pvtMoney(N) : rIsSH(N) || rIsGH(N) ? `<p class="small" style="margin:4px 0 0">보증금·월 임대료와 주택 목록은 공고문을 확인하세요.</p>
-    <span class="small muted">접수 기간 · ${pdf}</span></section>` : `<h3 style="margin:6px 0 0;font-size:15px">보증금·월 임대료</h3>${lhRentTable(N)}
+    <span class="small muted">${(N.schedule || []).some(x => x.apply_start) ? '접수 기간 ' : '접수 기간 · 공고문 확인 '}${pdf}</span></section>` : `<h3 style="margin:6px 0 0;font-size:15px">보증금·월 임대료</h3>${lhRentTable(N)}
     <span class="small muted">${rIsLOC(N) ? `일정·단지·보증금·월세 출처: 국토교통부 마이홈포털 공공주택 모집공고(${esc(N.inst || '')})${N.myhome_url ? ` · <a href="${esc(N.myhome_url)}" target="_blank" rel="noopener">마이홈포털 공고</a>` : ''}.` : `일정·주택형 출처: LH 청약플러스 공고 · 보증금·월세 ${pdf} (임대조건 표).`} 계약 때 바뀔 수 있고 보증금과 월세는 서로 바꿀 수 있어요(전환). 임대조건은 당첨 뒤 내는 금액이고 신청 자격과는 따로예요.</span></section>`}`;
   const fold = (t, body) => body ? `<details class="rfold"><summary>${t}</summary>${body.replace(/^\s*<section class="card">(<h2[^>]*>[^<]*<\/h2>)?/, '<div class="rfold-in">').replace(/<\/section>\s*$/, '</div>')}</details>` : '';
   return secTop + secFlag + hero + secJudge.replace('<section class="card">', '<section class="card" id="rsec-elig">') + sumCard + fold('공고문 자격 기준 보기', secCrit.trim()) + fold('단지 정보', secCx.trim()) + secFoot;
