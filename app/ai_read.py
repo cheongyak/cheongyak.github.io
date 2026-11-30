@@ -67,7 +67,8 @@ SYSTEM = """당신은 한국토지주택공사(LH) 임대주택 입주자 모집
 
 
 def _ns(s: str) -> str:
-    return re.sub(r"\s+", "", s or "")
+    # \x00: pypdf 가 낱말 사이 빈칸을 \x00 으로 뽑는 SH 공고문(310258·314150) — 빈칸과 똑같이 지운다 (2026-12-01 아침 자동 고치기)
+    return re.sub(r"[\s\x00]+", "", s or "")
 
 
 def _nums(q: str) -> set[int]:

@@ -273,3 +273,14 @@ def test_sh_rental_attaches_reference_without_changing_terms(tmp_path, monkeypat
     monkeypatch.setattr(sh_rental, "feature_on", lambda k: k != "ai_read_sh")
     sh_rental.ai_note(off, SH_TEXT, log)
     assert "notice_ai" not in off                                                  # 스위치를 끄면 그 기능 이전과 같다
+
+
+def test_sh_hints_quote_matches_text_with_nul_spaces():
+    """SH-314150(자립준비청년 청년 매입임대, 2026.11.30.) 원문은 낱말 사이 빈칸이 \\x00 으로 뽑힘 — 빈칸으로 쓴 근거 문장도 원문과 같다고 본다"""
+    text = "■\x00\x00신청자격:\x00\x00자립준비청년\n공통\n공고일\x00현재(2026.\x0011.\x0030.)\x00무주택자(본인)로서\x00아래\x00가~나\x00항목\x00중\x00어느\x00하나에\x00해당하는\x00자\n"
+    ans = {"groups": [{"name": "자립준비청년", "homeless": "self",
+                       "homeless_quote": "공고일 현재(2026. 11. 30.) 무주택자(본인)로서 아래 가~나 항목 중 어느 하나에 해당하는 자"}]}
+    h, dropped = ai_read.sh_hints(ans, [text])
+    assert [g["name"] for g in h["groups"]] == ["자립준비청년"] and h["groups"][0]["items"][0]["k"] == "homeless", dropped
+    bad = {"groups": [{"name": "자립준비청년", "homeless": "self", "homeless_quote": "공고일 현재(2026. 11. 30.) 무주택세대구성원으로서 아래 가~나 항목 중"}]}
+    assert any("근거 문장이 원문에 없음" in x for x in ai_read.sh_hints(bad, [text])[1])   # 원문에 없는 문장은 여전히 버린다
