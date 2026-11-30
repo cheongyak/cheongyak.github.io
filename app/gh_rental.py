@@ -74,6 +74,7 @@ def files_in(chunk: str) -> list[dict]:
         seen.add(m.group(3))
         alt = re.search(r'alt="(?:GH\s)?(.*?)\s?-\s?다운로드"', m.group(4))
         name = html.unescape(alt.group(1)) if alt else strip(m.group(4))
+        name = re.sub(r"\s*\(\s*다운로드\s*\)\s*$", "", name).strip()   # 2026-11-30: 이름 끝에 ' (다운로드)' 가 붙는 글(GH-65397)은 '.pdf' 로 끝나지 않아 공고문을 못 읽었다
         out.append({"name": name, "url": f"{BOARD}?mode=download&articleNo={m.group(2)}&attachNo={m.group(3)}"})
     return out
 

@@ -30,3 +30,14 @@ def test_rows_and_filter():
 def test_files_in_alt_name():
     h = '<a href="?mode=download&amp;articleNo=1&amp;attachNo=2"> <img src="x.png" alt="GH 공고문.pdf - 다운로드"> </a>'
     assert files_in(h) == [{"name": "공고문.pdf", "url": "https://www.gh.or.kr/gh/announcement-of-salerental001.do?mode=download&articleNo=1&attachNo=2"}]
+
+
+def test_file_name_download_suffix_20261130():
+    """GH-65397: 첨부 이름이 '….pdf (다운로드)' 꼴이면 PDF 로 못 알아봐 공고문을 읽지 못했다"""
+    from app.gh_rental import files_in, pick_pdf
+    h = ('<a href="?mode=download&amp;articleNo=65397&amp;attachNo=83768">붙임1. (26.11.27.)청년매입임대 입주자 모집공고문_최종.pdf (다운로드)</a>'
+         '<a href="?mode=download&amp;articleNo=65397&amp;attachNo=83771">붙임4. 26년 2차 청년매입임대 입주자 모집 포스터_최종.pdf (다운로드)</a>')
+    fs = files_in(h)
+    assert fs[0]["name"].endswith("모집공고문_최종.pdf")
+    assert pick_pdf(fs)["url"].endswith("attachNo=83768")
+
