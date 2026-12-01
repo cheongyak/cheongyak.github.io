@@ -28,10 +28,7 @@ FILE_HINT = re.compile(r"\.(pdf|hwpx?|zip)\b|down|atch|file|첨부", re.I)
 NOTICE_HINT = re.compile(r"공고|모집|청년|행복주택|임대")
 # 공고 화면만으로 공고문 위치를 모를 때 더 받아 볼 주소 (조사가 끝나면 지움)
 EXTRA = [
-    ("auc-user.js", "https://auchome.auc.or.kr/js/user.js?ver=0.1"),      # 안양: '입주민 공고' = bbsManage('notice','list',true) 정의
-    ("auc-app.min.js", "https://auchome.auc.or.kr/js/app.min.js"),
-    ("auc-common.js", "https://auchome.auc.or.kr/resources/js/common.js"),
-    ("gbdc-home", "https://www.gbdc.co.kr/"),                              # 경북: 공고 글 주소가 404 — 목록 화면 구조
+    ("auc-notice_list", "https://auchome.auc.or.kr/jsp/guser/notice_list.jsp", "post"),   # 안양: bbsManage('notice','list') 가 받는 목록 틀 → notice_list() 정의
 ]
 A_TAG = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.I | re.S)
 ATTR = re.compile(r"""(href|onclick)\s*=\s*("([^"]*)"|'([^']*)')""", re.I)
@@ -88,9 +85,9 @@ def main() -> int:
                 print(f"[지방 공사 공고문 찾기] {N['id']} {N.get('inst')} {kind}: {r.get('status') or r.get('error')} · 첨부 같은 링크 {len(r.get('files', []))} · 공고 글 링크 {len(r.get('posts', []))}")
             out["notices"].append(rec)
         out["extra"] = []
-        for name, url in EXTRA:
+        for name, url, *how in EXTRA:
             try:
-                resp = c.get(url)
+                resp = c.post(url, headers={"X-Requested-With": "XMLHttpRequest", "Referer": url.split("/jsp/")[0] + "/"}) if how and how[0] == "post" else c.get(url)
                 (PAGES / f"extra-{name}.txt").write_text(resp.text[:MAX_SAVE], encoding="utf-8")
                 out["extra"].append({"name": name, "url": url, "status": resp.status_code, "bytes": len(resp.content)})
             except Exception as e:
