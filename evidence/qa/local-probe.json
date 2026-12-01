@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02 08:51",
+ "at": "2026-12-02 08:55",
  "notices": [
   {
    "id": "LOC-21629",
@@ -167,7 +167,7 @@
      "url": "https://www.gbdc.co.kr/boardview/boardview.do?seqId=0000003638&BBS_ID=4c9b3e75-2935-4bcd-96be-62fb07903949&IPDS_IDX=65ece228-0c1f-4cbb-b8d7-55dd68eb4405&BBS_TYPE=L&COLM1=notice&COLM1_CD=notice_02&COLM1_STATUS=&SEARCH_CONTITION=CPDS_SUBJECT_CONTENT&SEARCH_KEYWORD=&CURRENT_PAGE=1",
      "status": 404,
      "final_url": "https://www.gbdc.co.kr/boardview/boardview.do?seqId=0000003638&BBS_ID=4c9b3e75-2935-4bcd-96be-62fb07903949&IPDS_IDX=65ece228-0c1f-4cbb-b8d7-55dd68eb4405&BBS_TYPE=L&COLM1=notice&COLM1_CD=notice_02&COLM1_STATUS=&SEARCH_CONTITION=CPDS_SUBJECT_CONTENT&SEARCH_KEYWORD=&CURRENT_PAGE=1",
-     "bytes": 418,
+     "bytes": 422,
      "ctype": "text/html",
      "files": [],
      "posts": [],
@@ -190,7 +190,7 @@
      "url": "https://www.gbdc.co.kr/boardview/boardview.do?seqId=0000003638&BBS_ID=4c9b3e75-2935-4bcd-96be-62fb07903949&IPDS_IDX=11c991e5-1799-44a9-81bb-46ec039a129e&BBS_TYPE=L&COLM1=notice&COLM1_CD=notice_02&COLM1_STATUS=&SEARCH_CONTITION=CPDS_SUBJECT_CONTENT&SEARCH_KEYWORD=&CURRENT_PAGE=1",
      "status": 404,
      "final_url": "https://www.gbdc.co.kr/boardview/boardview.do?seqId=0000003638&BBS_ID=4c9b3e75-2935-4bcd-96be-62fb07903949&IPDS_IDX=11c991e5-1799-44a9-81bb-46ec039a129e&BBS_TYPE=L&COLM1=notice&COLM1_CD=notice_02&COLM1_STATUS=&SEARCH_CONTITION=CPDS_SUBJECT_CONTENT&SEARCH_KEYWORD=&CURRENT_PAGE=1",
-     "bytes": 418,
+     "bytes": 422,
      "ctype": "text/html",
      "files": [],
      "posts": [],
@@ -213,7 +213,7 @@
      "url": "https://www.gbdc.co.kr/boardview/boardview.do?seqId=0000003638&BBS_ID=4c9b3e75-2935-4bcd-96be-62fb07903949&IPDS_IDX=a909c7bf-c6d5-4501-9cb5-3e511fefee38&BBS_TYPE=L&COLM1=notice&COLM1_CD=notice_02&COLM1_STATUS=&SEARCH_CONTITION=CPDS_SUBJECT_CONTENT&SEARCH_KEYWORD=&CURRENT_PAGE=1",
      "status": 404,
      "final_url": "https://www.gbdc.co.kr/boardview/boardview.do?seqId=0000003638&BBS_ID=4c9b3e75-2935-4bcd-96be-62fb07903949&IPDS_IDX=a909c7bf-c6d5-4501-9cb5-3e511fefee38&BBS_TYPE=L&COLM1=notice&COLM1_CD=notice_02&COLM1_STATUS=&SEARCH_CONTITION=CPDS_SUBJECT_CONTENT&SEARCH_KEYWORD=&CURRENT_PAGE=1",
-     "bytes": 418,
+     "bytes": 422,
      "ctype": "text/html",
      "files": [],
      "posts": [],
@@ -222,12 +222,24 @@
    ]
   }
  ],
- "extra": [
+ "extra": [],
+ "pdfs": [
   {
-   "name": "auc-notice_view-281",
-   "url": "https://auchome.auc.or.kr/jsp/guser/notice_view.jsp",
+   "id": "LOC-21629",
+   "url": "https://auchome.auc.or.kr/jsp/admin/fileDownload.jsp",
    "status": 200,
-   "bytes": 4750
+   "bytes": 745472,
+   "ctype": "application/octet-stream;charset=utf-8",
+   "pdf": true,
+   "chars": 50358
+  },
+  {
+   "id": "LOC-21615",
+   "url": "https://www.gdco.co.kr/lib/fileDown3.php?filename=/file_upload/NOTI/1794273934_0.pdf&orgfilename=%EC%86%8D%EC%B4%88%EA%B5%AD%EB%AF%BC%EC%9E%84%EB%8C%80%20%EC%98%88%EB%B9%84%EC%9E%85%EC%A3%BC%EC%9E%90%20%EB%AA%A8%EC%A7%91%20%EC%95%88%EB%82%B4.pdf&intIdx=10661",
+   "status": 200,
+   "bytes": 85,
+   "ctype": "text/html; charset=utf-8",
+   "pdf": false
   }
  ]
 }
