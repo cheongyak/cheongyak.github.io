@@ -1,0 +1,36 @@
+name: 지방 공사 공고문 찾기 점검
+# 지방 공사 임대 공고(docs/local-rental.json)의 마이홈포털 상세 화면과 공급기관 공고 글에서 공고문(첨부파일) 링크를 찾아
+# evidence/qa/local-probe.json · evidence/qa/local-probe/ 에 남긴다 (tools/qa/local_notice_probe.py, 조사 단계, 2026-12-02).
+# 수집·화면과 따로 — 손으로 실행하거나 도구가 바뀔 때만.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/qa/local_notice_probe.py"
+      - ".github/workflows/local-probe.yml"
+permissions:
+  contents: write
+concurrency:
+  group: local-probe
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - run: python -m tools.qa.local_notice_probe
+        continue-on-error: true
+      - name: 저장
+        run: |
+          git config user.name "cheongyak-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add evidence/qa/local-probe.json evidence/qa/local-probe
+          git diff --cached --quiet || (git commit -m "지방 공사 공고문 찾기 점검 $(date +%Y-%m-%d)" && bash tools/qa/push_retry.sh)
