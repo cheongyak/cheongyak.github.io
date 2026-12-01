@@ -1,48 +1,53 @@
 {
- "at": "2026-12-01 20:10",
+ "at": "2026-12-02 06:32",
  "ok": true,
- "collect_run": "2026-12-01 · 공고 304건",
+ "collect_run": "2026-12-02 · 공고 279건",
  "banner": null,
  "flagged": {},
- "pending": [],
+ "pending": [
+  "임대 기관 거르기 화면",
+  "경고 범위 화면",
+  "임대 판정",
+  "임대 화면"
+ ],
  "coverage_missing": 0,
  "observe": [],
  "warnings": [],
  "freshness": [
   {
    "name": "분양",
-   "updated": "2026-12-01 07:39",
-   "hours": 12.5,
+   "updated": "2026-12-02 06:16",
+   "hours": 0.3,
    "stale": false
   },
   {
    "name": "LH 임대",
    "updated": "2026-12-01 19:10",
-   "hours": 1.0,
+   "hours": 11.4,
    "stale": false
   },
   {
    "name": "SH 임대",
-   "updated": "2026-12-01 19:14",
-   "hours": 0.9,
+   "updated": "2026-12-02 06:11",
+   "hours": 0.4,
    "stale": false
   },
   {
    "name": "GH 임대",
    "updated": "2026-12-01 19:15",
-   "hours": 0.9,
+   "hours": 11.3,
    "stale": false
   },
   {
    "name": "공공지원 민간임대",
    "updated": "2026-12-01 19:24",
-   "hours": 0.8,
+   "hours": 11.1,
    "stale": false
   },
   {
    "name": "LH 주거복지·신혼희망",
    "updated": "2026-12-01 19:15",
-   "hours": 0.9,
+   "hours": 11.3,
    "stale": false
   }
  ],
@@ -52,13 +57,18 @@
   "failed": []
  },
  "crosscheck": {
-  "summary": "[검증·공고문] 공고문 78건 대조 · 기준표 344줄 · 분양가 304/304 일치 · 불일치 공고 0건",
+  "summary": "[검증·공고문] 공고문 72건 대조 · 기준표 315줄 · 분양가 279/279 일치 · 불일치 공고 0건",
   "mismatches": []
  },
  "golden": {
   "mismatches": []
  },
- "qa_stale": [],
+ "qa_stale": [
+  "rent-org.json",
+  "verify-scope.json",
+  "lh-qa.json",
+  "lh-screen.json"
+ ],
  "qa": {
   "gate": true,
   "supply_type_fails": 0,
@@ -76,19 +86,19 @@
   "e2e_fails": 0,
   "past_chat_fails": 0,
   "lh_invariant_violations": 0,
-  "lh_judge_qa_fails": 0,
-  "lh_screen_fails": 0,
+  "lh_judge_qa_fails": null,
+  "lh_screen_fails": null,
   "lh_unread": 0,
   "lh_pdf_merged_wrong": 0,
   "pay_audit_bad": 0,
   "parse_moved_changes": 0,
   "coverage_missing": 0,
-  "verify_scope_fails": 0,
+  "verify_scope_fails": null,
   "pay_audit_read": "229/248",
   "lh_data_at": "2026-12-01 19:10",
-  "cross_rule_checks": 349514,
-  "market_at": "2026-12-01",
+  "cross_rule_checks": 337291,
+  "market_at": "2026-12-02",
   "supply_type_at": "2026-12-01",
-  "invariants_at": "2026-12-01"
+  "invariants_at": "2026-12-02"
  }
 }
