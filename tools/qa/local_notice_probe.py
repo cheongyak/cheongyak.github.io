@@ -27,8 +27,11 @@ MAX_SAVE = 400_000
 FILE_HINT = re.compile(r"\.(pdf|hwpx?|zip)\b|down|atch|file|첨부", re.I)
 NOTICE_HINT = re.compile(r"공고|모집|청년|행복주택|임대")
 # 공고 화면만으로 공고문 위치를 모를 때 더 받아 볼 주소 (조사가 끝나면 지움)
-EXTRA = [
-    ("auc-notice_view-281", "https://auchome.auc.or.kr/jsp/guser/notice_view.jsp", "post", {"Noticeid": "281"}),   # 안양: 목록 맨 위 '청년임대주택(행복주택) 예비입주자(…' — 첨부파일 받는 법
+EXTRA = []
+# 찾은 공고문을 내려받아 글로 (evidence/local/<id>.txt) — 안양 notice_view.jsp 의 file_download('209','466') = POST ../jsp/admin/fileDownload.jsp
+PDFS = [
+    ("LOC-21629", "https://auchome.auc.or.kr/jsp/admin/fileDownload.jsp", {"file_id": "209", "detail_file_id": "466"}),
+    ("LOC-21615", "https://www.gdco.co.kr/lib/fileDown3.php?filename=/file_upload/NOTI/1794273934_0.pdf&orgfilename=%EC%86%8D%EC%B4%88%EA%B5%AD%EB%AF%BC%EC%9E%84%EB%8C%80%20%EC%98%88%EB%B9%84%EC%9E%85%EC%A3%BC%EC%9E%90%20%EB%AA%A8%EC%A7%91%20%EC%95%88%EB%82%B4.pdf&intIdx=10661", None),
 ]
 A_TAG = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.I | re.S)
 ATTR = re.compile(r"""(href|onclick)\s*=\s*("([^"]*)"|'([^']*)')""", re.I)
@@ -93,6 +96,25 @@ def main() -> int:
             except Exception as e:
                 out["extra"].append({"name": name, "url": url, "error": f"{e.__class__.__name__}: {str(e)[:200]}"})
             print(f"[지방 공사 공고문 찾기] 더 받기 {name}: {out['extra'][-1].get('status') or out['extra'][-1].get('error')}")
+        out["pdfs"] = []
+        txt_dir = ROOT / "evidence" / "local"
+        txt_dir.mkdir(parents=True, exist_ok=True)
+        from app.notice_pdf import pdf_text, pdf_text_alt
+        for nid, url, form in PDFS:
+            rec = {"id": nid, "url": url}
+            try:
+                resp = c.post(url, data=form) if form else c.get(url)
+                rec.update(status=resp.status_code, bytes=len(resp.content), ctype=resp.headers.get("content-type", ""), pdf=resp.content[:4] == b"%PDF")
+                if rec["pdf"]:
+                    txt = pdf_text(resp.content)
+                    if len(txt or "") < 500:
+                        txt = pdf_text_alt(resp.content) or txt
+                    (txt_dir / f"{nid}.txt").write_text(txt or "", encoding="utf-8")
+                    rec["chars"] = len(txt or "")
+            except Exception as e:
+                rec["error"] = f"{e.__class__.__name__}: {str(e)[:200]}"
+            out["pdfs"].append(rec)
+            print(f"[지방 공사 공고문 찾기] 공고문 {nid}: {rec.get('status') or rec.get('error')} · PDF {rec.get('pdf')} · 글 {rec.get('chars')}자")
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 
