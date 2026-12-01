@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02 08:38",
+ "at": "2026-12-02 08:42",
  "notices": [
   {
    "id": "LOC-21629",
@@ -220,6 +220,32 @@
      "title": ""
     }
    ]
+  }
+ ],
+ "extra": [
+  {
+   "name": "auc-user.js",
+   "url": "https://auchome.auc.or.kr/js/user.js?ver=0.1",
+   "status": 200,
+   "bytes": 38479
+  },
+  {
+   "name": "auc-app.min.js",
+   "url": "https://auchome.auc.or.kr/js/app.min.js",
+   "status": 200,
+   "bytes": 15511
+  },
+  {
+   "name": "auc-common.js",
+   "url": "https://auchome.auc.or.kr/resources/js/common.js",
+   "status": 200,
+   "bytes": 2296
+  },
+  {
+   "name": "gbdc-home",
+   "url": "https://www.gbdc.co.kr/",
+   "status": 404,
+   "bytes": 398
   }
  ]
 }

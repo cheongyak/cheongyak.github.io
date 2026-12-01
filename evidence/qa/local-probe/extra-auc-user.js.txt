@@ -1,0 +1,844 @@
+
+function guserMain() {
+    location.href("/jsp/guserMain.jsp");
+}
+function logout() {
+    location.href("/jsp/gchklogout.jsp");
+}
+
+/**/
+function openWindow(){
+    var url = "https://apply.ansanuc.net/jsp/guserMain2.jsp";
+    window.open(url, "openWin");
+  
+}
+
+//콘텐츠페이지
+function infoManage(contents) {
+   
+   	document.getElementById('changeStyle').href = '/resources/css/sub.css';
+   	$("#container").attr("class", "respon");
+   	
+    $.ajax({
+        type: "post",
+        url : "/jsp/guser/info"+contents+".jsp",
+        dataType:'text',
+        success: function(data) {
+			whenSuccess(data)	//success 일때 WhenSuccess 호출		
+		},
+        error: whenError		//error 일때 whenError 호출
+        });
+    /**/
+}
+
+//게시판페이지
+function bbsManage(bbs, type, select) {
+    $.ajax({
+        type: "post",
+        url : "/jsp/guser/"+bbs+"_"+type+".jsp",
+        dataType:'text',
+        success: function(data) {
+			whenSuccess(data)
+			document.getElementById('changeStyle').href = '/resources/css/sub.css';
+   			$("#container").attr("class", "respon");
+			if(select)
+				notice_list('','01','','')
+		},	//success 일때 WhenSuccess 호출
+        error: whenError		//error 일때 whenError 호출
+        });
+    /**/
+}
+
+//청약서연습하기(지구선택)
+function gchklogin() {
+    /*$.ajax({
+        type: "post",
+        url : "/jsp/gchklogin.jsp",
+        dataType:'text',
+        success: whenSuccess,	//success 일때 WhenSuccess 호출
+        error: whenError		//error 일때 whenError 호출
+        });
+    */
+   document.location.href = "/jsp/gchklogin.jsp";
+
+} 
+
+var sappTy = "";
+//청약서연습하기(지구선택)
+function hp0200Manage2(strNum) {
+    //alert("청약 신청하기는 2월 중순부터 됩니다");
+    openWindow();
+
+    if(strNum=="" || strNum==null){strNum="1";}
+    opener.document.getElementById("appType").value="appCom";
+    sappTy = opener.document.getElementById("appType").value;
+    //*
+    $.ajax({
+        type: "post",
+        url : "/jsp/"+sappTy+"/hp0200_Manage.jsp",
+        data : "pagenum=" + strNum + "&applgubun=R",
+        dataType:'text',
+        success: whenPopSuccess,	//success 일때 WhenSuccess 호출
+        error: whenError		//error 일때 whenError 호출
+        });
+    /**/
+} 
+//청약서연습하기(지구선택)
+function hp0200Manage(strNum) {
+    openWindow();
+ 
+    if(strNum=="" || strNum==null){strNum="1";}
+    opener.document.getElementById("appType").value="guser";
+
+    sappTy = opener.document.getElementById("appType").value;
+    $.ajax({
+        type: "post",
+        url : "/jsp/"+sappTy+"/hp0200_Manage.jsp",
+        data : "pagenum=" + strNum,
+        success: whenPopSuccess,	//success 일때 WhenSuccess 호출
+        error: whenError		//error 일때 whenError 호출
+        });
+}
+//청약서연습하기(유형선택)
+function hp0210Manage(strNum) {
+    if(strNum=="" || strNum==null){strNum="1";}
+    $.ajax({
+        type: "post",
+        //url : "/jsp/guser/hp0210_Manage.jsp",
+        //url : "/jsp/appCom/hp0210_Manage.jsp",
+        url : "/jsp/"+sappTy+"/hp0210_Manage.jsp",
+        data : "pagenum=" + strNum,
+        dataType:'text',
+        success: whenSuccess,	//success 일때 WhenSuccess 호출
+        error: whenError		//error 일때 whenError 호출
+        });
+}
+//청약서연습하기(유형선택)
+//--hp0210Manage2('','"+s_notiid+"','"+s_notinm+"','"+s_areaid+"','"+s_areanm+"','"+s_housetypeid+"','"+s_housetypenm+"','"+s_housetypedetailid+"','"+s_housetypedetailnm+"','"+s_districtid+"','"+s_districtnm+"');
+function hp0210Manage2(strNum,strNotiid,strNotinm) {
+    if(strNum=="" || strNum==null){strNum="1";}
+    //alert("strNum="+strNum+"|strNotiid="+strNotiid);
+    $.ajax({
+        type: "post",
+        //url : "/jsp/guser/hp0210_Manage.jsp",
+        url : "/jsp/"+sappTy+"/hp0210_Manage.jsp",
+        data : "pagenum=" + strNum + "&Notiid=" + strNotiid + "&Notinm=" + strNotinm + "&applgubun=",
+        dataType:'text',
+        success: whenSuccess,	//success 일때 WhenSuccess 호출
+        error: whenError		//error 일때 whenError 호출
+        });
+}
+//청약서연습하기(공급구분선택)
+function hp0220Manage(strNum) {
+    if(strNum=="" || strNum==null){strNum="1";}
+    $.ajax({
+        type: "post",
+        //url : "/jsp/guser/hp0220_Manage.jsp",
+        url : "/jsp/"+sappTy+"/hp0220_Manage.jsp",
+        data : "pagenum=" + strNum,
+        dataType:'text',
+        success: whenSuccess,	//success 일때 WhenSuccess 호출
+        error: whenError		//error 일때 whenError 호출
+        });
+}
+//청약서연습하기(공급구분선택)--'"+s_notidate+"','"+s_houseequid+"'
+function hp0220Manage2(strNum,strNotiid,strNotinm,strDistrictnm,strNotidate,strHouseequid,strHousestdid,strHousestdnm,strHousetypenm, strHousetypedetailnm,strOldyn, strYoungyn, strSexyn, strhousesupid) {
+    //alert("hp0220Manage2>>>>>>>>>>>>>>>>>>>>" + strhousesupid + "/" + strOldyn + "/" + strYoungyn + "/" + strSexyn);
+    if(strNum=="" || strNum==null){strNum="1";}
+    //고령자 체크  SPL08
+    //청년 SPL03 SPL04 SPL12 SPL13   
+    if((strhousesupid=="SPL08" && strOldyn =="N" ) && sappTy != "guser"){
+        alert("만65세이상인 사람만 선택할 수 입니다." );
+        return false;
+    }else if( strhousesupid=="SPL03" || strhousesupid=="SPL04" ||strhousesupid=="SPL12"||strhousesupid=="SPL13" ) { 
+        if(strYoungyn  =="N" && sappTy != "guser"){
+            alert("만19세 ~만39세인 대상자만 선택할 수 입니다." );
+            return false;
+        }
+		//210809 수정사항 -> 여성만 선택 삭제
+		//else if(strSexyn  =="N"){
+        //    alert("만19세 ~만39세인 여성만 선택할 수 입니다." );
+        //    return false;
+        //}
+		else{
+                $.ajax({
+                    type: "post",
+                    //url : "/jsp/guser/hp0220_Manage.jsp",
+                    url : "/jsp/"+sappTy+"/hp0220_Manage.jsp",
+                    data : "pagenum=" + strNum + "&Notiid=" + strNotiid + "&Notinm=" + strNotinm + "&Districtnm=" + strDistrictnm + "&Notidate=" + strNotidate + "&Houseequid=" + strHouseequid + "&Housestdid=" + strHousestdid + "&Housestdnm=" + strHousestdnm + "&Housetypenm=" + strHousetypenm + "&Housetypedetailnm=" + strHousetypedetailnm,
+                    dataType:'text',
+                    success: whenSuccess,	//success 일때 WhenSuccess 호출
+                    error: whenError		//error 일때 whenError 호출
+                    });
+        }
+    }else{
+        $.ajax({
+            type: "post",
+            //url : "/jsp/guser/hp0220_Manage.jsp",
+            url : "/jsp/"+sappTy+"/hp0220_Manage.jsp",
+            data : "pagenum=" + strNum + "&Notiid=" + strNotiid + "&Notinm=" + strNotinm + "&Districtnm=" + strDistrictnm + "&Notidate=" + strNotidate + "&Houseequid=" + strHouseequid + "&Housestdid=" + strHousestdid + "&Housestdnm=" + strHousestdnm + "&Housetypenm=" + strHousetypenm + "&Housetypedetailnm=" + strHousetypedetailnm,
+            dataType:'text',
+            success: whenSuccess,	//success 일때 WhenSuccess 호출
+            error: whenError		//error 일때 whenError 호출
+            });
+    }
+        $.ajax({
+            type: "post",
+            //url : "/jsp/guser/hp0220_Manage.jsp",
+            url : "/jsp/"+sappTy+"/hp0220_Manage.jsp",
+            data : "pagenum=" + strNum + "&Notiid=" + strNotiid + "&Notinm=" + strNotinm + "&Districtnm=" + strDistrictnm + "&Notidate=" + strNotidate + "&Houseequid=" + strHouseequid + "&Housestdid=" + strHousestdid + "&Housestdnm=" + strHousestdnm + "&Housetypenm=" + strHousetypenm + "&Housetypedetailnm=" + strHousetypedetailnm,
+            dataType:'text',
+            success: whenSuccess,	//success 일때 WhenSuccess 호출
+            error: whenError		//error 일때 whenError 호출
+            });
+    
+}
+//청약서연습하기(공급구분선택)
+function hp0220Manage3(strNum,strNotiid,strHousestdid,strHousestddetailid) {
+    var urls;
+    
+    //alert("1111111111111111111");
+    //alert("strNum="+strNum+",strNotiid="+strNotiid+",strHousestdid="+strHousestdid+",strHousestddetailid="+strHousestddetailid);
+    if(strNum=="" || strNum==null){strNum="1";}
+    //urls = "/jsp/guser/hp0222_Manage.jsp?pagenum=" + strNum + "&Notiid=" + strNotiid + "&Housestdid=" + strHousestdid+"&Housestddetailid="+strHousestddetailid;
+    urls = "/jsp/"+sappTy+"/hp0222_Manage.jsp?pagenum=" + strNum + "&Notiid=" + strNotiid + "&Housestdid=" + strHousestdid+"&Housestddetailid="+strHousestddetailid;
+    $('#ifrIDX01').attr('src', urls);
+}
+//청약서연습하기(공급구분선택)
+//'"+iPageNum+"','"+sNotiid+"','"+sHousestdid+"','" + s_housestddetailid + "','" +s_housestdsubid+ "'
+function hp0222Manage(strNum,strNotiid,strHousestdid,strHousestddetailid,strHousestdsubid,strHousestdsubnm) {
+    //var urls;
+    //alert("1111111111111111111");
+    //alert("strNum="+strNum+",strNotiid="+strNotiid+",strHousestdid="+strHousestdid+",strHousestddetailid="+strHousestddetailid);
+    //if(strNum=="" || strNum==null){strNum="1";}
+    //urls = "jsp/admin/hp0222_Manage.jsp?pagenum=" + strNum + "&Notiid=" + strNotiid + "&Housestdid=" + strHousestdid+"&Housestddetailid="+strHousestddetailid;
+    //$('#ifrIDX01').attr('src', urls);
+    //alert("strHousestdsubnm = "+strHousestdsubnm);
+    
+    $('#DivTable001').show();
+    $('#TdidTitle').html($('#DivTitle001').html()+"&nbsp;&nbsp;"+strHousestdsubnm);
+    $('#TdidTitle2').html($('#DivTitle001').html()+"&nbsp;&nbsp;"+strHousestdsubnm);
+    
+    
+}
+//청약서연습하기(청약서제출)
+function hp0230Manage(strNum) {
+    if(strNum=="" || strNum==null){strNum="1";}
+    $.ajax({
+        type: "post",
+        //url : "/jsp/guser/hp0230_Manage.jsp",
+        url : "/jsp/"+sappTy+"/hp0230_Manage.jsp",
+        data : "pagenum=" + strNum,
+        dataType:'text',
+        success: whenSuccess,	//success 일때 WhenSuccess 호출
+        error: whenError		//error 일때 whenError 호출
+        });
+}
+//청약서연습하기(청약서제출)
+function hp0230Manage2(strNum,strNotiid,strNotinm,strDistrictnm,strNotidate,strHouseequid,strHousestdid,strHousestdnm,strHousetypenm,strHousetypedetailnm) {
+    if(strNum=="" || strNum==null){strNum="1";}
+    //'1','"+sNotiid+"','"+sNotinm+"','"+sNotidate+"','"+sHousestdid+"','"+sHousetypenm+"','"+sHousetypedetailnm+"'
+    var radioId1 = $('input[name="Optyn001"]:checked').val();
+    var radioId2 = $('input[name="Optyn002"]:checked').val();
+    var radioId3 = $('input[name="Optyn003"]:checked').val();
+    var radioId4 = $('input[name="Optyn004"]:checked').val();
+    var radioId5 = $('input[name="Optyn005"]:checked').val();
+    var radioId6 = $('input[name="Optyn006"]:checked').val();
+    
+    var radioId7 = $('input[name="OptHouseSubId"]:checked').val();
+    var radioId71 = $("label[for='"+radioId7+"']").text();
+    var radioId8 = $('input[name="OptHousestdsubid"]:checked').val();
+    var radioId81 = $("label[for='"+radioId8+"']").text();
+    
+
+    /*
+    alert("Optyn001 = "+radioId1+"\n"+"Optyn002 = "+radioId2+"\n"+"Optyn003 = "+radioId3+"\n"+"Optyn004 = "+radioId4+"\n"+"Optyn005 = "+radioId5+"\n"+"Optyn006 = "+radioId6+"\n"+"OptHouseSubId = "+radioId7+"\n"+"OptHousestdsubid = "+radioId8);
+    alert(
+        "pagenum = "+strNum+"\n"
+        +"Notiid = "+strNotiid+"\n"
+        +"Notinm = "+strNotinm+"\n"
+        +"Districtnm = "+strDistrictnm+"\n"
+        +"Notidate = "+strNotidate+"\n"
+        +"Housestdid = "+strHousestdid+"\n"
+        +"Housestdnm = "+strHousetypenm+"\n"
+        +"Housetypedetailnm = "+strHousetypedetailnm+"\n"
+        +"radioId71 = "+radioId71+"\n"
+        +"radioId81 = "+radioId81
+        );
+    /**/
+    //*
+    $.ajax({
+        type: "post",
+        //url : "/jsp/guser/hp0230_Manage.jsp",
+        url : "/jsp/"+sappTy+"/hp0230_Manage.jsp",
+        data : "pagenum=" + strNum 
+            + "&Notiid=" + strNotiid
+            + "&Notinm=" + strNotinm
+            + "&Districtnm=" + strDistrictnm
+            + "&Notidate=" + strNotidate
+            + "&Houseequid=" + strHouseequid
+            + "&Housestdid=" + strHousestdid
+            + "&Housestdnm=" + strHousestdnm
+            + "&Housetypenm=" + strHousetypenm
+            + "&Housetypedetailnm=" + strHousetypedetailnm
+            + "&Optyn001=" + radioId1
+            + "&Optyn002=" + radioId2
+            + "&Optyn003=" + radioId3
+            + "&Optyn004=" + radioId4
+            + "&Optyn005=" + radioId5
+            + "&Optyn006=" + radioId6
+            + "&OptHouseSubId=" + radioId7
+            + "&OptHousestdsubid=" + radioId8
+            + "&Optyn0071=" + radioId71
+            + "&Optyn0081=" + radioId81
+            ,
+        dataType:'text',
+        success: whenSuccess,	//success 일때 WhenSuccess 호출
+        error: whenError		//error 일때 whenError 호출
+        });
+    /**/
+}
+
+//청약서연습하기(청약서제출)
+function hp0240Manage(strNum,strNotiid,strNotinm,strDistrictnm,strNotidate,strHouseequid,strHousestdid,strHousestdnm,strHousetypenm,strHousetypedetailnm) {
+    if(strNum=="" || strNum==null){strNum="1";}
+    $.ajax({
+        type: "post",
+        //url : "/jsp/guser/hp0240_Manage.jsp",
+        url : "/jsp/"+sappTy+"/hp0240_Manage.jsp",
+        data : "pagenum=" + strNum 
+        + "&Notiid=" + strNotiid
+        + "&Notinm=" + strNotinm
+        + "&Districtnm=" + strDistrictnm
+        + "&Notidate=" + strNotidate
+        + "&Houseequid=" + strHouseequid
+        + "&Housestdid=" + strHousestdid
+        + "&Housestdnm=" + strHousestdnm
+        + "&Housetypenm=" + strHousetypenm
+        + "&Housetypedetailnm=" + strHousetypedetailnm
+        ,
+        dataType:'text',
+        success: whenSuccess,	//success 일때 WhenSuccess 호출
+        error: whenError		//error 일때 whenError 호출
+        });
+}
+
+//청약신청내역
+function hp1100Manage(strNum, sBirthymd, sJuminno, sCerthpno) {
+    //alert("청약신청 내역은 2월 중순부터 됩니다");
+    document.getElementById("appType").value="guser";
+    
+    if(strNum=="" || strNum==null){strNum="1";}
+    if(sBirthymd=="" || sBirthymd==null){sBirthymd="";}
+    if(sJuminno=="" || sJuminno==null){sJuminno="";}
+    if(sCerthpno=="" || sCerthpno==null){sCerthpno="";}
+    $.ajax({
+        type: "post",
+        //url : "/jsp/guser/hp1100_Manage.jsp",
+        url : "/jsp/guser/hp1100_Manage.jsp",
+        data : "pagenum=" + strNum + "&Birthymd=" + sBirthymd+ "&Juminno=" + sJuminno+"&Certhpno="+sCerthpno,
+        dataType:'text',
+        success: whenSuccess,	//success 일때 WhenSuccess 호출
+        error: whenError		//error 일때 whenError 호출
+        });
+    /**/
+}
+//당첨/낙찰자조회
+function hp1110Manage(strNum, sBirthymd, sJuminno, sCerthpno, sHousetypeid, sNotinm) {
+    //alert("청약신청 내역은 2월 중순부터 됩니다");
+    document.getElementById("appType").value="guser";
+    
+    if(strNum=="" || strNum==null){strNum="1";}
+    if(sBirthymd=="" || sBirthymd==null){sBirthymd="";}
+    if(sJuminno=="" || sJuminno==null){sJuminno="";}
+    if(sCerthpno=="" || sCerthpno==null){sCerthpno="";}
+    if(sHousetypeid=="" || sHousetypeid==null){sHousetypeid="%";}
+    if(sNotinm=="" || sNotinm==null){sNotinm="%";}
+    $.ajax({
+        type: "post",
+        //url : "/jsp/guser/hp1110_Manage.jsp",
+        url : "/jsp/guser/hp1110_Manage.jsp",
+        data : "pagenum=" + strNum + "&Birthymd=" + sBirthymd+ "&Juminno=" + sJuminno+"&Certhpno="+sCerthpno +"&Housetypeid="+sHousetypeid +"&Notinm="+sNotinm,
+        dataType:'text',
+        success: whenSuccess,	//success 일때 WhenSuccess 호출
+        error: whenError		//error 일때 whenError 호출
+        });
+    /**/
+}
+
+//공지사항
+function hp2400Manage() {
+    document.getElementById("appType").value="guser";
+    //*
+    $.ajax({
+        type: "post",
+        //url : "/jsp/guser/hp2100_Manage.jsp",
+        url : "/jsp/guser/hp2400_Manage.jsp",
+        dataType:'text',
+        success: whenSuccess,	//success 일때 WhenSuccess 호출
+        error: whenError		//error 일때 whenError 호출
+        });
+    /**/
+}
+//사전준비사항
+function hp2100Manage() {
+    //alert("청약 연습하기는 2월 중순부터 됩니다");
+    document.getElementById("appType").value="guser";
+    //*
+    $.ajax({
+        type: "post",
+        //url : "/jsp/guser/hp2100_Manage.jsp",
+        url : "/jsp/guser/hp2100_Manage.jsp",
+        dataType:'text',
+        success: whenSuccess,	//success 일때 WhenSuccess 호출
+        error: whenError		//error 일때 whenError 호출
+        });
+    /**/
+}
+
+//인터넷 청약신청 절차
+function hp2200Manage() {
+    document.getElementById("appType").value="guser";
+    $.ajax({
+        type: "post",
+        //url : "/jsp/guser/hp2200_Manage.jsp",
+        url : "/jsp/guser/hp2200_Manage.jsp",
+        dataType:'text',
+        success: whenSuccess,	//success 일때 WhenSuccess 호출
+        error: whenError		//error 일때 whenError 호출
+        });
+}
+
+//연습하기
+function hp2300Manage() {
+    openWindow();
+
+    opener.document.getElementById("appType").value="guser";
+    $.ajax({
+    type: "post",
+    //url : "/jsp/guser/hp2300_Manage.jsp",
+    url : "/jsp/"+sappTy+"/hp2300_Manage.jsp",
+    dataType:'text',
+    success: whenPopSuccess,	//success 일때 WhenSuccess 호출
+    error: whenError		//error 일때 whenError 호출
+        });
+}
+
+//연습하기
+/*
+function gchklogin() {
+    $.ajax({
+    type: "post",
+    url : "/jsp/gchklogin.jsp",
+    dataType:'text',
+    success: whenSuccess,	//success 일때 WhenSuccess 호출
+    error: whenError		//error 일때 whenError 호출
+        });
+}*/
+
+function whenSuccess(resdata){
+    $("#container").html(resdata);
+    //console.log(resdata); 
+}
+
+function whenPopSuccess(resdata){
+    $(opener.document).find("#main-page").html(resdata);
+    //console.log(resdata); 
+}
+
+function whenError(request, status, error){
+    alert("code:" + request.status + "\n" +"message:"+request.reponseText+"\n"+"error:"+error);
+}
+
+
+
+function sample6_execDaumPostcode() {
+    new daum.Postcode({
+        oncomplete: function(data) {
+            // 팝업에서 검색결과 항목을 클릭했을때 실행할 코드를 작성하는 부분.
+
+            // 각 주소의 노출 규칙에 따라 주소를 조합한다.
+            // 내려오는 변수가 값이 없는 경우엔 공백('')값을 가지므로, 이를 참고하여 분기 한다.
+            var addr = ''; // 주소 변수
+            var extraAddr = ''; // 참고항목 변수
+
+            //사용자가 선택한 주소 타입에 따라 해당 주소 값을 가져온다.
+            if (data.userSelectedType === 'R') { // 사용자가 도로명 주소를 선택했을 경우
+                addr = data.roadAddress;
+            } else { // 사용자가 지번 주소를 선택했을 경우(J)
+                addr = data.jibunAddress;
+            }
+
+            // 사용자가 선택한 주소가 도로명 타입일때 참고항목을 조합한다.
+            if(data.userSelectedType === 'R'){
+                // 법정동명이 있을 경우 추가한다. (법정리는 제외)
+                // 법정동의 경우 마지막 문자가 "동/로/가"로 끝난다.
+                if(data.bname !== '' && /[동|로|가]$/g.test(data.bname)){
+                    extraAddr += data.bname;
+                }
+                // 건물명이 있고, 공동주택일 경우 추가한다.
+                if(data.buildingName !== '' && data.apartment === 'Y'){
+                    extraAddr += (extraAddr !== '' ? ', ' + data.buildingName : data.buildingName);
+                }
+                // 표시할 참고항목이 있을 경우, 괄호까지 추가한 최종 문자열을 만든다.
+                if(extraAddr !== ''){
+                    extraAddr = ' (' + extraAddr + ')';
+                }
+                // 조합된 참고항목을 해당 필드에 넣는다.
+               document.getElementById("sample6_extraAddress").value = extraAddr;
+            
+            } else {
+                document.getElementById("sample6_extraAddress").value = '';
+            }
+
+            // 우편번호와 주소 정보를 해당 필드에 넣는다.
+            document.getElementById('sample6_postcode').value = data.zonecode;
+            document.getElementById("sample6_address").value = addr;
+            // 커서를 상세주소 필드로 이동한다.
+            document.getElementById("sample6_detailAddress").focus();
+        }
+    }).open();
+}
+
+function sample6_execDaumPostcode2() {
+    new daum.Postcode({
+        oncomplete: function(data) {
+            // 팝업에서 검색결과 항목을 클릭했을때 실행할 코드를 작성하는 부분.
+
+            // 각 주소의 노출 규칙에 따라 주소를 조합한다.
+            // 내려오는 변수가 값이 없는 경우엔 공백('')값을 가지므로, 이를 참고하여 분기 한다.
+            var addr = ''; // 주소 변수
+            var extraAddr = ''; // 참고항목 변수
+
+            //사용자가 선택한 주소 타입에 따라 해당 주소 값을 가져온다.
+            if (data.userSelectedType === 'R') { // 사용자가 도로명 주소를 선택했을 경우
+                addr = data.roadAddress;
+            } else { // 사용자가 지번 주소를 선택했을 경우(J)
+                addr = data.jibunAddress;
+            }
+
+            // 사용자가 선택한 주소가 도로명 타입일때 참고항목을 조합한다.
+            if(data.userSelectedType === 'R'){
+                // 법정동명이 있을 경우 추가한다. (법정리는 제외)
+                // 법정동의 경우 마지막 문자가 "동/로/가"로 끝난다.
+                if(data.bname !== '' && /[동|로|가]$/g.test(data.bname)){
+                    extraAddr += data.bname;
+                }
+                // 건물명이 있고, 공동주택일 경우 추가한다.
+                if(data.buildingName !== '' && data.apartment === 'Y'){
+                    extraAddr += (extraAddr !== '' ? ', ' + data.buildingName : data.buildingName);
+                }
+                // 표시할 참고항목이 있을 경우, 괄호까지 추가한 최종 문자열을 만든다.
+                if(extraAddr !== ''){
+                    extraAddr = ' (' + extraAddr + ')';
+                }
+                // 조합된 참고항목을 해당 필드에 넣는다.
+                document.getElementById("sample6_extraAddress2").value = extraAddr;
+            
+            } else {
+                document.getElementById("sample6_extraAddress2").value = '';
+            }
+
+            // 우편번호와 주소 정보를 해당 필드에 넣는다.
+            document.getElementById('sample6_postcode2').value = data.zonecode;
+            document.getElementById("sample6_address2").value = addr;
+            // 커서를 상세주소 필드로 이동한다.
+            document.getElementById("sample6_detailAddress2").focus();
+        }
+    }).open();
+}
+
+function sample6_execDaumPostcode3() {
+    new daum.Postcode({
+        oncomplete: function(data) {
+            // 팝업에서 검색결과 항목을 클릭했을때 실행할 코드를 작성하는 부분.
+
+            // 각 주소의 노출 규칙에 따라 주소를 조합한다.
+            // 내려오는 변수가 값이 없는 경우엔 공백('')값을 가지므로, 이를 참고하여 분기 한다.
+            var addr = ''; // 주소 변수
+            var extraAddr = ''; // 참고항목 변수
+
+            //사용자가 선택한 주소 타입에 따라 해당 주소 값을 가져온다.
+            if (data.userSelectedType === 'R') { // 사용자가 도로명 주소를 선택했을 경우
+                addr = data.roadAddress;
+            } else { // 사용자가 지번 주소를 선택했을 경우(J)
+                addr = data.jibunAddress;
+            }
+
+            // 사용자가 선택한 주소가 도로명 타입일때 참고항목을 조합한다.
+            if(data.userSelectedType === 'R'){
+                // 법정동명이 있을 경우 추가한다. (법정리는 제외)
+                // 법정동의 경우 마지막 문자가 "동/로/가"로 끝난다.
+                if(data.bname !== '' && /[동|로|가]$/g.test(data.bname)){
+                    extraAddr += data.bname;
+                }
+                // 건물명이 있고, 공동주택일 경우 추가한다.
+                if(data.buildingName !== '' && data.apartment === 'Y'){
+                    extraAddr += (extraAddr !== '' ? ', ' + data.buildingName : data.buildingName);
+                }
+                // 표시할 참고항목이 있을 경우, 괄호까지 추가한 최종 문자열을 만든다.
+                if(extraAddr !== ''){
+                    extraAddr = ' (' + extraAddr + ')';
+                }
+                // 조합된 참고항목을 해당 필드에 넣는다.
+                document.getElementById("sample6_extraAddress3").value = extraAddr;
+            
+            } else {
+                document.getElementById("sample6_extraAddress3").value = '';
+            }
+
+            // 우편번호와 주소 정보를 해당 필드에 넣는다.
+            document.getElementById('sample6_postcode3').value = data.zonecode;
+            document.getElementById("sample6_address3").value = addr;
+            // 커서를 상세주소 필드로 이동한다.
+            document.getElementById("sample6_detailAddress3").focus();
+        }
+    }).open();
+}
+function sample6_execDaumPostcode3_2() {
+    new daum.Postcode({
+        oncomplete: function(data) {
+            // 팝업에서 검색결과 항목을 클릭했을때 실행할 코드를 작성하는 부분.
+            // 각 주소의 노출 규칙에 따라 주소를 조합한다.
+            // 내려오는 변수가 값이 없는 경우엔 공백('')값을 가지므로, 이를 참고하여 분기 한다.
+            var addr = ''; // 주소 변수
+            var extraAddr = ''; // 참고항목 변수
+
+            //사용자가 선택한 주소 타입에 따라 해당 주소 값을 가져온다.
+            if (data.userSelectedType === 'R') { // 사용자가 도로명 주소를 선택했을 경우
+                addr = data.roadAddress;
+            } else { // 사용자가 지번 주소를 선택했을 경우(J)
+                addr = data.jibunAddress;
+            }
+
+            // 사용자가 선택한 주소가 도로명 타입일때 참고항목을 조합한다.
+            if(data.userSelectedType === 'R'){
+                // 법정동명이 있을 경우 추가한다. (법정리는 제외)
+                // 법정동의 경우 마지막 문자가 "동/로/가"로 끝난다.
+                if(data.bname !== '' && /[동|로|가]$/g.test(data.bname)){
+                    extraAddr += data.bname;
+                }
+                // 건물명이 있고, 공동주택일 경우 추가한다.
+                if(data.buildingName !== '' && data.apartment === 'Y'){
+                    extraAddr += (extraAddr !== '' ? ', ' + data.buildingName : data.buildingName);
+                }
+                // 표시할 참고항목이 있을 경우, 괄호까지 추가한 최종 문자열을 만든다.
+                if(extraAddr !== ''){
+                    extraAddr = ' (' + extraAddr + ')';
+                }
+                // 조합된 참고항목을 해당 필드에 넣는다.
+                document.getElementById("sample6_extraAddress3_2").value = extraAddr;
+            
+            } else {
+                document.getElementById("sample6_extraAddress3_2").value = '';
+            }
+
+            // 우편번호와 주소 정보를 해당 필드에 넣는다.
+            document.getElementById('sample6_postcode3_2').value = data.zonecode;
+            document.getElementById("sample6_address3_2").value = addr;
+            // 커서를 상세주소 필드로 이동한다.
+            document.getElementById("sample6_detailAddress3_2").focus();
+        }
+    }).open();
+}
+function sample6_execDaumPostcode3_3() {
+    new daum.Postcode({
+        oncomplete: function(data) {
+            // 팝업에서 검색결과 항목을 클릭했을때 실행할 코드를 작성하는 부분.
+            // 각 주소의 노출 규칙에 따라 주소를 조합한다.
+            // 내려오는 변수가 값이 없는 경우엔 공백('')값을 가지므로, 이를 참고하여 분기 한다.
+            var addr = ''; // 주소 변수
+            var extraAddr = ''; // 참고항목 변수
+
+            //사용자가 선택한 주소 타입에 따라 해당 주소 값을 가져온다.
+            if (data.userSelectedType === 'R') { // 사용자가 도로명 주소를 선택했을 경우
+                addr = data.roadAddress;
+            } else { // 사용자가 지번 주소를 선택했을 경우(J)
+                addr = data.jibunAddress;
+            }
+
+            // 사용자가 선택한 주소가 도로명 타입일때 참고항목을 조합한다.
+            if(data.userSelectedType === 'R'){
+                // 법정동명이 있을 경우 추가한다. (법정리는 제외)
+                // 법정동의 경우 마지막 문자가 "동/로/가"로 끝난다.
+                if(data.bname !== '' && /[동|로|가]$/g.test(data.bname)){
+                    extraAddr += data.bname;
+                }
+                // 건물명이 있고, 공동주택일 경우 추가한다.
+                if(data.buildingName !== '' && data.apartment === 'Y'){
+                    extraAddr += (extraAddr !== '' ? ', ' + data.buildingName : data.buildingName);
+                }
+                // 표시할 참고항목이 있을 경우, 괄호까지 추가한 최종 문자열을 만든다.
+                if(extraAddr !== ''){
+                    extraAddr = ' (' + extraAddr + ')';
+                }
+                // 조합된 참고항목을 해당 필드에 넣는다.
+                document.getElementById("sample6_extraAddress3_3").value = extraAddr;
+            
+            } else {
+                document.getElementById("sample6_extraAddress3_3").value = '';
+            }
+
+            // 우편번호와 주소 정보를 해당 필드에 넣는다.
+            document.getElementById('sample6_postcode3_3').value = data.zonecode;
+            document.getElementById("sample6_address3_3").value = addr;
+            // 커서를 상세주소 필드로 이동한다.
+            document.getElementById("sample6_detailAddress3_3").focus();
+        }
+    }).open();
+}
+
+function sample6_execDaumPostcode4() {
+    new daum.Postcode({
+        oncomplete: function(data) {
+            // 팝업에서 검색결과 항목을 클릭했을때 실행할 코드를 작성하는 부분.
+
+            // 각 주소의 노출 규칙에 따라 주소를 조합한다.
+            // 내려오는 변수가 값이 없는 경우엔 공백('')값을 가지므로, 이를 참고하여 분기 한다.
+            var addr = ''; // 주소 변수
+            var extraAddr = ''; // 참고항목 변수
+
+            //사용자가 선택한 주소 타입에 따라 해당 주소 값을 가져온다.
+            if (data.userSelectedType === 'R') { // 사용자가 도로명 주소를 선택했을 경우
+                addr = data.roadAddress;
+            } else { // 사용자가 지번 주소를 선택했을 경우(J)
+                addr = data.jibunAddress;
+            }
+
+            // 사용자가 선택한 주소가 도로명 타입일때 참고항목을 조합한다.
+            if(data.userSelectedType === 'R'){
+                // 법정동명이 있을 경우 추가한다. (법정리는 제외)
+                // 법정동의 경우 마지막 문자가 "동/로/가"로 끝난다.
+                if(data.bname !== '' && /[동|로|가]$/g.test(data.bname)){
+                    extraAddr += data.bname;
+                }
+                // 건물명이 있고, 공동주택일 경우 추가한다.
+                if(data.buildingName !== '' && data.apartment === 'Y'){
+                    extraAddr += (extraAddr !== '' ? ', ' + data.buildingName : data.buildingName);
+                }
+                // 표시할 참고항목이 있을 경우, 괄호까지 추가한 최종 문자열을 만든다.
+                if(extraAddr !== ''){
+                    extraAddr = ' (' + extraAddr + ')';
+                }
+                // 조합된 참고항목을 해당 필드에 넣는다.
+                document.getElementById("sample6_extraAddress4").value = extraAddr;
+            
+            } else {
+                document.getElementById("sample6_extraAddress4").value = '';
+            }
+
+            // 우편번호와 주소 정보를 해당 필드에 넣는다.
+            document.getElementById('sample6_postcode4').value = data.zonecode;
+            document.getElementById("sample6_address4").value = addr;
+            // 커서를 상세주소 필드로 이동한다.
+            document.getElementById("sample6_detailAddress4").focus();
+        }
+    }).open();
+}
+
+function Tbaddrow(strTbnm) {
+    //alert("111111111");
+    //document.getElementById("Tb001").insertRow(-1);
+    var rowno = document.getElementById('Tb001').rows.length - 2;
+    var rowno2 = parseInt(rowno)+1;
+    //alert("rowno = "+rowno);
+    //alert("rowno2 = "+rowno2);
+    
+    if(rowno2>8){alert("세대원은 8명이상 추가할 수 없습니다."); return false;}
+    
+    var addrow1 = document.getElementById('Tb001').insertRow(-1);
+    var addcell1 = addrow1.insertCell(-1);
+    var addcell2 = addrow1.insertCell(-1);
+    var addcell3 = addrow1.insertCell(-1);
+    var addcell4 = addrow1.insertCell(-1);
+    var addcell5 = addrow1.insertCell(-1);
+    //*
+    addcell1.innerHTML = 
+        "<select name=\"sela"+rowno2+"\" id=\"sela"+rowno2+"\" class=\"bs-select form-control\" style=\"widht:150px;\">"
+        +"<option value=\"%\">선택</option>"
+        +"<option value=\"010\">본인</option>"
+        +"<option value=\"020\">배우자</option>"
+        +"<option value=\"030\">자</option>"
+        +"<option value=\"040\">부</option>"
+        +"<option value=\"050\">모</option>"
+        +"<option value=\"060\">증조모</option>"
+        +"<option value=\"070\">조부</option>"
+        +"<option value=\"080\">조모</option>"
+        +"<option value=\"090\">증조부</option>"
+        +"<option value=\"010\">손</option>"
+        +"<option value=\"110\">증손</option>"
+        +"<option value=\"120\">형제/자매</option>"
+        +"<option value=\"130\">동거인</option>"
+        +"<option value=\"140\">배우자부</option>"
+        +"<option value=\"150\">배우자모</option>"
+        +"<option value=\"160\">자의배우자(사위/며느리)</option>"
+        +"<option value=\"170\">노부모기타</option>"
+        +"<option value=\"180\">기타</option>"
+        +"</select>";
+
+        addcell2.align="center";
+        addcell2.bgcolor="white";
+        addcell2.innerHTML = 
+        "<input class=\"inputSearch\" id=\"s_name"+rowno2+"\" name=\"s_name"+rowno2+"\" style=\"width:100px;height:36px;\">";
+
+        addcell3.align="center";
+        addcell3.bgcolor="white";
+        addcell3.innerHTML = 
+        "<input type=\"text\" class=\"inputSearch\" id=\"pernma"+rowno2+"\" name=\"pernma"+rowno2+"\" style=\"width:100px;height:36px;\" maxlength=\"6\"> - "
+        +"<input type=\"text\" class=\"inputSearch\" id=\"pernmb"+rowno2+"\" name=\"pernmb"+rowno2+"\" style=\"width:100px;height:36px;\" maxlength=\"1\">";
+
+        addcell4.innerHTML = 
+        "<select name=\"selb"+rowno2+"\" id=\"selb"+rowno2+"\" class=\"bs-select form-control\" style=\"widht:150px;\">"
+        +"<option value=\"%\">선택</option>"
+        +"<option value=\"010\">본인</option>"
+        +"<option value=\"020\">배우자</option>"
+        +"<option value=\"030\">자</option>"
+        +"<option value=\"040\">부</option>"
+        +"<option value=\"050\">모</option>"
+        +"<option value=\"060\">증조모</option>"
+        +"<option value=\"070\">조부</option>"
+        +"<option value=\"080\">조모</option>"
+        +"<option value=\"090\">증조부</option>"
+        +"<option value=\"010\">손</option>"
+        +"<option value=\"110\">증손</option>"
+        +"<option value=\"120\">형제/자매</option>"
+        +"<option value=\"130\">동거인</option>"
+        +"<option value=\"140\">배우자부</option>"
+        +"<option value=\"150\">배우자모</option>"
+        +"<option value=\"160\">자의배우자(사위/며느리)</option>"
+        +"<option value=\"170\">노부모기타</option>"
+        +"<option value=\"180\">기타</option>"
+        +"</select>";
+
+        addcell5.innerHTML = 
+        "<select name=\"selc"+rowno2+"\" id=\"selc"+rowno2+"\" class=\"bs-select form-control\">"
+        +"<option value=\"%\">선택</option>"
+        +"<option value=\"010\">동일세대</option>"
+        +"<option value=\"020\">분리세대</option>"
+        +"</select>";
+        
+        //document.getElementById('s_name'+rowno).value="10";
+        /**/
+}
+function Tbdelrow() {
+    //var rowno = document.getElementById('rowno').value - 1;
+    var rowno = document.getElementById('Tb001').rows.length-1
+    //alert("rowno "+rowno);
+    if(parseInt(rowno)>1)
+    {
+        document.getElementById('Tb001').deleteRow(rowno);
+    }
+}
+function menuToggle(str1) {
+    for(var i=1;i<=5;i++)
+    {
+        if(parseInt(str1)==i)
+        {
+            document.getElementById("ftd"+i).style.backgroundColor="#F36F21";
+        }
+        else
+        {
+            document.getElementById("ftd"+i).style.backgroundColor="#ffffff";
+        }
+    }
+}

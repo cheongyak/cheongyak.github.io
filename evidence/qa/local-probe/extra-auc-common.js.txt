@@ -1,0 +1,69 @@
+(function($){
+
+	$(document).ready(function(){
+		/* 모바일 메뉴 오픈 */
+        $('#menu-icon').click(function(){
+            if ($('.mobile-menubox').hasClass('open')) {
+                $('.mobile-menubox').fadeOut('fast').removeClass('open');
+                $('.mnubtn').removeClass('open');
+                $('body').removeClass('mnuopen');
+            } else {
+                $('.mobile-menubox').fadeIn('fast').addClass('open');
+                $('.mnubtn').addClass('open');
+                $('body').addClass('mnuopen');
+            }
+		});
+        
+		/* 모바일 메뉴 오픈 */
+		$('#menu-icon, #menu-overlay').click(function(){
+            if ($('#header').hasClass('mnuopen')) {
+                $(this).parents('.mnubtn').removeClass('open');
+                $('#header').removeClass('mnuopen');
+                $('html,body').removeClass('mnuopen');
+            } else {
+                $(this).parents('.mnubtn').addClass('open');
+                $('#header').addClass('mnuopen');
+                $('html,body').addClass('mnuopen');
+            }
+		});
+
+		/* 모달 ON/OFF */
+        $('.modal-open-close').click(function() {
+            var gmucModal = $(this).attr('data-gmuc-modal');
+
+            if ($(gmucModal).hasClass('modal-open')) {
+                $(gmucModal).fadeOut('fast').removeClass('modal-open');
+                $('body').removeClass('mnuopen');
+            } else {
+                $(gmucModal).fadeIn('fast').addClass('modal-open');
+                $('body').addClass('mnuopen');
+            }
+		});
+
+        /* 패스워드 글자 보이기 */
+        $('.pw-toggle-btn').click(function() {
+            if ($(this).hasClass('view')) {
+                $(this).prev().attr('type','password');
+                $(this).removeClass('view');
+            } else {
+                $(this).prev().attr('type','text');
+                $(this).addClass('view');
+            }
+        });
+
+		/* movTop */
+		$(window).scroll(function () {
+			if ($(this).scrollTop() > 100) {
+				$('#wrapper').addClass("scrollOn");
+			} else {
+				$('#wrapper').removeClass("scrollOn");
+			}
+		});
+
+        if ($(this).scrollTop() > 100) {
+            $('#wrapper').addClass("scrollOn");
+        } else {
+            $('#wrapper').removeClass("scrollOn");
+        }
+	});
+})(jQuery)
