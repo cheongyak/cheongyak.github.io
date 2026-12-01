@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 06:11",
+ "updated": "2026-12-02 06:47",
  "source": "LH 청약플러스 임대 공고 (공공데이터포털 한국토지주택공사 분양임대공고 조회)",
  "count": 52,
  "notices": [
@@ -232,7 +232,7 @@
    "rents": [
     {
      "complex": "대구신서",
-     "type": "13/26A",
+     "type": "26A",
      "group": null,
      "deposit": 11801000,
      "rent": 163600
@@ -253,7 +253,7 @@
     },
     {
      "complex": "대구신서",
-     "type": "14/26A",
+     "type": "26A",
      "group": null,
      "deposit": 11566000,
      "rent": 164760
@@ -280,7 +280,7 @@
      "rent": 53070
     },
     {
-     "complex": "해당없음",
+     "complex": null,
      "type": "59",
      "group": null,
      "deposit": 20970000,
@@ -1663,7 +1663,7 @@
     },
     {
      "complex": "원주푸른숨",
-     "type": "10/36",
+     "type": "36",
      "group": null,
      "deposit": 10637000,
      "rent": 212770
@@ -7333,14 +7333,14 @@
     },
     {
      "complex": "고창무장",
-     "type": "63.290/29B",
+     "type": "29B",
      "group": null,
      "deposit": 5801000,
      "rent": 118290
     },
     {
      "complex": "고창무장",
-     "type": "63.290/36A",
+     "type": "36A",
      "group": null,
      "deposit": 8280000,
      "rent": 174230
@@ -7709,7 +7709,8 @@
      "type": "10",
      "group": "청년(소득 있음)",
      "deposit": 29880000,
-     "rent": 139440
+     "rent": 139440,
+     "type_unsure": true
     }
    ],
    "terms": {
@@ -8712,7 +8713,7 @@
    "rents": [
     {
      "complex": "이천갈산3",
-     "type": "46/51",
+     "type": "51",
      "group": null,
      "deposit": 34045000,
      "rent": 232850
@@ -9549,28 +9550,32 @@
      "type": "10",
      "group": "청년(소득 있음)",
      "deposit": 13356000,
-     "rent": 61210
+     "rent": 61210,
+     "type_unsure": true
     },
     {
      "complex": null,
      "type": "10",
      "group": null,
      "deposit": 14840000,
-     "rent": 68010
+     "rent": 68010,
+     "type_unsure": true
     },
     {
      "complex": null,
      "type": "14",
      "group": "고령자",
      "deposit": 14098000,
-     "rent": 64610
+     "rent": 64610,
+     "type_unsure": true
     },
     {
      "complex": null,
      "type": "20",
      "group": null,
      "deposit": 14840000,
-     "rent": 68010
+     "rent": 68010,
+     "type_unsure": true
     },
     {
      "complex": null,
@@ -9584,28 +9589,32 @@
      "type": "10",
      "group": "청년(소득 있음)",
      "deposit": 15516000,
-     "rent": 71110
+     "rent": 71110,
+     "type_unsure": true
     },
     {
      "complex": null,
      "type": "10",
      "group": null,
      "deposit": 17240000,
-     "rent": 79010
+     "rent": 79010,
+     "type_unsure": true
     },
     {
      "complex": null,
      "type": "14",
      "group": "고령자",
      "deposit": 16378000,
-     "rent": 75060
+     "rent": 75060,
+     "type_unsure": true
     },
     {
      "complex": null,
      "type": "20",
      "group": null,
      "deposit": 17240000,
-     "rent": 79010
+     "rent": 79010,
+     "type_unsure": true
     },
     {
      "complex": null,
@@ -11813,14 +11822,16 @@
      "type": "46.6469",
      "group": "대학생",
      "deposit": 37400000,
-     "rent": 155830
+     "rent": 155830,
+     "type_unsure": true
     },
     {
      "complex": null,
      "type": "10",
      "group": "청년",
      "deposit": 39600000,
-     "rent": 165000
+     "rent": 165000,
+     "type_unsure": true
     },
     {
      "complex": null,
@@ -11830,32 +11841,33 @@
      "rent": 247500
     },
     {
-     "complex": "개별 수급자",
-     "type": "29.98/27.1323/10.0117/19.2552/86.3792",
+     "complex": null,
+     "type": "29.98",
      "group": null,
      "deposit": 60000000,
      "rent": 250000
     },
     {
-     "complex": "자녀",
-     "type": "10/36/25/30/36.39/32.9334/12.1523/23.3722/104.8479",
+     "complex": null,
+     "type": "36.39",
      "group": "신혼부부·한부모",
      "deposit": 94800000,
      "rent": 395000
     },
     {
-     "complex": "자녀",
+     "complex": null,
      "type": "14A",
      "group": "대학생",
      "deposit": 36720000,
      "rent": 153000
     },
     {
-     "complex": "콘크 리트",
+     "complex": null,
      "type": "10",
      "group": "대학생",
      "deposit": 36040000,
-     "rent": 150160
+     "rent": 150160,
+     "type_unsure": true
     }
    ],
    "terms": {
