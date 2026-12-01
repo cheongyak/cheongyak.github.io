@@ -26,6 +26,13 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 MAX_SAVE = 400_000
 FILE_HINT = re.compile(r"\.(pdf|hwpx?|zip)\b|down|atch|file|첨부", re.I)
 NOTICE_HINT = re.compile(r"공고|모집|청년|행복주택|임대")
+# 공고 화면만으로 공고문 위치를 모를 때 더 받아 볼 주소 (조사가 끝나면 지움)
+EXTRA = [
+    ("auc-user.js", "https://auchome.auc.or.kr/js/user.js?ver=0.1"),      # 안양: '입주민 공고' = bbsManage('notice','list',true) 정의
+    ("auc-app.min.js", "https://auchome.auc.or.kr/js/app.min.js"),
+    ("auc-common.js", "https://auchome.auc.or.kr/resources/js/common.js"),
+    ("gbdc-home", "https://www.gbdc.co.kr/"),                              # 경북: 공고 글 주소가 404 — 목록 화면 구조
+]
 A_TAG = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.I | re.S)
 ATTR = re.compile(r"""(href|onclick)\s*=\s*("([^"]*)"|'([^']*)')""", re.I)
 
@@ -80,6 +87,15 @@ def main() -> int:
                 rec["pages"].append({"kind": kind, **r})
                 print(f"[지방 공사 공고문 찾기] {N['id']} {N.get('inst')} {kind}: {r.get('status') or r.get('error')} · 첨부 같은 링크 {len(r.get('files', []))} · 공고 글 링크 {len(r.get('posts', []))}")
             out["notices"].append(rec)
+        out["extra"] = []
+        for name, url in EXTRA:
+            try:
+                resp = c.get(url)
+                (PAGES / f"extra-{name}.txt").write_text(resp.text[:MAX_SAVE], encoding="utf-8")
+                out["extra"].append({"name": name, "url": url, "status": resp.status_code, "bytes": len(resp.content)})
+            except Exception as e:
+                out["extra"].append({"name": name, "url": url, "error": f"{e.__class__.__name__}: {str(e)[:200]}"})
+            print(f"[지방 공사 공고문 찾기] 더 받기 {name}: {out['extra'][-1].get('status') or out['extra'][-1].get('error')}")
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
 
