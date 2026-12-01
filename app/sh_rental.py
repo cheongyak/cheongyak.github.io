@@ -378,8 +378,18 @@ def main() -> int:
             nid = "SH-" + x["seq"]
             tp = TEXT_DIR / f"{x['seq']}.txt"
             try:
+                from app.notice_pdf import pages_path, save_pages
                 if nid in prev and tp.exists():   # 예전에 읽은 공고: 글은 다시 받지 않음(첨부 목록만 그대로)
                     files = [{"oriFileNm": f["name"], **dict(re.findall(r"(brdId|seq|fileSeq|fileTp)=([^&]+)", f["url"]))} for f in prev[nid].get("files", [])]
+                    if not pages_path(tp).exists() and (pf := pick_pdf(files)):   # 쪽 경계가 없는 예전 공고: PDF 를 한 번 더 받아 쪽 경계만 만든다. 실패해도 공고는 그대로 (2026-12-02)
+                        try:
+                            c.post(BASE + "/com/file/existFile.do", data={"brdId": pf["brdId"], "seq": pf["seq"], "fileSeq": pf["fileSeq"], "fileTp": pf.get("fileTp") or "A"}, headers={"X-Requested-With": "XMLHttpRequest"})
+                            pp = c.get(file_url(pf))
+                            if pp.status_code == 200 and pp.content[:4] == b"%PDF":
+                                from app.lh_rental import pdf_to_text
+                                log.append(f"[쪽 경계] {nid} {'만듦' if save_pages(tp, pdf_to_text(pp.content)[0]) else '저장된 글과 달라 비워 둠'}")
+                        except Exception as e:
+                            log.append(f"[쪽 경계] {nid} 받기 실패 {e.__class__.__name__}")
                     rec = notice_record(x, files, tp.read_text(encoding="utf-8"))
                     rec["files"], rec["notice_pdf"] = prev[nid].get("files", []), prev[nid].get("notice_pdf")
                     ai_note(rec, tp.read_text(encoding="utf-8"), log)
@@ -411,6 +421,8 @@ def main() -> int:
                         msg = f"HWPX 받기 실패 {e.__class__.__name__}"
                 if text and not tp.exists():
                     tp.write_text(text, encoding="utf-8")
+                if f and text and tp.exists():
+                    save_pages(tp, text)   # 쪽 경계 — 저장된 글과 같을 때만 적는다 (2026-12-02)
                 rec = notice_record(x, files, text)
                 ai_note(rec, text, log)
                 notices.append(rec)

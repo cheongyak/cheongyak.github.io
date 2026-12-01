@@ -167,6 +167,15 @@ def main() -> int:
                 text, msg = None, "공고문 PDF 없음"
                 if tp.exists():
                     text, msg = tp.read_text(encoding="utf-8"), "이전 글"
+                    from app.notice_pdf import pages_path, save_pages
+                    if not pages_path(tp).exists() and (f := pick_pdf(files)):   # 쪽 경계가 없는 예전 공고: PDF 를 한 번 더 받아 쪽 경계만 만든다 (2026-12-02)
+                        try:
+                            p = c.get(f["url"])
+                            if p.status_code == 200 and p.content[:4] == b"%PDF":
+                                from app.lh_rental import pdf_to_text
+                                save_pages(tp, pdf_to_text(p.content)[0])
+                        except Exception:
+                            pass
                 elif (f := pick_pdf(files)):
                     p = c.get(f["url"])
                     if p.status_code == 200 and p.content[:4] == b"%PDF":
@@ -174,6 +183,8 @@ def main() -> int:
                         text, msg = pdf_to_text(p.content)
                         if text:
                             tp.write_text(text, encoding="utf-8")
+                            from app.notice_pdf import save_pages
+                            save_pages(tp, text)
                     else:
                         msg = f"PDF 아님(HTTP {p.status_code}, {len(p.content)}바이트)"
                 rec = notice_record(x, files, text)

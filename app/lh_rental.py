@@ -322,6 +322,8 @@ def main() -> int:
             msg += f" · 공고문 {m}"
             if t:
                 txt_path.write_text(t, encoding="utf-8")
+                from app.notice_pdf import save_pages
+                save_pages(txt_path, t)   # 쪽 경계 (2026-12-02)
                 rec["notice_text"] = len(t)
                 if need_alt:
                     msg += " · 다른 읽기 도구 " + save_alt_texts(rec["id"], data)

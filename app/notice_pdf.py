@@ -46,10 +46,63 @@ import threading
 _PDFIUM_LOCK = threading.Lock()   # pypdfium2(PDFium)는 여러 스레드에서 동시에 쓰면 프로세스가 죽는다 — 수집은 공고문을 6개 스레드로 받는다 (2026-10-02 수집 실패)
 
 
+PAGE_ENDS: dict[str, list[int]] = {}   # 글의 sha1 → 쪽마다 끝나는 글자 위치 (save_pages 가 '쪽 번호' 곁 파일로 남김, 2026-12-02)
+
+
+def _sha(text: str) -> str:
+    import hashlib
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()
+
+
 def pdf_text(data: bytes) -> str:
     from pypdf import PdfReader
     reader = PdfReader(io.BytesIO(data))
-    return "\n".join((p.extract_text() or "") for p in reader.pages[:PAGE_CAP])
+    parts = [(p.extract_text() or "") for p in reader.pages[:PAGE_CAP]]
+    text = "\n".join(parts)
+    ends, n = [], 0
+    for i, part in enumerate(parts):
+        n += len(part) + (1 if i else 0)
+        ends.append(n)
+    PAGE_ENDS[_sha(text)] = ends
+    return text
+
+
+def pages_path(txt_path):
+    return txt_path.parent / "pages" / (txt_path.stem + ".json")
+
+
+def save_pages(txt_path, text: Optional[str]) -> bool:
+    """저장된 공고문 글(txt_path) 곁에 쪽 경계를 남긴다 → <폴더>/pages/<이름>.json {"sha1", "ends"}.
+    공고문 문장을 인용할 때 쪽 번호를 추정하지 않고 읽기 위한 것(tools/notice_page.py). 방금 pdf_text 로 읽은 글이 저장된 글과 글자 하나까지 같을 때만
+    경계를 적고, 다르면(공고문이 바뀌었거나 PDF 가 아닌 글) ends 를 비워 둔다 — 그 공고는 쪽 번호를 '확인 못 함'으로 답한다."""
+    import json
+    if not text or not txt_path.exists():
+        return False
+    stored = txt_path.read_text(encoding="utf-8")
+    ends = PAGE_ENDS.get(_sha(text)) if _sha(text) == _sha(stored) else None
+    p = pages_path(txt_path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"sha1": _sha(stored), "ends": ends}, ensure_ascii=False) + "\n", encoding="utf-8")
+    return bool(ends)
+
+
+def pages_of(txt_path, phrase: str) -> Optional[list[int]]:
+    """문구가 나오는 쪽 번호들(1부터). 띄어쓰기·줄바꿈은 무시하고 찾는다. 쪽 경계가 없거나 글이 바뀌었으면 None, 문구가 없으면 []."""
+    import json
+    p = pages_path(txt_path)
+    if not p.exists() or not txt_path.exists():
+        return None
+    meta, text = json.loads(p.read_text(encoding="utf-8")), txt_path.read_text(encoding="utf-8")
+    if not meta.get("ends") or meta.get("sha1") != _sha(text):
+        return None
+    keep = [i for i, ch in enumerate(text) if not ch.isspace()]      # 공백 뺀 글 ↔ 원래 위치
+    flat, want = "".join(text[i] for i in keep), re.sub(r"\s", "", phrase)
+    out, at = [], flat.find(want) if want else -1
+    while at >= 0:
+        pos = keep[at]
+        out.append(next((k + 1 for k, e in enumerate(meta["ends"]) if pos < e), len(meta["ends"])))
+        at = flat.find(want, at + 1)
+    return sorted(set(out))
 
 
 _ALT_SCRIPT = r"""
