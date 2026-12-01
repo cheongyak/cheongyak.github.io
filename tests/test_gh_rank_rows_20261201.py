@@ -33,6 +33,26 @@ def test_gh_65397_rank_rows_bracket():
     assert _rng(r) == (min(s["apply_start"] for s in x["schedule"]), max(s["apply_end"] for s in x["schedule"]))
 
 
+def test_golden_gh_rental():
+    """정답 데이터(tests/golden/gh_rental.json, 원문 확인 값)와 저장된 공고문 글에서 읽은 접수 기간이 같아야 한다."""
+    for g in json.loads((ROOT / "tests/golden/gh_rental.json").read_text(encoding="utf-8"))["notices"]:
+        r = apply_period((ROOT / "evidence/gh" / f"{g['no']}.txt").read_text(encoding="utf-8"), g["posted"])
+        assert _rng(r) == (g["apply"]["apply_start"], g["apply"]["apply_end"]), g["no"]
+
+
+def test_rank_rows_stop_at_next_stage():
+    """순위가 다시 1로 돌아가면 다음 단계(서류제출 대상자 발표 등)의 순위별 날짜 — 마감일을 늦게 잡지 않는다 (다른 눈 검토)."""
+    r = apply_period("청약신청 [1순위] 26.12.09(수) [2순위] 26.12.10(목) 서류제출 대상자 발표 [1순위] 26.12.18(금) [2순위] 26.12.21(월)", "2026-11-27")
+    assert _rng(r) == ("2026-12-09", "2026-12-10")
+    r = apply_period("신청접수 순위 1 월 ‘26.12.07.( ) 순위 2 화 ‘26.12.08.( ) 서류제출 순위 1 ‘26.12.15.( ) 순위 2 ‘26.12.16.( )", "2026-11-27")
+    assert _rng(r) == ("2026-12-07", "2026-12-08")
+
+
+def test_quote_keeps_time_range():
+    r = apply_period((ROOT / "evidence/gh/65397.txt").read_text(encoding="utf-8"), "2026-11-27")
+    assert "10:00~17:00" in r["quote"] and "26.12.11(금) 17:00" in r["quote"]
+
+
 def test_rank_rows_negative():
     ok = "청약신청 [1순위] 26.12.09(수) 10:00~17:00 [2, 3순위] 26.12.10(목) 10:00 ~ 26.12.11(금) 17:00"
     assert _rng(apply_period(ok, "2026-11-27")) == ("2026-12-09", "2026-12-11")
