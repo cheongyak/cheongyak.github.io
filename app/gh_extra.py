@@ -109,7 +109,7 @@ def check(extra: dict, text: str) -> tuple[Optional[dict], list[str]]:
 
 
 def apply(rec: dict, text: Optional[str], extra_dir: Optional[Path] = None) -> list[str]:
-    """공고 한 건에 보강을 붙인다(있고, 검사를 통과하면). 접수 일정은 읽기 규칙이 못 읽었을 때만 보강 값으로 채운다. → 기록 줄"""
+    """공고 한 건에 보강을 붙인다(있고, 검사를 통과하면). 접수 일정은 읽기 규칙이 못 읽었거나 읽은 전체 기간이 보강 값과 같을 때 보강 값(순위별 줄)으로 채운다. → 기록 줄"""
     no = str(rec.get("id", ""))[3:]
     p = (extra_dir or DIR) / f"{no}.json"
     rec.pop("extra", None)
@@ -129,7 +129,7 @@ def apply(rec: dict, text: Optional[str], extra_dir: Optional[Path] = None) -> l
         mine = [(s.get("apply_start"), s.get("apply_end")) for s in rec.get("schedule") or [] if not s.get("extra")]
         if mine and (min(a for a, _ in mine), max(b or a for a, b in mine)) != (min(s["apply_start"] for s in ok["schedule"]), max(s["apply_end"] for s in ok["schedule"])):
             lines.append(f"[GH 보강·다름] {rec['id']} 읽기 규칙의 접수 기간 {mine} 과 보강 값이 달라 읽기 규칙 값을 그대로 둠 — 세션이 원문 확인")
-        elif not mine:
+        else:   # 읽기 규칙이 못 읽었거나, 읽은 전체 기간이 보강 값과 같으면 순위별 줄·시간이 있는 보강 값으로 (GH-65397: 순위별 줄 읽기로 같은 12.09~12.11)
             rec["schedule"] = [{"complex": s["label"], "apply_start": s["apply_start"], "apply_end": s["apply_end"], "docs_target": None, "winner": None,
                                 "rank1": False, "quote": " / ".join(s["q"]), "extra": True} for s in ok["schedule"]]
             rec["close"] = max(s["apply_end"] for s in ok["schedule"])

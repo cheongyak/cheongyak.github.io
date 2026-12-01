@@ -116,6 +116,8 @@ def apply_period(text: str, posted: Optional[str]) -> Optional[dict]:
     r = _plain_period(t, p0)
     if r is None and feature_on("sh_schedule_table"):
         r = _arrow_table_period(t, p0)
+    if r is None:
+        r = _rank_rows_period(t, p0)
     return r
 
 
@@ -186,6 +188,50 @@ def _arrow_table_period(t: str, p0: Optional[date]) -> Optional[dict]:
             continue
         q = (stages[idx] + " … " + g.group(0)).strip()
         return {"apply_start": a.isoformat(), "apply_end": b.isoformat(), "rank1": False, "quote": q[-160:], "from_table": True}
+    return None
+
+
+# 순위별 접수 줄: '[1순위] 26.12.09(수) 10:00~17:00 [2, 3순위] 26.12.10(목) 10:00 ~ 26.12.11(금) 17:00'(GH-65397),
+# 표가 흩어져 뽑힌 '순위 1 월 ‘26.11.16.( ) (10:00~16:00) … 순위 2 화 ‘26.11.17.( ) … 1~3 순위 목 ‘26.11.19.( )'(GH-65322)
+_RANK = r"(?:\[?\s?\d(?:\s?[,~∼～·]\s?\d)*\s?순위\s?\]?|순위\s?\d(?:\s?[,~∼～·]\s?\d)*)"
+_TM = r"(?:\(?\d{1,2}:\d{2}(?:\s?[~∼～]\s?\d{1,2}:\d{2})?\)?)"
+_RANK_ROW = re.compile(_RANK + r"\s?(?:[월화수목금토일]\s)?\s?" + _D + r"\s?(?:\([^)]{0,3}\))?\s?" + _TM + r"?"
+                       r"(?:\s?[~∼～]\s?(?:" + _D2 + r")\s?(?:\([^)]{0,3}\))?\s?" + _TM + r"?)?")
+
+
+def _rank_rows_period(t: str, p0: Optional[date]) -> Optional[dict]:
+    """접수 낱말(청약신청·신청접수·청약접수) 뒤 900자 안에 순위 이름이 붙은 날짜 줄이 2개 이상이면, 첫 줄(1순위)부터 마지막 줄 끝 날짜까지를 접수 기간으로.
+    순위 번호(마지막 숫자)가 앞 줄보다 작아지면 다음 단계 표로 보고 거기까지만.
+    줄 날짜가 차례대로(앞 줄 ≤ 뒤 줄)이고 전체가 14일 안, 첫 줄 순위에 1 이 있을 때만 (아니면 None). 우편·서류 접수 낱말은 쓰지 않는다."""
+    for m in re.finditer(r"청약\s?신청|신청\s?접수|청약\s?접수", t):
+        if re.search(r"(?:우편|방문|서류|추가)\s?$", t[max(0, m.start() - 6): m.start()]):
+            continue
+        rows, last = [], 0
+        for r in _RANK_ROW.finditer(t, m.end(), m.end() + 900):
+            n = int(re.findall(r"\d", re.match(_RANK, r.group(0)).group(0))[-1])
+            if n < last:   # 순위가 다시 1로 돌아가면 다음 단계(서류제출·발표)의 순위별 날짜 — 거기서 멈춤 (다른 눈 검토)
+                break
+            rows.append(r)
+            last = n
+        if len(rows) < 2 or "1" not in re.match(_RANK, rows[0].group(0)).group(0):
+            continue
+        try:
+            starts = [date(_Y(r.group(1)), int(r.group(2)), int(r.group(3))) for r in rows]
+            ends = []
+            for r, a in zip(rows, starts):
+                if r.group(6):
+                    ends.append(date(_Y(r.group(4)) if r.group(4) else a.year, int(r.group(5)), int(r.group(6))))
+                else:
+                    ends.append(a)
+        except ValueError:
+            continue
+        if any(b < a for a, b in zip(starts, starts[1:])) or any(e < a for a, e in zip(starts, ends)):
+            continue
+        a, b = starts[0], max(ends)
+        if (b - a).days > 14 or not _posted_ok(a, b, p0):
+            continue
+        q = " … ".join(re.sub(r"\s+", " ", r.group(0)).strip() for r in rows)
+        return {"apply_start": a.isoformat(), "apply_end": b.isoformat(), "rank1": False, "quote": q[-160:], "by_rank": True}
     return None
 
 
