@@ -807,7 +807,7 @@ def parse_lh_rents(text: str, unit_types: list[str]) -> list[dict]:
             continue
         # 앞 줄과 이 줄 사이 글자에서 주택형·계층을 찾는다 (금액 숫자는 빼고)
         lbl_raw = t[last_end:s0] if last_end else t[max(0, s0 - 400):s0]
-        lbl = re.sub(r"\(\s?[+\-−]\s?\)\s?[\d,]+|[\d]{1,3}(?:,\d{3})+", " ", lbl_raw)
+        lbl = re.sub(r"\(\s?[+\-−]\s?\)\s?[\d,]+|[\d]{1,3}(?:,\d{3})+", "¤", lbl_raw)   # ¤ = 금액이 있던 자리 (2026-12-02: 사이에 금액이 있던 주택형끼리는 묶지 않는다)
         lbl_ns = re.sub(r"\s", "", lbl)
         lbl_full = lbl
         cut0 = max(lbl.rfind("잔금"), lbl.rfind("월임대료"), lbl.rfind("월 임대료"))
@@ -819,6 +819,7 @@ def parse_lh_rents(text: str, unit_types: list[str]) -> list[dict]:
                 lbl = m_h[-1] + " " + lbl
         lbl_t = re.sub(r"[\d.]+\s?%|\d{4}[.\-]\d{1,2}[.\-]\d{1,2}|-\s?\d{1,2}\s?-", " ", lbl)
         lbl_t = re.sub(r"(\d)\s+([A-Z]{1,2})(?![a-z])", r"\1\2", lbl_t)        # '【 31 A 】' → 31A
+        lbl, lbl_full = lbl.replace("¤", " "), lbl_full.replace("¤", " ")   # ¤ 는 주택형 묶기(lbl_t)에만 쓴다
         hits = [m for m in re.finditer(r"(?<![\d.,])(\d{2,3}(?:\.\d{1,4})?(?:[A-Z]{1,2}\d?(?:-\d(?![\d,]))?)?)(?!\d|,\d{3})", lbl_t)   # '55A-1' 주거약자 주택형(신혼희망 행복주택 2015122300020886)
                 if not m.group(1).startswith("0") and 10 <= float(re.match(r"[\d.]+", m.group(1)).group(0)) <= 200]   # 주택형(전용면적) 범위 — 천원 단위 계약금 '300' 같은 금액은 뺀다
         hit = None
@@ -836,7 +837,8 @@ def parse_lh_rents(text: str, unit_types: list[str]) -> list[dict]:
                 hit = (before[-1].start(), before[-1].group(1))
         if hit:
             cur_type = hit[1]
-            pre = re.sub(r"[()（）\[\]【】:]", " ", lbl_t[:hit[0]])
+            pre = re.sub(r"\s\d{2,3}(?:\.\d{1,4})?[A-Z]{0,2}\d?\s*¤[\s¤]*$", " ", lbl_t[:hit[0]])   # 금액 때문에 안 묶인 앞 줄 주택형('이천갈산3 46 ¤¤¤ 51')은 단지 이름이 아니다
+            pre = re.sub(r"[()（）\[\]【】:¤]", " ", pre)
             pre = re.sub(r"\s\d{3}\.\d{2,4}[A-Z]{1,2}\d?\s*$", " ", pre)   # 단지명 뒤 주택형 코드 '049.7600A'(10년 공공임대 리츠 표, 0000061187)
             mc = re.search(r"([가-힣][가-힣0-9·\- ]{0,24}[가-힣0-9])\s*$", pre)
             name = mc.group(1).strip() if mc else ""
@@ -871,3 +873,45 @@ def parse_lh_rents(text: str, unit_types: list[str]) -> list[dict]:
         last_end, last_contract = end, contract
         i += used
     return rows
+
+
+def tidy_rents(rows: list[dict], units: list[dict]) -> list[dict]:
+    """임대조건 표 줄의 주택형·단지 이름을 공급 API(주택형·전용면적·단지 이름)에 비춰 다듬는다. 금액과 줄 수는 건드리지 않는다.
+    표에는 주택형 말고도 최대 거주기간(10·14·20년), 단지 번호(13단지), 면적 합계(46.6469)가 같은 줄에 있어 그것이 주택형 이름에 섞였다
+    (2026-12-02 서울가좌·휘경 행복주택 2015122300021145 '10/36/25/30/36.39/32.9334/…', 대구신서 21018 '13/26A', 고창무장 21089 '63.290/29B').
+    - 여러 숫자가 묶인 이름: 공급 주택형에 가까운 것(글자 붙은 26A, 전용면적·주택형 숫자에서 1 미만)만 남긴다. 글자 없는 숫자가 여럿 남으면 금액에 가장 가까운 맨 뒤 하나
+    - 하나뿐인 이름이 공급 주택형과 동떨어진 정수(10·20)·소수 세 자리 이상(46.6469)이면 고쳐 쓰지 않고 type_unsure 로 표시(화면이 '주택형은 공고문 확인')
+      소수 한두 자리(30.48)는 전용면적 꼴이라 그대로 둔다(서귀포동홍3 21084: 공급 API 에 없는 30.48 형이 표에 있음)
+    - 단지 이름이 공급 단지 이름과 두 글자도 겹치지 않으면('콘크 리트'·'해당없음'·'자녀') 지운다
+    공급 API 값이 없으면 아무것도 하지 않는다."""
+    nums = [float(u["area"]) for u in units if u.get("area")]
+    for u in units:
+        t = _norm_type(u.get("type") or "")
+        if "평" not in t and (m := re.match(r"[1-9]\d{1,2}(?:\.\d+)?", t)) and 10 <= float(m.group(0)) <= 200:
+            nums.append(float(m.group(0)))
+    names = [re.sub(r"[^가-힣]", "", u.get("complex") or "") for u in units]
+    names = [n for n in names if len(n) >= 2]
+
+    def near(tok: str) -> bool:
+        if re.search(r"[A-Z]", tok):
+            return True
+        dec = len(tok.split(".")[1]) if "." in tok else 0
+        return dec < 3 and any(abs(float(tok) - x) < 1.0 for x in nums)
+
+    out = []
+    for r in rows:
+        r = dict(r)
+        if nums and r.get("type"):
+            parts = r["type"].split("/")
+            good = [p for p in parts if re.fullmatch(r"\d+(?:\.\d+)?(?:[A-Z]{1,2}\d?(?:-\d)?)?", p) and near(p)]
+            if len(parts) > 1 and good:
+                lettered = [p for p in good if re.search(r"[A-Z]", p)]
+                r["type"] = "/".join(lettered) if lettered else good[-1]   # 금액에 가장 가까운(맨 뒤) 숫자
+            elif not good and not re.fullmatch(r"\d+\.\d{1,2}", r["type"]):
+                r["type_unsure"] = True
+        if names and r.get("complex"):
+            c = re.sub(r"[^가-힣]", "", r["complex"])
+            if not any(c[i:i + 2] in n for i in range(len(c) - 1) for n in names):
+                r["complex"] = None
+        out.append(r)
+    return out

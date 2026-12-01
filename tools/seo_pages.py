@@ -1337,7 +1337,7 @@ def rental_page(org: str, n: dict):
             tr = "".join(f"<tr><td>{e(str(u.get('type') or '-'))}</td><td>{u.get('area') or '-'}</td><td>{u.get('households') if u.get('households') is not None else '-'}</td></tr>" for u in units[:30])
             inner += f'<div class="gwrap"><table class="gtbl"><tr><th>주택형</th><th>전용㎡</th><th>세대</th></tr>{tr}</table></div>'
         if rents:
-            tr = "".join(f"<tr><td>{e(str(x.get('type') or '-'))}</td><td>{e(str(x.get('group') or '기본'))}</td><td>{won_k(x.get('deposit'))}</td><td>{won_k(x.get('rent'))}</td></tr>" for x in rents[:40])
+            tr = "".join(f"<tr><td>{e('공고문 확인' if x.get('type_unsure') else str(x.get('type') or '-'))}</td><td>{e(str(x.get('group') or '기본'))}</td><td>{won_k(x.get('deposit'))}</td><td>{won_k(x.get('rent'))}</td></tr>" for x in rents[:40])
             inner += f'<div class="gwrap"><table class="gtbl"><tr><th>주택형</th><th>계층</th><th>보증금</th><th>월 임대료</th></tr>{tr}</table></div>'
             ds = [x["deposit"] for x in rents if x.get("deposit")]; rs = [x["rent"] for x in rents if x.get("rent")]
             if ds:

@@ -404,8 +404,9 @@ def main() -> int:
                 msg += f" · AI 읽기 실패 {e.__class__.__name__}"
         if txt_path.exists():
             try:
-                from app.lh_terms import parse_lh_rents
+                from app.lh_terms import parse_lh_rents, tidy_rents
                 rec["rents"] = merged["rents"] if merged else parse_lh_rents(txt_path.read_text(encoding="utf-8"), [u["type"] for u in rec["units"]])
+                rec["rents"] = tidy_rents(rec["rents"], rec["units"])   # 주택형·단지 이름을 공급 API 에 비춰 다듬음 (2026-12-02)
                 msg += f" · 임대조건 {len(rec['rents'])}줄"
             except Exception as e:
                 rec["rents"] = []

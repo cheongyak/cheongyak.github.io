@@ -6166,7 +6166,7 @@ function lhRentTable(N){
   if (!R.length && N.welfare === true) return '<p class="small" style="margin:0">이 유형(매입임대·든든전세 등)은 아직 공고문을 읽지 않아요. 보증금·월세는 공고문을 확인하세요.</p>';   /* 기능 lh_welfare: 목록만 */
   if (!R.length) return '<p class="small" style="margin:0">공고문에서 임대조건 표를 읽지 못했어요. 공고문을 확인하세요.</p>';
   const by = {};
-  R.forEach(r => { const k = (r.complex ? r.complex + ' ' : '') + r.type; (by[k] = by[k] || []).push(r); });
+  R.forEach(r => { const k = (r.complex ? r.complex + ' ' : '') + (r.type_unsure ? '주택형은 공고문 확인' : r.type); (by[k] = by[k] || []).push(r); });   /* type_unsure: 공급 주택형과 맞지 않는 이름(app/lh_terms.tidy_rents) — 금액은 공고문 표의 값 */
   return `<div class="rtable">${Object.entries(by).map(([k, rows]) => `<div class="rrow"><b>${esc(k)}</b>${rows.map(r => `<div class="small" style="display:flex;flex-direction:column;margin-top:4px">${r.group ? `<span class="muted">${esc(r.group)}</span>` : ''}<span>보증금 ${Math.round(r.deposit).toLocaleString()}원 · 월 ${Math.round(r.rent).toLocaleString()}원</span></div>`).join('')}</div>`).join('')}</div>`;
 }
 const lhRentFrom = N => { const R = (N.rents || []).filter(r => !/가군|상한|주거급여/.test(r.group || '')); if (!R.length) return '';
