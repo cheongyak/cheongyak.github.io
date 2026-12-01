@@ -72,7 +72,7 @@
 	
 		
 		
-			<script type="text/javascript" src="/js/sbsc-util.js?v=1.5"></script> <!-- asis 함수 -->
+			<script type="text/javascript" src="/js/sbsc-util.js?v=1.6"></script> <!-- asis 함수 -->
 		
 	
 	
@@ -101,7 +101,7 @@
 	
 	
 
-	<!-- 1097 : 청약신청내역 및 결과조회 / 1246 : 청약신청 내역조회 / 1199 : 공동인증서 복사 / 1032 : 청약신청내역 / 1290 : 세대원본인인증 / 1111 : 사전청약당첨포기 / 1287 : 온라인 서류제출(판매) / 1201942:사전청약 당첨자 주택형 배정 결과 조회 /1202011 : 인지세 환급신청 / 1202085 : 최소보장제 셀프검증 / 1202103 : 최소지원금 신청 / 1202104 : 최소지원금 진행내역(취소)-->
+	<!-- 1097 : 청약신청내역 및 결과조회 / 1246 : 청약신청 내역조회 / 1199 : 공동인증서 복사 / 1032 : 청약신청내역 / 1290 : 세대원본인인증 / 1111 : 사전청약당첨포기 / 1287 : 온라인 서류제출(판매) / 1201942:사전청약 당첨자 주택형 배정 결과 조회 /1202122 : 인지세 환급신청 / 1202085 : 최소보장제 셀프검증 / 1202103 : 최소지원금 신청 / 1202104 : 최소지원금 진행내역(취소) / 1289 : 온라인서류제출 갱신계약(주거복지)-->
 	
 	<!-- 2026.08.11 ACNS 점자스크립트 추가 -->
 	<script type="text/javascript" src="/sw/docubraille/js/docubraille-env-1.5.js?ver=1.0"></script>
@@ -118,6 +118,14 @@
 		<iframe id="simpleSign" title="간편인증 전자서명"></iframe>
 	</div>
 </div>
+
+<!-- 간편인증 공공마이데이터용 layer -->
+<div class="lyPop" id="simpleMyLayer" name="simpleMyLayer" style="z-index:9997;">
+	<div style="position:absolute; left:50%; top:50%; transform: translate(-50%, -50%); -webkit-transform: translate(-50%, -50%);">
+		<iframe id="simpleMySign"></iframe>		
+	</div>
+</div>
+
 <!-- 팝업 layer -->
 <div class="lyPop agrPop" id="addrLayer" name="addrLayer" style="z-index:9998;">
 	<div id="addrLayerinner" style="position:absolute; left:50%; top:50%; transform: translate(-50%, -50%); -webkit-transform: translate(-50%, -50%);">
@@ -413,7 +421,7 @@
 	<header id="header">
 		<div class="container">
 			<h1 class="logo"><a href="/lhapply/main.do" title="메인페이지로 이동"><img src="/00_common/images/layout/logo.png" alt="LH청약플러스"></a></h1>
-			<input type="hidden" name="csrfToken" value="f0713456-5fea-448d-b0e4-c436580a22f3" />
+			<input type="hidden" name="csrfToken" value="76d0b8cb-5954-42fc-94ce-3d2d5c61ee95" />
 
 			<div class="mobHeader">
 				<a href="javascript:history.back();"><i class="xi-arrow-left" aria-hidden="true"></i><span class="hid">뒤로가기</span></a>
@@ -510,7 +518,7 @@
 											</ul>
 										</div>
 									</li>
-                                    <!-- 최소보장(전세피해) 추가 START -->
+									<!-- 최소보장(전세피해) 추가 START -->
                                     <li><a href="#?mi=1202083" ><span>최소보장(전세피해)</span></a>
                                         <div class="depth3">
                                             <ul>
@@ -521,7 +529,7 @@
                                             </ul>
                                         </div>
                                     </li>
-                                    <!-- 최소보장(전세피해) 추가 END -->
+									<!-- 최소보장(전세피해) 추가 END -->
 								</ul>
 							</div>
 						</li>
@@ -584,7 +592,7 @@
 											<ul>
 												<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=06&mi=1042" ><span>임대주택</span></a></li>
 												<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=05&mi=201523" ><span>분양주택</span></a></li>
-												<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=01&amp;hyCd=99&mi=201524" ><span>토지</span></a></li>
+												<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=01&hyCd=99&mi=201524" ><span>토지</span></a></li>
 												<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=22&mi=201525" ><span>상가</span></a></li>
 											</ul>
 										</div>
@@ -641,6 +649,7 @@
 												<li><a href="/lhapply/apply/csvc/la/selectRcpRfnmAcnRgs.do?mi=1201682" ><span>환불계좌 등록 및 조회</span></a></li>
 												<li><a href="/lhapply/csvc/my--sbsc-inf/spce-optn--and--chc-lar-dcs/selectPzwrOptnChgList.do?mi=1101" ><span>공간옵션 및 선택품목 결정</span></a></li>
 												<li><a href="/lhapply/apply/csvc/qup/rgstList.do?mi=1114" ><span>예비입주자 동호수 추첨신청</span></a></li>
+												<li><a href="/lhapply/csvc/my--sbsc-inf/stmd_tno_ope/selectStmdTnoOpeList.do?mi=1202122" ><span>인지세 환급신청</span></a></li>
 											</ul>
 										</div>
 									</li>
@@ -859,7 +868,7 @@
 											</ul>
 										</div>
 									</li>
-                                    <!-- 최소보장(전세피해) 추가 START -->
+									<!-- 최소보장(전세피해) 추가 START -->
                                     <li><a href="#?mi=1202083" ><span>최소보장(전세피해)</span></a>
                                         <div class="depth3">
                                             <ul>
@@ -870,7 +879,7 @@
                                             </ul>
                                         </div>
                                     </li>
-                                    <!-- 최소보장(전세피해) 추가 END -->
+									<!-- 최소보장(전세피해) 추가 END -->
 								</ul>
 							</div>
 						</li>
@@ -933,7 +942,7 @@
 											<ul>
 												<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=06&mi=1042" ><span>임대주택</span></a></li>
 												<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=05&mi=201523" ><span>분양주택</span></a></li>
-												<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=01&amp;hyCd=99&mi=201524" ><span>토지</span></a></li>
+												<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=01&hyCd=99&mi=201524" ><span>토지</span></a></li>
 												<li><a href="/lhapply/apply/noti/sp/list.do?sUppAisTpCd=22&mi=201525" ><span>상가</span></a></li>
 											</ul>
 										</div>
@@ -990,6 +999,7 @@
 												<li><a href="/lhapply/apply/csvc/la/selectRcpRfnmAcnRgs.do?mi=1201682" ><span>환불계좌 등록 및 조회</span></a></li>
 												<li><a href="/lhapply/csvc/my--sbsc-inf/spce-optn--and--chc-lar-dcs/selectPzwrOptnChgList.do?mi=1101" ><span>공간옵션 및 선택품목 결정</span></a></li>
 												<li><a href="/lhapply/apply/csvc/qup/rgstList.do?mi=1114" ><span>예비입주자 동호수 추첨신청</span></a></li>
+												<li><a href="/lhapply/csvc/my--sbsc-inf/stmd_tno_ope/selectStmdTnoOpeList.do?mi=1202122" ><span>인지세 환급신청</span></a></li>
 											</ul>
 										</div>
 									</li>
@@ -1246,7 +1256,7 @@
 											+ "	<a href='#del' onClick='javascript:gfn_delTmp(\""+s_type+"\", \""+s_url+"\", \""+result.selectTmpSbscRqsList[i].val1+"\", \""+result.selectTmpSbscRqsList[i].val3+"\", \""+s_listSql+"\", \""+s_delSql+"\")' class='btn_gr mini'>삭제</a>";
 
 										}else if(		result.selectTmpSbscRqsList[i].ccrCnntSysDsCd == "02" 			// 02 : 판매주택
-											 && result.selectTmpSbscRqsList[i].aisTpCd == "54" 					// 06 : 임대주택 - 매물유형코드 (값을가져올때 상위매물유형코드가져옴)
+											 && (result.selectTmpSbscRqsList[i].aisTpCd == "54" || result.selectTmpSbscRqsList[i].aisTpCd == "55") 					// 06 : 임대주택 - 매물유형코드 (값을가져올때 상위매물유형코드가져옴)
 										 ){
 
 											//해당값 고정
@@ -2551,8 +2561,8 @@ function goSns(shareTy){
 									<option value="0" >게시일</option>
 									<option value="1" >마감일</option>
 								</select>
-								<input type="date" name="startDt" id="startDt" value="2026-09-30" lmttAt="Y"><label for="startDt" class="sr-only">기간 시작일</label><span>~</span>
-								<input type="date" name="endDt" id="endDt" value="2026-11-30"><label for="endDt" class="sr-only">기간 종료일</label>
+								<input type="date" name="startDt" id="startDt" value="2026-10-02" lmttAt="Y"><label for="startDt" class="sr-only">기간 시작일</label><span>~</span>
+								<input type="date" name="endDt" id="endDt" value="2026-12-02"><label for="endDt" class="sr-only">기간 종료일</label>
 							</div>
 						</li>
 						<li class="srchForm">
@@ -2625,6 +2635,32 @@ function goSns(shareTy){
 
 									<td class="mVw cate col1">분양주택</td>
 									<td class="mVw bbs_tit">
+										<a href="javascript:" data-id1="0000061223" data-id2="02" data-id3="05" data-id4="05" class="wrtancInfoBtn">
+											<!-- 새글 일때 : new, n일 일때 : date -->
+											<span>울산태화강변 A-2BL 공공분양주택 잔여세대 추가 입주자모집공고 <em class="day">1일전</em></span>
+										</a>
+									</td>
+									<td class="mVw cate col2">울산광역시</td>
+									<td class="mVw">
+										
+											<a href="javascript:" class="listFileDown tbl_web2" data-id1="05" data-id2="05" data-id3="02" data-id4="" data-id5="0000061223">
+												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+											</a>
+											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+										
+									</td>
+									<td>2026.12.01</td>
+									<td>2026.12.16</td>
+									<td class="mVw stt noti">공고중</td>
+									<td>2,171</td>
+								</tr>
+							
+							
+								<tr>
+									<td>5</td>
+
+									<td class="mVw cate col1">분양주택</td>
+									<td class="mVw bbs_tit">
 										<a href="javascript:" data-id1="0000061217" data-id2="02" data-id3="05" data-id4="05" class="wrtancInfoBtn">
 											<!-- 새글 일때 : new, n일 일때 : date -->
 											<span>병점복합타운 주복1블록 공공분양주택 입주자모집공고 <em class="day">1일전</em></span>
@@ -2642,12 +2678,12 @@ function goSns(shareTy){
 									<td>2026.11.26</td>
 									<td>2026.12.10</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>29,663</td>
+									<td>39,413</td>
 								</tr>
 							
 							
 								<tr>
-									<td>5</td>
+									<td>4</td>
 
 									<td class="mVw cate col1">분양주택</td>
 									<td class="mVw bbs_tit">
@@ -2668,12 +2704,12 @@ function goSns(shareTy){
 									<td>2026.11.18</td>
 									<td>2027.10.30</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>7,800</td>
+									<td>8,875</td>
 								</tr>
 							
 							
 								<tr>
-									<td>4</td>
+									<td>3</td>
 
 									<td class="mVw cate col1">분양주택</td>
 									<td class="mVw bbs_tit">
@@ -2694,12 +2730,12 @@ function goSns(shareTy){
 									<td>2026.11.13</td>
 									<td>2026.12.10</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>32,494</td>
+									<td>36,141</td>
 								</tr>
 							
 							
 								<tr>
-									<td>3</td>
+									<td>2</td>
 
 									<td class="mVw cate col1">분양주택</td>
 									<td class="mVw bbs_tit">
@@ -2720,12 +2756,12 @@ function goSns(shareTy){
 									<td>2026.11.06</td>
 									<td>2026.12.23</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>14,522</td>
+									<td>15,470</td>
 								</tr>
 							
 							
 								<tr>
-									<td>2</td>
+									<td>1</td>
 
 									<td class="mVw cate col1">분양주택</td>
 									<td class="mVw bbs_tit">
@@ -2746,33 +2782,7 @@ function goSns(shareTy){
 									<td>2026.10.14</td>
 									<td>2026.12.31</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>15,488</td>
-								</tr>
-							
-							
-								<tr>
-									<td>1</td>
-
-									<td class="mVw cate col1">분양주택</td>
-									<td class="mVw bbs_tit">
-										<a href="javascript:" data-id1="2015122300020823" data-id2="03" data-id3="05" data-id4="05" class="wrtancInfoBtn">
-											<!-- 새글 일때 : new, n일 일때 : date -->
-											<span>경산진량우림필유 미분양매입 잔여세대 선착순 일반매각 공고 <em class="day">1일전</em></span>
-										</a>
-									</td>
-									<td class="mVw cate col2">경상북도</td>
-									<td class="mVw">
-										
-											<a href="javascript:" class="listFileDown tbl_web2" data-id1="05" data-id2="05" data-id3="03" data-id4="" data-id5="2015122300020823">
-												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
-											</a>
-											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
-										
-									</td>
-									<td>2026.09.30</td>
-									<td>2027.08.31</td>
-									<td class="mVw stt noti">공고중</td>
-									<td>16,467</td>
+									<td>16,132</td>
 								</tr>
 							
 							
@@ -2789,7 +2799,7 @@ function goSns(shareTy){
 <input type="hidden" name="currPage" value="1" />
 <input type="hidden" name="cnpCd" value="" />
 <input type="hidden" name="xssChk" value="N" />
-<input type="hidden" name="panEdDt" value="20261130" />
+<input type="hidden" name="panEdDt" value="20261202" />
 <input type="hidden" name="listCo" value="50" />
 <input type="hidden" name="prevListCo" value="50" />
 <input type="hidden" name="panSs" value="공고중" />
@@ -2798,7 +2808,7 @@ function goSns(shareTy){
 <input type="hidden" name="maxSn" value="50" />
 <input type="hidden" name="mvinQf" value="" />
 <input type="hidden" name="viewType" value="" />
-<input type="hidden" name="panStDt" value="20260930" />
+<input type="hidden" name="panStDt" value="20261002" />
 <input type="hidden" name="mi" value="1027" />
 <input type="hidden" name="srchUppAisTpCd" value="053954" />
 <input type="hidden" name="srchY" value="N" />
