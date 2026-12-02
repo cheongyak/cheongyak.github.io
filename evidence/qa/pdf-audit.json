@@ -8,8 +8,8 @@
  },
  "errors": [
   {
-   "notice": "2026000592",
-   "name": "경북도청 푸르지오 퍼스티온",
+   "notice": "2026000563",
+   "name": "더샵 트리센트(조합원 자격상실 세대분)",
    "error": "RemoteProtocolError: Server disconnected without sending a response."
   }
  ],
@@ -82,7 +82,65 @@
   {
    "notice": "2026000592",
    "name": "경북도청 푸르지오 퍼스티온",
-   "error": "RemoteProtocolError: Server disconnected without sending a response."
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000592&pblancNo=2026000592",
+   "attachments": 1,
+   "pdfs": 1,
+   "attachment_list": [
+    {
+     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000592&pblancNo=2026000592&atchmnflSeqNo=2024049&atchmnflSn=7",
+     "bytes": 1181529,
+     "pages": 76,
+     "chars": 164260,
+     "head": "- 1 - 1 공통 유의사항 ■ 한국부동산원 청약홈 콜센터는 청약홈 홈페이지(www.applyhome.co.kr) 이용안내 및 기본적인 청약자격"
+    }
+   ],
+   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000592&pblancNo=2026000592&atchmnflSeqNo=2024049&atchmnflSn=7",
+   "pages": 76,
+   "pages_read": 76,
+   "chars_read": 164335,
+   "empty_pages": [],
+   "chars_per_page_min": 337,
+   "fields": {
+    "need_head": false,
+    "price_cap": true,
+    "residence_duty": 0,
+    "rewin_years": 10,
+    "account_months": 6,
+    "ext": 0.0793,
+    "residence": {
+     "area": "경상북도 예천군",
+     "months": 0,
+     "since": null
+    }
+   },
+   "fields_merged": {
+    "need_head": false,
+    "price_cap": true,
+    "residence_duty": 0,
+    "rewin_years": 10,
+    "account_months": 6,
+    "ext": 0.0793,
+    "residence": {
+     "area": "경상북도 예천군",
+     "months": 0,
+     "since": null
+    }
+   },
+   "fields_pdfium": {
+    "need_head": false,
+    "price_cap": true,
+    "residence_duty": 0,
+    "rewin_years": 10,
+    "account_months": 6,
+    "ext": 0.0793,
+    "residence": {
+     "area": "경상북도 예천군",
+     "months": 0,
+     "since": null
+    }
+   },
+   "pdfium_chars": 161835,
+   "problem": []
   },
   {
    "notice": "2026000589",
@@ -1396,62 +1454,7 @@
   {
    "notice": "2026000563",
    "name": "더샵 트리센트(조합원 자격상실 세대분)",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000563&pblancNo=2026000563",
-   "attachments": 1,
-   "pdfs": 1,
-   "attachment_list": [
-    {
-     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000563&pblancNo=2026000563&atchmnflSeqNo=2023138&atchmnflSn=2",
-     "bytes": 1051602,
-     "pages": 73,
-     "chars": 155485,
-     "head": "- 1 - ※ 단지 주요정보 (분양문의) 1600-3384 주택유형 해당지역 기타지역 규제지역여부 민영주택 부산광역시 1년 이상 계속 거주자 ("
-    }
-   ],
-   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000563&pblancNo=2026000563&atchmnflSeqNo=2023138&atchmnflSn=2",
-   "pages": 73,
-   "pages_read": 73,
-   "chars_read": 155557,
-   "empty_pages": [],
-   "chars_per_page_min": 523,
-   "fields": {
-    "need_head": false,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "account_months": 6,
-    "residence": {
-     "area": "부산광역시",
-     "months": 12,
-     "since": "2025-11-13"
-    }
-   },
-   "fields_merged": {
-    "need_head": false,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "account_months": 6,
-    "residence": {
-     "area": "부산광역시",
-     "months": 12,
-     "since": "2025-11-13"
-    }
-   },
-   "fields_pdfium": {
-    "need_head": false,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "account_months": 6,
-    "residence": {
-     "area": "부산광역시",
-     "months": 12,
-     "since": "2025-11-13"
-    }
-   },
-   "pdfium_chars": 155143,
-   "problem": []
+   "error": "RemoteProtocolError: Server disconnected without sending a response."
   },
   {
    "notice": "2026000560",
