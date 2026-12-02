@@ -109,6 +109,40 @@ def market_fallback(out: list, today: date, log: list[str], path: Optional[Path]
         log.append(f"[경고·시세] 실거래가 조회 실패 {failed}건 → 지난 조회값 사용 {used}건, 시세 없음 {failed - used}건")
 
 
+MARKET_DROP_MIN = 10        # 시세 급감 경고: 지난 실행에 시세가 있던 주택형 중 조용히 사라진 수가 이 이상이고
+MARKET_DROP_RATIO = 0.1     # 그 비율이 이 이상일 때만 (11-03~12-02 수집 61번 되짚기: 평소 0~4건, 11-28 07:30 사고 241건)
+
+
+def _mv(x, k):
+    return x.get(k) if isinstance(x, dict) else getattr(x, k, None)
+
+
+def market_drop_check(out: list, prev_rows: list, log: list[str],
+                      min_lost: int = MARKET_DROP_MIN, min_ratio: float = MARKET_DROP_RATIO) -> int:
+    """지난 실행에 시세가 있던 주택형이 이번에 '조회는 성공했는데' 시세가 없어진 수를 센다 (기능 market_drop_check, 2026-12-02).
+    2026-11-28 07:30 실거래가 API 가 전 지역 0건을 '성공'으로 답해 시세 241건이 조용히 사라진 사고를 아무 검사도 잡지 못했다(HANDOFF -147).
+    전부 0건은 이제 rt.all_empty() 가 막지만, 일부 지역만 0건으로 답하는 꼴은 여전히 조용히 지나간다.
+    조회 실패(MARKET_FAIL_NOTE)로 시세가 없는 것은 이미 [경고·시세] 줄이 세므로 빼고, 보관 시세를 쓴 것은 시세가 있으니 세지 않는다.
+    시세를 바꾸지 않는다 — 기록 줄([경고·시세 급감], 수집 알림 이슈로 감)만 남긴다. 돌려주는 값은 사라진 수."""
+    prev = {_mv(r, "id"): r for r in prev_rows or []}
+    had = lost = 0
+    names: list[str] = []
+    for L in out:
+        p = prev.get(_mv(L, "id"))
+        if p is None or _mv(p, "mkt_low") is None:
+            continue
+        had += 1
+        if _mv(L, "mkt_low") is None and _mv(L, "mkt_note") != MARKET_FAIL_NOTE:
+            lost += 1
+            n = f"{_mv(L, 'name') or ''} {_mv(L, 'unit') or ''}".strip()
+            if len(names) < 5:
+                names.append(n)
+    if had and lost >= min_lost and lost >= had * min_ratio:
+        log.append(f"[경고·시세 급감] 지난 실행에 시세가 있던 주택형 {had}건 중 {lost}건이 이번엔 조회는 됐는데 시세가 없어요"
+                   f" (예: {', '.join(names)}) — 실거래가 응답이 일부 지역만 0건일 수 있어요. [시세 부족·원인] 줄의 '6개월 매매' 건수를 확인")
+    return lost
+
+
 def reg_kind(raw: dict) -> Optional[str]:
     """청약홈 투기과열지구·조정대상지역 값 → '투기과열'·'조정'·'비규제'. 둘 다 모르면 None (주소로 짐작하지 않음 — 법령 비율 대조에만 쓴다)"""
     sp, ad = raw.get("speculative"), raw.get("adjusted")
@@ -845,6 +879,8 @@ def run(dry_run: bool = False, today: Optional[date] = None, read_notices: bool 
     except Exception:
         pass
     prev = {x["id"]: x for x in prev_rows}
+    if out and prev_rows and feature_on("market_drop_check"):   # 기능 market_drop_check (2026-12-02) — 꺼져 있으면 예전 그대로
+        market_drop_check(out, prev_rows, log)
     if out and prev_rows:
         restore_missing_category(out, prev_rows, today, log)
     if not out and prev_rows:
