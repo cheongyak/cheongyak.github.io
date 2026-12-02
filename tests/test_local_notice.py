@@ -51,7 +51,7 @@ def test_find_post_and_pdf_on_agency_pages():
 def test_collector_fills_schedule_and_rents(monkeypatch, tmp_path):
     N = {"id": "LOC-21629", "inst": "안양도시공사", "name": NAME, "url": "https://auchome.auc.or.kr",
          "schedule": [{"complex": "평촌두산위브더프라임아파트", "apply_start": "2026-11-30", "apply_end": "2027-03-31", "winner": "2027-03-31"}],
-         "rents": []}
+         "rents": [{"complex": "평촌두산위브더프라임아파트", "type": "아파트", "group": None, "deposit": 135600000, "rent": 553700}]}   # 12-02 실제 API 값(계층 없음)
     monkeypatch.setitem(LN.HOSTS, "auchome.auc.or.kr", lambda name, client, log: {"pdf": b"%PDF-x", "file": "공고문.pdf", "post": "281"})
     monkeypatch.setattr("app.notice_pdf.pdf_text", lambda data: TEXT)
     monkeypatch.setattr(local_rental, "TXT", tmp_path)
@@ -59,7 +59,8 @@ def test_collector_fills_schedule_and_rents(monkeypatch, tmp_path):
     assert local_rental.read_notices([N], log, client=object()) == 1
     s = N["schedule"][0]
     assert (s["apply_start"], s["apply_end"], s["winner"]) == ("2026-12-14", "2026-12-18", "2027-03-31")   # 발표일은 API 값 그대로
-    assert len(N["rents"]) == 6 and N["read"]["file"] == "공고문.pdf" and N["read"]["apply_api"] == [["2026-11-30", "2027-03-31"]]
+    assert len(N["rents"]) == 6 and N["read"]["rents_api"][0]["deposit"] == 135600000   # 공고문 6줄이 API 1줄보다 우선, API 값은 대조용
+    assert N["read"]["file"] == "공고문.pdf" and N["read"]["apply_api"] == [["2026-11-30", "2027-03-31"]]
     assert (tmp_path / "LOC-21629.txt").exists()
     assert "API ['2026-11-30', '2027-03-31']" in log[-1]
 

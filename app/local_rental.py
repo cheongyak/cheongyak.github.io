@@ -152,7 +152,8 @@ def read_notices(notices: list[dict], log: list[str], client: Optional[httpx.Cli
             if ap:
                 for s in N["schedule"] or [{}]:
                     s.update({k: ap[k] for k in ("apply_start", "apply_end", "apply_time")})
-            if rents and not N["rents"]:
+            if rents:   # 공고문 표가 계층(청년 소득 유무·신혼부부 등)까지 있어 우선. API 값(단지마다 한 줄, 계층 없음)은 대조용으로 남김
+                N["read"]["rents_api"] = N["rents"]
                 N["rents"] = rents
             n += 1
             log.append(f"[지방 공고문] {N['id']} {N['inst']} '{got['file']}' {len(text)}자 · 접수 {ap['apply_start'] + '~' + ap['apply_end'] if ap else '못 읽음'}"
