@@ -6209,7 +6209,7 @@ function rentalCta(N){
   if (!url && !N.notice_pdf) return '';
   const sh = rIsSH(N), ghN = rIsGH(N), pvN = rIsPVT(N), loN = rIsLOC(N), ev = sh ? 'sh' : ghN ? 'gh' : pvN ? 'pvt' : loN ? 'local' : 'lh';   /* 기능 sh_rental: SH 공고는 SH 인터넷청약시스템 공고 화면으로, 기능 gh_rental: GH 공고는 GH 누리집 공고 글로 */
   return `<div class="dcta" role="region" aria-label="공고 바로가기"><span class="small muted">신청은 ${sh ? 'SH 인터넷청약시스템' : ghN ? 'GH 청약센터' : pvN ? '청약홈' : loN ? esc(N.inst || '공급기관') : 'LH 청약플러스'}·공고문 접수처에서 · 모집공고문을 꼭 확인하세요</span>
-    <div class="dcta-row">${N.notice_pdf ? `<a class="btn ghost" href="${esc(N.notice_pdf)}" target="_blank" rel="noopener" data-ev="${ev}-cta-pdf">모집공고문</a>` : ''}${tel ? `<a class="btn ghost" href="tel:${esc(tel[0].replace(/-/g, ''))}" data-ev="${ev}-cta-tel">문의 전화</a>` : ''}${url ? `<a class="btn dcta-main" href="${esc(url)}" target="_blank" rel="noopener" data-ev="${ev}-cta-apply">${sh ? 'SH 공고' : ghN ? 'GH 공고' : pvN ? '청약홈 공고' : 'LH 청약플러스 공고'} ↗</a>` : ''}</div></div>`;
+    <div class="dcta-row">${N.notice_pdf ? `<a class="btn ghost" href="${esc(N.notice_pdf)}" target="_blank" rel="noopener" data-ev="${ev}-cta-pdf">모집공고문</a>` : ''}${tel ? `<a class="btn ghost" href="tel:${esc(tel[0].replace(/-/g, ''))}" data-ev="${ev}-cta-tel">문의 전화</a>` : ''}${url ? `<a class="btn dcta-main" href="${esc(url)}" target="_blank" rel="noopener" data-ev="${ev}-cta-apply">${sh ? 'SH 공고' : ghN ? 'GH 공고' : pvN ? '청약홈 공고' : loN ? esc(N.inst || '공급기관') + ' 공고' : 'LH 청약플러스 공고'} ↗</a>` : ''}</div></div>`;
 }
 /* 공공지원 민간임대 주택형별 공급금액·청약신청금 (기능 pvt_rental). 청약홈 API 값 = 청약홈 공고 화면 '공급금액(만원, 주택형별 최고)·청약신청금'
    (2026-10-21 울산반구 수자인 더센트럴 2026850052 화면과 대조). 임대보증금·월 임대료는 API·화면에 없어 모집공고문 확인 */
@@ -6228,7 +6228,7 @@ function vRDetail(){
   const N = RENTAL && RENTAL.notices.find(x => x.id === S.rid);
   if (!N) return vRental();
   const T = N.terms, J = hasProfile() ? rentalJudgeSafe(N, S.profile) : null, h = J ? rHead(J.s) : null;
-  const pdf = N.notice_pdf ? src(null, ['모집공고문 PDF', N.notice_pdf]) : src(null, [`모집공고문 (${rSrc(N)})`, null]);
+  const pdf = N.notice_pdf ? src(null, ['모집공고문 PDF', N.notice_pdf]) : on('local_rental_read') && rIsLOC(N) && N.read ? src(null, [`${N.inst || '공급기관'} 모집공고문 「${N.read.file}」(누리집 공지사항)`, null]) : src(null, [`모집공고문 (${rSrc(N)})`, null]);   /* 기능 local_rental_read: 지방 공사 공고문을 받아 읽은 접수 기간·임대조건 — 공고문은 POST 내려받기라 바로 가는 주소가 없어 이름만 (2026-12-02) */
   const pdfs = (N.files || []).filter(f => f.kind && /PDF/i.test(f.kind) && /공고/.test(f.kind));
   const ex = N.type === '공공임대' ? '기준 없음' : '이번 공고 미적용';
   const lim = v => v === 'excluded' ? ex : v === 'none' ? '개별 기준 없음(총자산에 포함)' : v == null ? '공고문 확인' : v === 0 ? '자동차 소유 불가' : manW(v) + ' 이하';
@@ -6298,7 +6298,7 @@ function vRDetail(){
     ${(N.units || []).length ? `<div class="rows" style="margin-top:4px">${N.units.map(u => `<div class="row small"><span>${esc(u.complex || '')} ${esc(u.type || '')}</span><span>${u.area ? '전용 ' + u.area + '㎡' : ''}${u.now_households != null ? (u.area ? ' · ' : '') + u.now_households + '세대' : ''}</span></div>`).join('')}</div>` : ''}
     ${rIsPVT(N) ? pvtMoney(N) : rIsSH(N) || rIsGH(N) ? `${ghExtraHtml(N, 'sum') || '<p class="small" style="margin:4px 0 0">보증금·월 임대료와 주택 목록은 공고문을 확인하세요.</p>'}
     <span class="small muted">${(N.schedule || []).some(x => x.apply_start) ? '접수 기간 ' : '접수 기간 · 공고문 확인 '}${pdf}</span></section>` : `<h3 style="margin:6px 0 0;font-size:15px">보증금·월 임대료</h3>${lhRentTable(N)}
-    <span class="small muted">${rIsLOC(N) ? `일정·단지·보증금·월세 출처: 국토교통부 마이홈포털 공공주택 모집공고(${esc(N.inst || '')})${N.myhome_url ? ` · <a href="${esc(N.myhome_url)}" target="_blank" rel="noopener">마이홈포털 공고</a>` : ''}.` : `일정·주택형 출처: LH 청약플러스 공고 · 보증금·월세 ${pdf} (임대조건 표).`} 계약 때 바뀔 수 있고 보증금과 월세는 서로 바꿀 수 있어요(전환). 임대조건은 당첨 뒤 내는 금액이고 신청 자격과는 따로예요.</span></section>`}`;
+    <span class="small muted">${rIsLOC(N) && on('local_rental_read') && N.read ? `접수 기간·보증금·월세 출처: ${esc(N.inst || '공급기관')} 모집공고문 「${esc(N.read.file || '')}」(누리집 공지사항) · 단지·공급 호수·당첨자 발표: 국토교통부 마이홈포털 공공주택 모집공고${N.myhome_url ? ` · <a href="${esc(N.myhome_url)}" target="_blank" rel="noopener">마이홈포털 공고</a>` : ''}.` : rIsLOC(N) ? `일정·단지·보증금·월세 출처: 국토교통부 마이홈포털 공공주택 모집공고(${esc(N.inst || '')})${N.myhome_url ? ` · <a href="${esc(N.myhome_url)}" target="_blank" rel="noopener">마이홈포털 공고</a>` : ''}.` : `일정·주택형 출처: LH 청약플러스 공고 · 보증금·월세 ${pdf} (임대조건 표).`} 계약 때 바뀔 수 있고 보증금과 월세는 서로 바꿀 수 있어요(전환). 임대조건은 당첨 뒤 내는 금액이고 신청 자격과는 따로예요.</span></section>`}`;
   const fold = (t, body) => body ? `<details class="rfold"><summary>${t}</summary>${body.replace(/^\s*<section class="card">(<h2[^>]*>[^<]*<\/h2>)?/, '<div class="rfold-in">').replace(/<\/section>\s*$/, '</div>')}</details>` : '';
   return secTop + secFlag + hero + secJudge.replace('<section class="card">', '<section class="card" id="rsec-elig">') + sumCard + fold('공고문 자격 기준 보기', secCrit.trim()) + fold('단지 정보', secCx.trim()) + secFoot;
 }

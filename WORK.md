@@ -4,6 +4,17 @@
 2026-09-29 12:55 이전 항목은 규칙을 만들기 전 작업을 커밋 기록으로 정리한 것이라 백업 브랜치가 없어요.
 그 시점으로 되돌릴 때는 해당 커밋 번호로 `git revert` 를 써요.
 
+## 2026-12-02 09:16 · 지방 공사 공고문 읽기 — 안양도시공사 청년 행복주택(삼신6차·비산초교) 접수 기간·보증금·월세 (v1.97.0, 기능 local_rental_read)
+- 요청: 운영자 '안양시 청년 행복주택 예비입주자(삼신6차·비산초교, 안양도시공사) 왜 PDF 못 읽어?' → '진행해'
+- 조사(local-probe.yml, 4번 실행): 마이홈포털 상세 화면은 Actions 에서 시간 초과(해외 접속 막힘 추정), 광주도시공사 연결 끊김, 경북개발공사 404(첫 화면도), 강원개발공사 공고 글·첨부 링크 보임(내려받기는 PDF 가 아니게 옴 — 다음에), 안양도시공사 누리집은 자바스크립트 화면: POST /jsp/guser/notice_list.jsp → notice_view('281') → POST notice_view.jsp → file_download('209','466') → POST /jsp/admin/fileDownload.jsp = '청년임대주택 예비입주자 모집공고문(삼신6차,비산초교).pdf' 50,358자
+- 대조: 공고문 78줄 '인터넷 청약 … 신청기간 : 2026.12.14.(월) 10:00 ~ 12.18.(금) 17:00' ↔ 마이홈 API 접수 2026-11-30~2027-03-31(화면이 이 값) — 데이터 오류. 임대조건 표 167~187줄(삼신6차 59 청년 소득 없음 115,260,000/470,640 …, 비산초교 주변 형 표기 없음)
+- 변경: app/local_notice.py(안양 받기·접수 기간·임대조건 읽기, 계약금+잔금=보증금·계약금 10% 맞는 줄만, 형 숫자는 같은 지구 안에서만), app/local_rental.py read_notices(스위치 local_rental_read, 글 evidence/local, API 접수 값은 read.apply_api 에 남김), local-rental.yml 저장에 evidence/local. 화면: 지방 공사 출처 문구 '접수 기간·보증금·월세 출처: 안양도시공사 모집공고문 「…pdf」(누리집 공지사항)'(공고문은 POST 내려받기라 링크 없이 이름만), 지방 공사 버튼 'LH 청약플러스 공고' → '<기관> 공고'. 조사 도구 tools/qa/local_notice_probe.py 는 남김
+- 파일: app/local_notice.py, app/local_rental.py, .github/workflows/local-rental.yml, docs/config.json, docs/index.html, tests/test_local_notice.py, docs/changelog.json, VERSIONS.md, FEATURES.md, HANDOFF.md, WORK.md (+ 조사: tools/qa/local_notice_probe.py, .github/workflows/local-probe.yml, evidence/qa/local-probe*, evidence/local)
+- 확인: 새 시험 6/6(실제 공고문 글·누리집 화면으로 — 접수 기간·임대조건 6줄·숫자 짝 틀리면 버림·글 번호 281·첨부 209/466·모르는 기관은 그대로), 전체 pytest 654 통과·3 건너뜀, 판정 1070/1070, 스냅샷 0, e2e 34/34, 크로미움으로 안양 상세(공고문 값 넣은 데이터): 'D-12 · 12.14~12.18', 보증금·월세 6줄, 출처 문구, 버튼 '안양도시공사 공고 ↗'. 올린 뒤 지방 공사 수집 결과 확인
+- 기능: local_rental_read
+- 버전: v1.97.0
+- 백업: backup/20261202-0835
+
 ## 2026-12-02 08:35 · 지방 공사 임대 공고문 찾기 점검(조사 단계) — 안양도시공사 등 PDF 를 못 읽는 이유
 - 요청: 운영자 '안양시 청년 행복주택 예비입주자(삼신6차·비산초교, 안양도시공사) 왜 PDF 못 읽어?' → '진행해'
 - 원인: 지방 공사 공고(LOC-21629 등 6건·4기관)는 마이홈포털 목록 API 로만 모음(app/local_rental.py 1단계) — API 에 공고문 파일 주소가 없어 files [] · notice_pdf null, 보증금·월세도 0 으로 와 비어 있음. 못 읽은 것이 아니라 받지 않음. 안양은 url 이 누리집 첫 화면(https://auchome.auc.or.kr)뿐

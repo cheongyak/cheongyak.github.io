@@ -108,6 +108,61 @@ def build(rows: list[dict], today: date) -> tuple[list[dict], dict]:
     return sorted(by.values(), key=lambda n: n["posted"] or "", reverse=True), count
 
 
+def feature_on(name: str) -> bool:
+    try:
+        return json.loads((ROOT / "docs" / "config.json").read_text(encoding="utf-8")).get("features", {}).get(name) is not False
+    except Exception:
+        return True
+
+
+TXT = ROOT / "evidence" / "local"
+
+
+def read_notices(notices: list[dict], log: list[str], client: Optional[httpx.Client] = None) -> int:
+    """2단계(기능 local_rental_read, 2026-12-02): 받는 길을 아는 기관(app/local_notice.HOSTS)은 공고문 PDF 를 받아
+    접수 기간·임대조건을 공고문 값으로. 글은 evidence/local/<id>.txt. 받거나 읽지 못하면 1단계 값 그대로. 반환: 읽은 공고 수"""
+    from app import local_notice as LN
+    from app.notice_pdf import pdf_text, pdf_text_alt
+    TXT.mkdir(parents=True, exist_ok=True)
+    own = client is None
+    client = client or httpx.Client(timeout=40, follow_redirects=True, headers={"User-Agent": LN.UA, "Accept-Language": "ko-KR,ko;q=0.9"})
+    n = 0
+    try:
+        for N in notices:
+            get = LN.HOSTS.get(LN.host_of(N.get("url")) or "")
+            if not get:
+                continue
+            try:
+                got = get(N["name"], client, log)
+            except Exception as e:
+                log.append(f"[지방 공고문] {N['id']} {N['inst']} 받기 실패 {e.__class__.__name__}")
+                continue
+            if not got:
+                continue
+            text = pdf_text(got["pdf"])
+            if len(text or "") < 500:
+                text = pdf_text_alt(got["pdf"]) or text
+            if len(text or "") < 500:
+                log.append(f"[지방 공고문] {N['id']} '{got['file']}' 글을 못 읽음({len(text or '')}자)")
+                continue
+            (TXT / f"{N['id']}.txt").write_text(text, encoding="utf-8")
+            ap, rents = LN.read_apply(text), LN.read_rents(text)
+            N["read"] = {"source": "모집공고문", "file": got["file"], "post": got.get("post"), "chars": len(text),
+                         "apply_quote": ap["quote"] if ap else None, "apply_api": [[s.get("apply_start"), s.get("apply_end")] for s in N["schedule"]]}
+            if ap:
+                for s in N["schedule"] or [{}]:
+                    s.update({k: ap[k] for k in ("apply_start", "apply_end", "apply_time")})
+            if rents and not N["rents"]:
+                N["rents"] = rents
+            n += 1
+            log.append(f"[지방 공고문] {N['id']} {N['inst']} '{got['file']}' {len(text)}자 · 접수 {ap['apply_start'] + '~' + ap['apply_end'] if ap else '못 읽음'}"
+                       f" (API {N['read']['apply_api'][0] if N['read']['apply_api'] else None}) · 임대조건 {len(rents)}줄")
+    finally:
+        if own:
+            client.close()
+    return n
+
+
 def main() -> int:
     now = datetime.now(KST)
     key = os.environ.get("DATA_GO_KR_KEY", "")
@@ -129,6 +184,8 @@ def main() -> int:
     log.append(f"[공급기관] {insts}")
     notices, count = build(rows, now.date())
     log.append(f"[거름] {count} → 공고 {len(notices)}건")
+    if feature_on("local_rental_read") and notices:
+        read_notices(notices, log)
     for N in notices:
         s = N["schedule"][0] if N["schedule"] else {}
         log.append(f"[공고] {N['id']} {N['inst']} · {N['type']} · {N['name'][:40]} · 접수 {s.get('apply_start')}~{s.get('apply_end')} · 단지 {len(N['complexes'])} · 임대조건 {len(N['rents'])}줄")
