@@ -6,7 +6,7 @@
   git fetch --shallow-since=2026-11-01 origin main      # 작업 환경 클론이 얕으면 먼저 기록을 받는다
   python -m tools.qa.market_drop [--since 2026-11-01] [--rev origin/main]
 
-2026-12-02 결과(11-03~12-02, 61번): 걸린 실행은 11-28 07:30(241/241) 하나, 평소 사라짐 0~4건.
+2026-12-02 결과(11-03~12-02, 60번 비교): 걸린 실행은 11-28 07:30(241/241) 하나, 평소 사라짐 0~4건.
 """
 from __future__ import annotations
 

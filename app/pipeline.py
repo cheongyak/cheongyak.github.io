@@ -110,7 +110,7 @@ def market_fallback(out: list, today: date, log: list[str], path: Optional[Path]
 
 
 MARKET_DROP_MIN = 10        # 시세 급감 경고: 지난 실행에 시세가 있던 주택형 중 조용히 사라진 수가 이 이상이고
-MARKET_DROP_RATIO = 0.1     # 그 비율이 이 이상일 때만 (11-03~12-02 수집 61번 되짚기: 평소 0~4건, 11-28 07:30 사고 241건)
+MARKET_DROP_RATIO = 0.1     # 그 비율이 이 이상일 때만 (11-03~12-02 수집 60번 비교 되짚기: 평소 0~4건, 11-28 07:30 사고 241건)
 
 
 def _mv(x, k):
