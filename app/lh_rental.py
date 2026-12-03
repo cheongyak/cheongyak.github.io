@@ -76,6 +76,19 @@ def _int(s) -> Optional[int]:
     return int(v) if v is not None else None
 
 
+SUMMARY_NAME = re.compile(r"요약|팸플릿|리플릿|안내문")
+
+
+def pick_notice_pdf(files: list) -> Optional[str]:
+    """'공고문(PDF)' 첨부 중 본 공고문을 고른다. 요약본이 같이 붙은 공고는 요약본을 건너뛴다
+    (2026-12-04 고흥도양 고령자복지주택 2015122300021116 — 첫 첨부 '…_공고문요약_최종.pdf' 를 받아 소득·자산 기준이 없는 안내문만 읽음,
+    본 공고문 '…_최초_입주자_모집공고(안)(2026.12.03.공고)_최종.pdf' 는 두 번째 첨부). 본문 후보가 없으면 예전처럼 첫 번째."""
+    c = [f for f in files if f.get("kind") and "PDF" in f["kind"].upper() and "공고" in f["kind"]]
+    full = [f for f in c if not SUMMARY_NAME.search(f.get("name") or "")]
+    f = (full or c or [None])[0]
+    return f["url"] if f else None
+
+
 def notice_record(row: dict, dtl, spl) -> dict:
     """목록 한 줄 + 상세 + 공급 응답 → 화면용 공고 한 건. API 에 없는 값은 만들지 않는다(None)."""
     sched = []
@@ -136,7 +149,7 @@ def notice_record(row: dict, dtl, spl) -> dict:
         "files": files,
         "etc": (etc or "")[:4000] or None,
         "office": office,
-        "notice_pdf": next((f["url"] for f in files if f["kind"] and "PDF" in f["kind"].upper() and "공고" in f["kind"]), None),
+        "notice_pdf": pick_notice_pdf(files),
         "notice_text": None,      # evidence/lh/<id>.txt 를 읽었으면 글자 수
         "rents": [],              # app/lh_terms.parse_lh_rents — 공고문 임대조건 표 (보증금 계 = 계약금 + 잔금 검사 통과한 줄만)
         "terms": None,            # app/lh_terms.parse_lh_terms — 계층별 무주택·소득·자산·자동차 기준
