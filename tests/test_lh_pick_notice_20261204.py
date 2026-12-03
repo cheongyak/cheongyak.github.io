@@ -34,3 +34,25 @@ def test_only_summary_falls_back():
 
 def test_none():
     assert pick_notice_pdf([_f("기타 첨부파일", "양식.hwpx", "3")]) is None
+
+
+# ── 같은 공고 본 공고문의 새 꼴 두 가지 (2026-12-04) ──
+def test_income_add_per_plain_basis_needs_table_match():
+    """'8인을 초과하는 가구의 기준소득은 1인 증가 시마다, 959,198원씩' — 100% 열 8인 − 7인 과 같을 때만 받는다"""
+    from pathlib import Path
+    from app.lh_terms import income_add_per
+    t = (Path(__file__).resolve().parents[1] / "evidence/lh/2015122300021116.txt").read_text(encoding="utf-8")
+    assert income_add_per(t) == 959198
+    assert income_add_per(t.replace("959,198원씩", "959,199원씩")) is None      # 표와 안 맞으면 읽지 않음
+    assert income_add_per("8인을 초과하는 가구의 기준소득은 1인 증가 시마다, 959,198원씩 증가합니다.") is None   # 표가 없으면 읽지 않음
+
+
+def test_rent_row_after_rejected_row_gets_its_own_group():
+    """계 ≠ 계약금 + 잔금 인 줄(원문 오타)이 버려진 뒤, 다음 줄 금액에 버려진 줄의 구간 이름을 붙이지 않는다"""
+    from app.lh_terms import parse_lh_rents
+    t = ("【41AS】 구간별 임대조건 임대보증금 월임대료 계 계약금(5%) 잔금(95%) "
+         "1구간 8,932,000 446,600 8,485,400 124,410 + - 8,932,000 124,410 - 5,000,000 3,932,000 138,990 "
+         "2구간 10,208,000 510,400 9,767,600 142,190 + - 10,208,000 142,190 - 6,000,000 4,208,000 159,690 "
+         "3구간 12,761,000 638,050 12,122,950 177,740 + - 12,761,000 177,740 - 7,000,000 5,761,000 198,150 ")
+    rows = {(r["group"], r["deposit"], r["rent"]) for r in parse_lh_rents(t, ["41AS"])}
+    assert rows == {("1구간", 8932000, 124410), ("3구간", 12761000, 177740)}

@@ -468,7 +468,15 @@ def income_table(t: str) -> Optional[dict]:
 def income_add_per(t: str) -> Optional[int]:
     """기준 중위소득 표의 8인 초과 가구: '8인을 초과하는 가구의 기준 중위소득(100%)은 1인 증가 시마다, 959,198원씩 증가'"""
     m = re.search(r"8인을\s?초과하는\s?가구의\s?기준\s?중위소득\s?\(100%\)\s?은\s?1인\s?증가\s?시마다,?\s?([\d,]+)\s?원", t)
-    return _int(m.group(1)) if m else None
+    if m:
+        return _int(m.group(1))
+    # '8인을 초과하는 가구의 기준소득은 1인 증가 시마다, 959,198원씩 증가' (2026-12-04 고흥도양 고령자복지주택 2015122300021116) —
+    # '중위'·'(100%)' 가 빠져 어느 열인지 문장만으로는 모르므로, 같은 공고문 100% 열의 8인 − 7인 차이와 같을 때만 받는다
+    m = re.search(r"8인을\s?초과하는\s?가구의\s?기준\s?소득\s?은\s?1인\s?증가\s?시마다,?\s?([\d,]+)\s?원", t)
+    tb = income_table(t) if m else None
+    if m and tb and tb.get("8") and tb.get("7") and tb["8"] - tb["7"] == _int(m.group(1)):
+        return _int(m.group(1))
+    return None
 
 
 SIDO_SHORT = {"서울특별시": "서울", "부산광역시": "부산", "대구광역시": "대구", "인천광역시": "인천", "광주광역시": "광주", "대전광역시": "대전", "울산광역시": "울산",
@@ -763,8 +771,10 @@ def _rent_group(lbl: str) -> Optional[str]:
     for pat, name in ((r"「?가」?군", "가군"), (r"「?나」?군", "나군")):
         if re.search(pat, l):
             return name
-    if (m := re.search(r"(\d)구간", l)):
-        return f"{m.group(1)}구간"
+    if (m := re.findall(r"(\d)구간", l)):
+        # 맨 뒤(금액 바로 앞) 구간 — 앞 줄이 계 ≠ 계약금 + 잔금이라 버려지면 그 줄 이름도 글에 남는다
+        # (2026-12-04 고흥도양 2015122300021116 41AS '2구간 10,208,000 510,400 9,767,600' 원문 오타로 버려지고 3구간 금액이 '2구간'으로 읽힘)
+        return f"{m[-1]}구간"
     if re.search(r"청년\(?소득(?:無|X|없)", l):
         return "대학생·청년(소득 없음)" if "대학생" in l else "청년(소득 없음)"
     if re.search(r"소득\)?\s?(?:有|O|있)", l):
