@@ -810,7 +810,7 @@
     "how": "합친 뒤 수집이 돈 다음 docs/listings.json 의 힐스테이트 거제시그니처 84B·112A mkt_note",
     "expect": "'같은 시 준공'으로 시작하고, 구 없는 시·군 공고(lawd-cache names 가운데 이름이 …시/…군) mkt_note 에 '같은 구'가 없음"
    },
-   "notes": "12-03 밤: run-log [검증] 마진율 경고를 살피다 발견. 지금 공고 전체로 area_name 돌려 이상한 말 0. QA 보고 도구 market_balance_report 는 예전 말 그대로(내부용)"
+   "notes": "12-03 밤: run-log [검증] 마진율 경고를 살피다 발견. 지금 공고 전체로 area_name 돌려 이상한 말 0. QA 보고 도구 market_balance_report 는 예전 말 그대로(내부용) · 12-04 05:45: 수집 커밋과 evidence/qa/lh-pdf-tools.json 충돌 — 두 번째 커밋을 commit -a 로 해 pytest 가 찍은 날짜가 딸려 들어감(12-02 lessons 와 같은 실수, 2번째). main 을 합쳐 그 파일은 main 값으로 풀고 올림 → clean"
   }
  ]
 }
