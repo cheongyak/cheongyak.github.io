@@ -10,6 +10,7 @@
 - 원문 문장: 입주자격 '①65세 이상인 무주택세대구성원(단, 혼인중이 아닌 경우로서 단독세대주로 입주하려는 사람은 무주택자)으로서 ②자산・소득 기준을 충족한 자', 자산 '총자산가액 345,000,000원 이하 … 자동차가액 45,420,000원 이하'(0인 열), 소득 '1인 (+20%p) 170% … 2인 (+10%p) 160% … 3인 이상 (+0%p) 150%'
 - 파일: app/lh_terms.py, tests/golden/lh_rental.json(2015122300021116), tests/qa/lh/rental_units.json, tests/test_lh_pick_notice_20261204.py, docs/changelog.json, VERSIONS.md, WORK.md, HANDOFF.md
 - 확인: 저장 LH 원문 전부(본문·pdfium·plumber 691개)를 고치기 전·후로 parse_lh_rents 비교 — 바뀐 줄은 21116 41AS 2구간→3구간과 plumber 글 두 개(20912 '1구간'→'3구간', 21132 '4구간'→'2구간', 둘 다 pypdf 글과 같아짐·합친 결과는 그대로). lh_reparse 로 지금 LH 27건 합친 결과 비교 — 바뀐 공고는 21116 하나(rents 2구간→3구간, income_add_per None→959198). parse_snapshot 바뀐 값 0, pytest 662 통과·1 건너뜀, judge_check 1070/1070, lh_pdf_tools 합친 결과 틀림 0, snapshot 바뀐 곳 0, e2e 34/34, 충돌 표시 없음
+- 올린 뒤: LH 임대 수집(08:2x)에서 21116 41AS 3구간 12,761,000·177,740, income_add_per 959198, 판정 검증 08:39 verify-status ok=true·flagged 없음, 못 읽음 목록에서 빠짐(7건 남음, 모두 이전 운영자 판단 대기). 이슈 #184·#185 는 해결 — 운영자 허락 받고 닫기
 - 운영자 볼 것: 원문 오타 두 줄(41AS 2구간, 상한 31AS·31BS '3,050,000 152,000 2,897,500')은 읽지 않음 — 화면은 그 줄을 '공고문 확인'
 - 기능: 없음(수정)
 - 버전: v1.97.2
