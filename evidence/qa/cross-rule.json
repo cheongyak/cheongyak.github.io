@@ -1,8 +1,8 @@
 {
- "date": "2026-12-02",
- "listings": 303,
+ "date": "2026-12-03",
+ "listings": 299,
  "profiles": 42,
- "checks": 255888,
+ "checks": 255246,
  "conflicts": 4,
  "severity": {
   "CRITICAL": 0,
@@ -13,9 +13,9 @@
   "DUTY-001": 4
  },
  "states": {
-  "WARNING": 111,
-  "NORMAL": 147,
-  "UNKNOWN": 45
+  "NORMAL": 144,
+  "WARNING": 112,
+  "UNKNOWN": 43
  },
  "examples": [
   {
@@ -84,18 +84,6 @@
   }
  ],
  "unknown": [
-  {
-   "id": "2026820014-046.0000O",
-   "name": "남양주왕숙 A-2블록 신혼희망타운(공공분양) 잔여세대 추가입주자모집공고",
-   "duty": "UNKNOWN",
-   "priceCap": "CONFIRMED"
-  },
-  {
-   "id": "2026820014-055.0000O",
-   "name": "남양주왕숙 A-2블록 신혼희망타운(공공분양) 잔여세대 추가입주자모집공고",
-   "duty": "UNKNOWN",
-   "priceCap": "CONFIRMED"
-  },
   {
    "id": "2026820013-055.0000A",
    "name": "안산신길2 A-6블록 신혼희망타운(공공분양)(본청약)",
@@ -323,11 +311,23 @@
    "name": "과천 푸르지오 라비엔오",
    "duty": "UNKNOWN",
    "priceCap": "CONFIRMED"
+  },
+  {
+   "id": "2026000414-SPELDER",
+   "name": "인천계양지구 A6블록 공공분양주택(본청약)",
+   "duty": "UNKNOWN",
+   "priceCap": "CONFIRMED"
+  },
+  {
+   "id": "2026000414-A60",
+   "name": "인천계양지구 A6블록 공공분양주택(본청약)",
+   "duty": "UNKNOWN",
+   "priceCap": "CONFIRMED"
   }
  ],
  "pageErrors": [],
  "_data": {
-  "listings": "6dfa5e4d983f",
-  "code": "ea003c4e931e"
+  "listings": "9fb263a2a36f",
+  "code": "5e5fabab776f"
  }
 }
