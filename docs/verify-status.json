@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04 06:31",
+ "at": "2026-12-04 06:47",
  "ok": false,
  "collect_run": "2026-12-04 · 공고 275건",
  "banner": null,
@@ -12,46 +12,43 @@
  "pending": [],
  "coverage_missing": 0,
  "observe": [],
- "warnings": [
-  "공공지원 민간임대 데이터가 28시간째 갱신되지 않음 (마지막 2026-12-03 02:15)",
-  "LH 주거복지·신혼희망 데이터가 28시간째 갱신되지 않음 (마지막 2026-12-03 02:04)"
- ],
+ "warnings": [],
  "freshness": [
   {
    "name": "분양",
    "updated": "2026-12-04 05:44",
-   "hours": 0.8,
+   "hours": 1.1,
    "stale": false
   },
   {
    "name": "LH 임대",
    "updated": "2026-12-04 06:10",
-   "hours": 0.4,
+   "hours": 0.6,
    "stale": false
   },
   {
    "name": "SH 임대",
-   "updated": "2026-12-03 06:33",
-   "hours": 24.0,
+   "updated": "2026-12-04 06:13",
+   "hours": 0.6,
    "stale": false
   },
   {
    "name": "GH 임대",
    "updated": "2026-12-04 06:13",
-   "hours": 0.3,
+   "hours": 0.6,
    "stale": false
   },
   {
    "name": "공공지원 민간임대",
-   "updated": "2026-12-03 02:15",
-   "hours": 28.3,
-   "stale": true
+   "updated": "2026-12-04 06:20",
+   "hours": 0.5,
+   "stale": false
   },
   {
    "name": "LH 주거복지·신혼희망",
-   "updated": "2026-12-03 02:04",
-   "hours": 28.5,
-   "stale": true
+   "updated": "2026-12-04 06:13",
+   "hours": 0.6,
+   "stale": false
   }
  ],
  "judge": {
