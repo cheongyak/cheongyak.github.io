@@ -1,42 +1,42 @@
 {
- "date": "2026-12-04 08:08",
- "golden_notices": 64,
+ "date": "2026-12-04 08:05",
+ "golden_notices": 65,
  "stat": {
   "pypdf": {
-   "ok": 683,
+   "ok": 692,
    "wrong": 0,
    "missing": 58,
-   "rent_ok": 185,
+   "rent_ok": 197,
    "rent_wrong": 0,
    "rent_missing": 0,
-   "notices": 64
+   "notices": 65
   },
   "pdfium": {
-   "ok": 684,
+   "ok": 693,
    "wrong": 0,
    "missing": 57,
-   "rent_ok": 185,
+   "rent_ok": 197,
    "rent_wrong": 0,
    "rent_missing": 0,
-   "notices": 64
+   "notices": 65
   },
   "plumber": {
-   "ok": 638,
+   "ok": 645,
    "wrong": 7,
-   "missing": 96,
-   "rent_ok": 171,
+   "missing": 98,
+   "rent_ok": 183,
    "rent_wrong": 0,
    "rent_missing": 14,
-   "notices": 64
+   "notices": 65
   },
   "merged": {
-   "ok": 686,
+   "ok": 695,
    "wrong": 0,
    "missing": 55,
-   "rent_ok": 185,
+   "rent_ok": 197,
    "rent_wrong": 0,
    "rent_missing": 0,
-   "notices": 64
+   "notices": 65
   }
  },
  "merged_wrong": 0,
@@ -69,8 +69,5 @@
   "2015122300021130 신혼부부·한부모.income_pct: fill pypdf=None, pdfium={'1': None, '2': 150, '3+': 150}, plumber={'1': None, '2': 150, '3+': 150}",
   "2015122300021129 account: majority pypdf={'months': 6, 'count': 6, 'rank2_any': True}, pdfium={'months': 6, 'count': 6, 'rank2_any': True}, plumber={'months': 6, 'count': 6, 'rank2_any': False}"
  ],
- "conflicts": [],
- "_data": {
-  "lh": "1e47f40aea03"
- }
+ "conflicts": []
 }
