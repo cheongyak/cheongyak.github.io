@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04 06:47",
+ "at": "2026-12-04 07:52",
  "ok": false,
  "collect_run": "2026-12-04 · 공고 275건",
  "banner": null,
@@ -9,45 +9,47 @@
    "자동 검증(임대 공고문 못 읽음): (공고) 공고문에서 계층 기준을 읽지 못함"
   ]
  },
- "pending": [],
+ "pending": [
+  "경고 범위 화면"
+ ],
  "coverage_missing": 0,
  "observe": [],
  "warnings": [],
  "freshness": [
   {
    "name": "분양",
-   "updated": "2026-12-04 05:44",
-   "hours": 1.1,
+   "updated": "2026-12-04 07:36",
+   "hours": 0.3,
    "stale": false
   },
   {
    "name": "LH 임대",
    "updated": "2026-12-04 06:10",
-   "hours": 0.6,
+   "hours": 1.7,
    "stale": false
   },
   {
    "name": "SH 임대",
    "updated": "2026-12-04 06:13",
-   "hours": 0.6,
+   "hours": 1.7,
    "stale": false
   },
   {
    "name": "GH 임대",
    "updated": "2026-12-04 06:13",
-   "hours": 0.6,
+   "hours": 1.7,
    "stale": false
   },
   {
    "name": "공공지원 민간임대",
    "updated": "2026-12-04 06:20",
-   "hours": 0.5,
+   "hours": 1.5,
    "stale": false
   },
   {
    "name": "LH 주거복지·신혼희망",
    "updated": "2026-12-04 06:13",
-   "hours": 0.6,
+   "hours": 1.7,
    "stale": false
   }
  ],
@@ -63,7 +65,9 @@
  "golden": {
   "mismatches": []
  },
- "qa_stale": [],
+ "qa_stale": [
+  "verify-scope.json"
+ ],
  "qa": {
   "gate": true,
   "supply_type_fails": 0,
@@ -88,12 +92,12 @@
   "pay_audit_bad": 0,
   "parse_moved_changes": 0,
   "coverage_missing": 0,
-  "verify_scope_fails": 0,
+  "verify_scope_fails": null,
   "pay_audit_read": "229/248",
   "lh_data_at": "2026-12-04 06:10",
   "cross_rule_checks": 225150,
   "market_at": "2026-12-04",
   "supply_type_at": "2026-12-03",
-  "invariants_at": "2026-12-03"
+  "invariants_at": "2026-12-04"
  }
 }
