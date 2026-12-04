@@ -50,6 +50,21 @@ def lawd_for(address: str, cache: Optional[dict] = None, sido_hint: Optional[str
     return e.get("code") if isinstance(e, dict) else None
 
 
+def area_name(address: str, cache: Optional[dict] = None, sido_hint: Optional[str] = None) -> Optional[str]:
+    """lawd_for 가 고른 코드가 가리키는 시군구 이름 (화면 '같은 구·시·군' 말을 고르는 데만 씀, market.scope_word).
+    표에 있으면 표 이름, 없으면 역지오코딩 기록의 지역 이름(시·도와 동을 뺀 가운데) — 주소를 다시 쪼개지 않는다
+    ('경기 화성시' 기록이 실제로는 동탄구 코드이고, '논산시 내동3지구'처럼 주소 쪼개기가 틀릴 수 있어서). 세종은 '세종특별자치시'."""
+    sg = RG.sigungu_of(address)
+    if RG.lawd_of(sg):
+        return sg.replace("인천 ", "")
+    k = key_of(address, sido_hint)
+    e = (cache if cache is not None else load()).get(k) if k else None
+    if not isinstance(e, dict) or not e.get("code"):
+        return None
+    parts = (e.get("names") or "").split()
+    return " ".join(parts[1:-1]) or (parts[0] if parts else None)
+
+
 def reverse(lat: float, lng: float, http: httpx.Client, key: tuple[str, str]) -> tuple[Optional[dict], str]:
     r = http.get(REVERSE_URL, params={"coords": f"{lng},{lat}", "orders": "legalcode", "output": "json"},
                  headers={"x-ncp-apigw-api-key-id": key[0], "x-ncp-apigw-api-key": key[1]})

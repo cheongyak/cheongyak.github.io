@@ -113,3 +113,42 @@ def test_same_name_other_dong_is_not_same_complex():
     r = MC.expect("힐스테이트 거제시그니처(1회차)", 84.9, MC.rows_of(x), [], 2026, address=addr)
     assert a["mkt_basis"] != "same_complex" and r["basis"] != "same_complex"
     assert market.estimate_market("힐스테이트 거제시그니처(1회차)", 84.9, rtms.parse_items(x), [], 2026)["mkt_basis"] == "same_complex"   # 주소 동을 모르면 예전처럼
+
+
+def test_scope_word_follows_district():
+    """실거래 조회는 시군구 코드(5자리) 단위라 구가 없는 시·군은 시·군 전체다 — 거제시(48310)·남양주시·세종 공고에 '같은 구'라고 적던 것 (2026-12-03,
+    docs/listings.json 힐스테이트 거제시그니처 112A·132A mkt_note '같은 구 준공 10년 이내 …', 비교 거래에 거제면 옥산리 단지가 섞임)"""
+    from app.market import scope_word
+    assert scope_word("거제시") == "같은 시" and scope_word("남양주시") == "같은 시" and scope_word("제주시") == "같은 시"
+    assert scope_word("화성시 동탄구") == "같은 구" and scope_word("종로구") == "같은 구" and scope_word("용인시 처인구") == "같은 구"
+    assert scope_word("양평군") == "같은 군" and scope_word(None, "세종") == "같은 시" and scope_word(None) == "같은 시군구"
+    many = rtms.parse_items(xml([row(f"신축{i}", 84.9, 30000 + i * 100, f"2026-09-0{i + 1}") for i in range(5)]))
+    assert market.estimate_market("새 단지", 84.9, many, [], 2026)["mkt_note"].startswith("같은 구 준공")   # 넘기지 않으면 예전 말 그대로
+    a = market.estimate_market("새 단지", 84.9, many, [], 2026, scope="같은 시")
+    assert a["mkt_basis"] == "district_newbuild" and a["mkt_note"].startswith("같은 시 준공") and "같은 구" not in a["mkt_note"]
+    wide = rtms.parse_items(xml([row(f"신축{i}", 95.0, 30000 + i * 100, f"2026-09-0{i + 1}") for i in range(6)]))
+    b = market.estimate_market("새 단지", 104.0, wide, [], 2026, area_fallback=True, scope="같은 군")
+    assert b["mkt_basis"] == "district_area_ppa" and "같은 군 준공" in b["mkt_note"] and "같은 구" not in b["mkt_note"]
+    big = rtms.parse_items(xml([row(f"신축{i}", 120.0 + i, 50000 + i * 100, f"2026-09-0{i + 1}") for i in range(6)]))
+    c = market.estimate_market("새 단지", 160.0, big, [], 2026, area_fallback=True, large_fallback=True, unit="160", scope="같은 시")
+    assert c["mkt_basis"] == "district_large_ppa" and "같은 시 준공" in c["mkt_note"] and "같은 구" not in c["mkt_note"]
+    rents = [{"apt": f"신축{i}", "area": 84.9, "deposit": 20000 + i * 100, "monthly": 0, "build_year": 2022, "date": f"2026-09-0{i + 1}", "umd": "옥포동"} for i in range(5)]
+    assert market.estimate_jeonse("새 단지", 84.9, rents, 2026, scope="같은 시")["jeonse_note"].startswith("같은 시 준공")
+
+
+def test_area_name_uses_queried_code_area():
+    """화면 말은 실제로 조회한 시군구 코드의 지역 이름으로 고른다 — 주소를 다시 쪼개면 '경기 화성시' 기록(실제 코드는 동탄구 41597)을 '같은 시'로,
+    '논산시 내동3지구'를 '같은 구'로 잘못 부른다 (docs/lawd-cache.json 2026-12-03 기록 꼴)"""
+    from app import lawd as LC
+    from app.market import scope_word
+    cache = {"경남 거제시": {"code": "48310", "names": "경상남도 거제시 옥포동"},
+             "경기 화성시": {"code": "41597", "names": "경기도 화성시 동탄구 신동"},
+             "세종": {"code": "36110", "names": "세종특별자치시 다솜동"},
+             "부산 기장군": {"code": "26710", "names": "부산광역시 기장군 일광읍"}}
+    assert scope_word(LC.area_name("경상남도 거제시 옥포동 1670번지 일원", cache)) == "같은 시"
+    assert scope_word(LC.area_name("경기도 화성시 신동 100", cache)) == "같은 구"
+    assert scope_word(LC.area_name("세종특별자치시 다솜동 1", cache)) == "같은 시"
+    assert scope_word(LC.area_name("부산광역시 기장군 일광읍 삼성리 1", cache)) == "같은 군"
+    assert scope_word(LC.area_name("서울특별시 종로구 종로1가 1", cache)) == "같은 구"
+    assert scope_word(LC.area_name("경기도 남양주시 진접읍 1", cache)) == "같은 시"
+    assert LC.area_name("충청남도 논산시 내동3지구 1", cache) is None
