@@ -631,6 +631,15 @@ def _public_terms(t: str) -> tuple[list[dict], dict, dict]:
         extra["_local_sigun"] = mp.group(1)
         extra["_local_others"] = re.sub(r"(시|군)외", r"\1 외 ", re.sub(r"\s", "", mp.group(2)))
         q["region"] = _q(t, mp, 0, 0)
+    elif re.search(r"현재\s?당해\s?주택\s?건설\s?지역에\s?거주하는\s?무주택세대구성원", sec) and \
+            (mp := re.search(r"해당\s?주택건설지역\s?\(([가-힣]{1,8}(?:시|군))\)\s?의\s?거주자에게\s?우선\s?공급하고,\s?남은\s?주택이\s?있을\s?경우\s?다른\s?지역\s?\(([^)]{1,40})\)\s?거주자에게\s?공급", t)):
+        # 구미인의 50년 공공임대(2015122300021164, 2026-12-05 아침 자동 고치기): 신청자격 첫 문장이 지역 이름 없이
+        # '입주자모집공고일(2026.12.04.) 현재 당해 주택건설지역에 거주하는 무주택세대구성원' — 지역 이름은 익산어양4 처럼 순위 결정기준
+        # '해당 주택건설지역(구미시)의 거주자에게 우선 공급하고, 남은주택이 있을 경우 다른지역 (구미시외 경상북도 및 대구광역시)거주자에게 공급' 에서만 읽는다.
+        # 다른 시·도(대구광역시)가 적히면 parse_lh_terms 가 그 시·도도 신청 가능 지역에 넣고 '확인'으로 둔다(불가로 보지 않음)
+        extra["_local_sigun"] = mp.group(1)
+        extra["_local_others"] = re.sub(r"및", " 및 ", re.sub(r"(시|군)외", r"\1 외 ", re.sub(r"\s", "", mp.group(2))))
+        q["region"] = _q(t, mp, 0, 0)
     elif re.search(r"국내에\s?거주하는\s?성년자인\s?무주택세대구성원", sec):
         extra["regions"] = []
     if (ma := re.search(r"청약저축\s?포함\)에\s?가입하여\s?(\d+)개월이\s?지난\s?자로서[^.]{0,40}?(\d+)회\s?이상\s?납입한\s?자", sec)):
@@ -739,6 +748,12 @@ def parse_lh_terms(text: str, kind: str, name: str = "", region: Optional[str] =
             res["local"] = {"name": nm, "sido": sido, "sigun": nm, "quote": res["quotes"].get("일반", {}).get("region")}
             if oth:   # 공고문 선정순서 '남은 주택이 있을 경우 다른지역(익산시 외 전북특별자치도) 거주자에게 공급' → 같은 시·도 다른 시·군은 '불가'가 아니라 확인
                 res["local"]["sigun_others_check"] = f"남은 주택이 있으면 다른 지역({oth}) 거주자에게도 공급한다고 해요(후순위)"
+                # 다른 지역에 공고 시·도 밖의 시·도 정식 이름이 있으면('구미시외 경상북도 및 대구광역시', 구미인의 2015122300021164) 그 시·도 거주자도
+                # 불가가 아니라 확인 — 신청 가능 지역에 넣고 local.others_check 로 둔다. 시·도 정식 이름(SIDO_SHORT 열쇠)만 본다
+                more = sorted({v for k, v in SIDO_SHORT.items() if k in re.sub(r"\s", "", oth)} - {sido})
+                if more:
+                    res["regions"] = [sido] + more
+                    res["local"]["others_check"] = res["local"]["sigun_others_check"]
     loc = parse_local(t, region)
     if loc:
         res["local"] = loc
