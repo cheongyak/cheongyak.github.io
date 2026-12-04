@@ -1,7 +1,7 @@
 {
- "at": "2026-12-04 20:24",
+ "at": "2026-12-05 07:45",
  "ok": false,
- "collect_run": "2026-12-04 · 공고 275건",
+ "collect_run": "2026-12-05 · 공고 288건",
  "banner": null,
  "flagged": {
   "2015122300021164": [
@@ -15,45 +15,50 @@
    "자동 검증(임대 공고문 못 읽음): 청년 소득 기준을 공고문에서 읽지 못함 — 공고문 확인"
   ]
  },
- "pending": [],
+ "pending": [
+  "임대 기관 거르기 화면",
+  "경고 범위 화면",
+  "임대 판정",
+  "임대 화면"
+ ],
  "coverage_missing": 0,
  "observe": [],
  "warnings": [],
  "freshness": [
   {
    "name": "분양",
-   "updated": "2026-12-04 08:09",
-   "hours": 12.3,
+   "updated": "2026-12-05 07:27",
+   "hours": 0.3,
    "stale": false
   },
   {
    "name": "LH 임대",
    "updated": "2026-12-04 19:48",
-   "hours": 0.6,
+   "hours": 12.0,
    "stale": false
   },
   {
    "name": "SH 임대",
    "updated": "2026-12-04 19:49",
-   "hours": 0.6,
+   "hours": 11.9,
    "stale": false
   },
   {
    "name": "GH 임대",
    "updated": "2026-12-04 19:50",
-   "hours": 0.6,
+   "hours": 11.9,
    "stale": false
   },
   {
    "name": "공공지원 민간임대",
    "updated": "2026-12-04 19:56",
-   "hours": 0.5,
+   "hours": 11.8,
    "stale": false
   },
   {
    "name": "LH 주거복지·신혼희망",
    "updated": "2026-12-04 19:50",
-   "hours": 0.6,
+   "hours": 11.9,
    "stale": false
   }
  ],
@@ -63,13 +68,18 @@
   "failed": []
  },
  "crosscheck": {
-  "summary": "[검증·공고문] 공고문 70건 대조 · 기준표 307줄 · 분양가 275/275 일치 · 불일치 공고 0건",
+  "summary": "[검증·공고문] 공고문 73건 대조 · 기준표 341줄 · 분양가 288/288 일치 · 불일치 공고 0건",
   "mismatches": []
  },
  "golden": {
   "mismatches": []
  },
- "qa_stale": [],
+ "qa_stale": [
+  "rent-org.json",
+  "verify-scope.json",
+  "lh-qa.json",
+  "lh-screen.json"
+ ],
  "qa": {
   "gate": true,
   "supply_type_fails": 0,
@@ -87,19 +97,19 @@
   "e2e_fails": 0,
   "past_chat_fails": 0,
   "lh_invariant_violations": 0,
-  "lh_judge_qa_fails": 0,
-  "lh_screen_fails": 0,
+  "lh_judge_qa_fails": null,
+  "lh_screen_fails": null,
   "lh_unread": 6,
   "lh_pdf_merged_wrong": 0,
   "pay_audit_bad": 0,
   "parse_moved_changes": 0,
   "coverage_missing": 0,
-  "verify_scope_fails": 0,
+  "verify_scope_fails": null,
   "pay_audit_read": "229/248",
   "lh_data_at": "2026-12-04 19:48",
-  "cross_rule_checks": 222870,
-  "market_at": "2026-12-04",
+  "cross_rule_checks": 227857,
+  "market_at": "2026-12-05",
   "supply_type_at": "2026-12-04",
-  "invariants_at": "2026-12-04"
+  "invariants_at": "2026-12-05"
  }
 }
