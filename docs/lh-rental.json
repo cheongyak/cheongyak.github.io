@@ -1,309 +1,8 @@
 {
- "updated": "2026-12-04 08:04",
+ "updated": "2026-12-04 19:48",
  "source": "LH 청약플러스 임대 공고 (공공데이터포털 한국토지주택공사 분양임대공고 조회)",
- "count": 27,
+ "count": 26,
  "notices": [
-  {
-   "id": "2015122300021032",
-   "name": "인제서화 고령자복지주택(영구임대) 추가 입주자 모집",
-   "type": "영구임대",
-   "type_code": "09",
-   "judge_type": true,
-   "region": "강원특별자치도",
-   "posted": "2026-11-11",
-   "close": "2026-12-04",
-   "status": "접수중",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021032&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
-   "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021032&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
-   "schedule": [
-    {
-     "complex": null,
-     "apply_start": "2026-11-30",
-     "apply_end": "2026-12-04",
-     "apply_time": "2026.11.30 10:00 ~ 2026.12.04 16:05",
-     "docs_target": "2026-12-11",
-     "docs_start": "2026-12-14",
-     "docs_end": "2026-12-16",
-     "winner": "2027-04-16",
-     "contract_start": "2027-05-10",
-     "contract_end": "2027-05-12"
-    }
-   ],
-   "complexes": [
-    {
-     "name": "인제서화 고령자복지주택(영구임대)",
-     "address": "강원특별자치도 인제군 서화면 천도로81번길 43",
-     "households": 40,
-     "area": "32.32~32.32",
-     "move_in": "2027.02",
-     "heating": "개별난방"
-    }
-   ],
-   "units": [
-    {
-     "complex": "인제서화 고령자복지주택(영구임대)",
-     "type": "32A",
-     "area": 32.32,
-     "supply_area": 51.5364,
-     "households": 40,
-     "now_households": 19,
-     "deposit": null,
-     "rent": null,
-     "money_note": "공고문 참조"
-    }
-   ],
-   "files": [
-    {
-     "kind": "카탈로그",
-     "name": "261111_인제서화_팜플렛_업로드용(수정).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69335778"
-    },
-    {
-     "kind": "기타 첨부파일",
-     "name": "위임장(양식)_임대주택.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69335785"
-    },
-    {
-     "kind": "공고문(hwp)",
-     "name": "인제서화_고령자복지주택(영구임대)_추가입주자모집공고문(261111).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69335771"
-    },
-    {
-     "kind": "공고문(PDF)",
-     "name": "인제서화_고령자복지주택(영구임대)_추가입주자모집공고문(261111).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69335775"
-    },
-    {
-     "kind": "기타 첨부파일",
-     "name": "제출서류(양식)_고령자복지.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69335783"
-    }
-   ],
-   "etc": "■ 고령자복지주택의 신청자격은 공고일 현재 만65세 이상으로서 무주택세대구성원이며,\n공급입주자격에 해당하는 사람입니다.\n\n■ 신청자격 등 자세한 사항은 반드시 공고문을 확인하시기 바랍니다.\n(공고내용 미숙지로 인한 모든 책임은 신청자 본인에게 있습니다)",
-   "office": {
-    "place": "강원특별자치도 춘천시 공지로 337(효자동)",
-    "tel": null
-   },
-   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69335775",
-   "notice_text": 49428,
-   "rents": [
-    {
-     "complex": null,
-     "type": "32A",
-     "group": "가군",
-     "deposit": 3106000,
-     "rent": 61760
-    },
-    {
-     "complex": null,
-     "type": "32A",
-     "group": "나군",
-     "deposit": 13859000,
-     "rent": 137830
-    }
-   ],
-   "terms": {
-    "relaxed": false,
-    "homeless_relaxed": false,
-    "homeless_max1": false,
-    "income_basis": "도시근로자 월평균소득",
-    "groups": [
-     {
-      "key": "고령자",
-      "name": "고령자",
-      "homeless": "household",
-      "income_pct": {
-       "1": 70,
-       "2": 60,
-       "3+": 50
-      },
-      "asset_manwon": 24500,
-      "car_manwon": 4542,
-      "age_min": 65,
-      "age_max": null
-     }
-    ],
-    "quotes": {
-     "고령자": {
-      "income": "국가유공자등) - 월평균 소득 50%(1인 70%, 2인 60%)이하 : 차목(일반입주자) 2. 월평균 소득 가구원수 월평균 소득 50% (1인가구 70%, 2인가구 60%) 월평균 소득 70% (1인가구 90%, 2인가구 80%) 1인가구 2,669,354원 이하 3,432,027원 이하",
-      "asset": "일반입주자) 2. 총자산 기준 세대구성원 전원이 보유하고 있는 총 자산(부동산, 자동차, 금융자산(부채반영), 일반자산) 가액 합산 기준 24,500만원 이하 3. 자동차 기준",
-      "car": "이 보유하고 있는 개별 자동차가액 4,542만원 이하 * 자동차는 총",
-      "age": "시 금융정보 제공 사실을 통보 생략하여 해당 비용을 발생하지 않음 4. 신청자격 입주자 모집공고일(2026.11.11.) 현재 만 65세 이상으로서 무주택세대구성원 요건을 만족하고, 공급신청자격 순위 중 다음 각 호에 해당하는 자 (단, 신청자의 세대구성원 중에 과거에 공공임대주택 임차인으로서 불법양 도·"
-     }
-    },
-    "income_table_100": null
-   },
-   "api": {
-    "CCR_CNNT_SYS_DS_CD": "03",
-    "SPL_INF_TP_CD": "062",
-    "UPP_AIS_TP_CD": "06",
-    "AIS_TP_CD": "09"
-   },
-   "read": {
-    "tools": [
-     "pypdf",
-     "pdfium",
-     "plumber"
-    ],
-    "conflicts": []
-   }
-  },
-  {
-   "id": "2015122300021033",
-   "name": "인제서화 고령자복지주택(국민임대) 추가 입주자 모집",
-   "type": "국민임대",
-   "type_code": "07",
-   "judge_type": true,
-   "region": "강원특별자치도",
-   "posted": "2026-11-11",
-   "close": "2026-12-04",
-   "status": "접수중",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021033&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
-   "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021033&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
-   "schedule": [
-    {
-     "complex": null,
-     "apply_start": "2026-11-30",
-     "apply_end": "2026-12-04",
-     "apply_time": "2026.11.30 10:00 ~ 2026.12.04 16:05",
-     "docs_target": "2026-12-11",
-     "docs_start": "2026-12-14",
-     "docs_end": "2026-12-16",
-     "winner": "2027-04-16",
-     "contract_start": "2027-05-10",
-     "contract_end": "2027-05-12"
-    }
-   ],
-   "complexes": [
-    {
-     "name": "인제서화 고령자복지주택(국민임대)",
-     "address": "강원특별자치도 인제군 서화면 천도로81번길 43",
-     "households": 40,
-     "area": "36.56~44.28",
-     "move_in": "2027.02",
-     "heating": "개별난방"
-    }
-   ],
-   "units": [
-    {
-     "complex": "인제서화 고령자복지주택(국민임대)",
-     "type": "36A",
-     "area": 36.56,
-     "supply_area": 57.9686,
-     "households": 20,
-     "now_households": 22,
-     "deposit": null,
-     "rent": null,
-     "money_note": "공고문 참조"
-    },
-    {
-     "complex": "인제서화 고령자복지주택(국민임대)",
-     "type": "44A",
-     "area": 44.28,
-     "supply_area": 69.6968,
-     "households": 10,
-     "now_households": 12,
-     "deposit": null,
-     "rent": null,
-     "money_note": "공고문 참조"
-    }
-   ],
-   "files": [
-    {
-     "kind": "카탈로그",
-     "name": "261111_인제서화_팜플렛_업로드용(수정).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69338149"
-    },
-    {
-     "kind": "기타 첨부파일",
-     "name": "위임장(양식)_임대주택.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69338160"
-    },
-    {
-     "kind": "공고문(hwp)",
-     "name": "인제서화_고령자복지주택(국민임대)_추가입주자모집공고문(261111).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69338134"
-    },
-    {
-     "kind": "공고문(PDF)",
-     "name": "인제서화_고령자복지주택(국민임대)_추가입주자모집공고문(261111).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69338139"
-    },
-    {
-     "kind": "기타 첨부파일",
-     "name": "제출서류(양식)_고령자복지.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69338152"
-    }
-   ],
-   "etc": "■ 고령자복지주택의 신청자격은 공고일 현재 만65세 이상으로서 무주택세대구성원이며,\n공급입주자격에 해당하는 사람입니다.\n\n■ 신청자격 등 자세한 사항은 반드시 공고문을 확인하시기 바랍니다.\n(공고내용 미숙지로 인한 모든 책임은 신청자 본인에게 있습니다)",
-   "office": {
-    "place": "강원특별자치도 춘천시 공지로 337(효자동)",
-    "tel": null
-   },
-   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69338139",
-   "notice_text": 49497,
-   "rents": [
-    {
-     "complex": null,
-     "type": "36A",
-     "group": null,
-     "deposit": 8300000,
-     "rent": 188000
-    },
-    {
-     "complex": null,
-     "type": "44A",
-     "group": null,
-     "deposit": 15400000,
-     "rent": 199000
-    }
-   ],
-   "terms": {
-    "relaxed": false,
-    "homeless_relaxed": false,
-    "homeless_max1": false,
-    "income_basis": "도시근로자 월평균소득",
-    "groups": [
-     {
-      "key": "고령자",
-      "name": "고령자",
-      "homeless": "household",
-      "income_pct": {
-       "1": 70,
-       "2": 60,
-       "3+": 50
-      },
-      "asset_manwon": 24500,
-      "car_manwon": 4542,
-      "age_min": 65,
-      "age_max": null
-     }
-    ],
-    "quotes": {
-     "고령자": {
-      "income": "국가유공자등) - 월평균 소득 50%(1인 70%, 2인 60%)이하 : 차목(일반입주자) 2. 월평균 소득 가구원수 월평균 소득 50% (1인가구 70%, 2인가구 60%) 월평균 소득 70% (1인가구 90%, 2인가구 80%) 1인가구 2,669,354원 이하 3,432,027원 이하",
-      "asset": "일반입주자) 2. 총자산 기준 세대구성원 전원이 보유하고 있는 총 자산(부동산, 자동차, 금융자산(부채반영), 일반자산) 가액 합산 기준 24,500만원 이하 3. 자동차 기준",
-      "car": "이 보유하고 있는 개별 자동차가액 4,542만원 이하 * 자동차는 총",
-      "age": "시 금융정보 제공 사실을 통보 생략하여 해당 비용을 발생하지 않음 4. 신청자격 입주자 모집공고일(2026.11.11.) 현재 만 65세 이상으로서 무주택세대구성원 요건을 만족하고, 공급신청자격 순위 중 다음 각 호에 해당하는 자 (단, 신청자의 세대구성원 중에 과거에 공공임대주택 임차인으로서 불법양 도·"
-     }
-    },
-    "income_table_100": null
-   },
-   "api": {
-    "CCR_CNNT_SYS_DS_CD": "03",
-    "SPL_INF_TP_CD": "062",
-    "UPP_AIS_TP_CD": "06",
-    "AIS_TP_CD": "07"
-   },
-   "read": {
-    "tools": [
-     "pypdf",
-     "pdfium",
-     "plumber"
-    ],
-    "conflicts": []
-   }
-  },
   {
    "id": "2015122300021109",
    "name": "2026년 서울특별시 영구임대주택 예비입주자 모집",
@@ -472,496 +171,6 @@
      "sigun": null,
      "quote": "신 청 자 격 입주자 모집공고일(2026.11.19.) 현재 서울특별시에 거주하는 성년자인 무주택세대구성원"
     }
-   }
-  },
-  {
-   "id": "2015122300021130",
-   "name": "수원시지역 호매실21단지, 고등2단지 행복주택 입주자격완화[선계약 후검증] 입주자 모집(2026.11.23)",
-   "type": "행복주택",
-   "type_code": "10",
-   "judge_type": true,
-   "region": "경기도",
-   "posted": "2026-11-23",
-   "close": "2026-12-04",
-   "status": "정정공고중",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021130&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
-   "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021130&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
-   "schedule": [
-    {
-     "complex": "수원고등2(C1블록) 행복주택",
-     "apply_start": "2026-12-03",
-     "apply_end": "2026-12-04",
-     "apply_time": "2026.12.03 09:00 ~ 2026.12.04 16:10",
-     "docs_target": "2026-12-08",
-     "docs_start": "2026-12-09",
-     "docs_end": "2026-12-14",
-     "winner": "2026-12-22",
-     "contract_start": "2026-12-30",
-     "contract_end": "2026-12-30"
-    },
-    {
-     "complex": "수원호매실21(A-7블록)단지 행복주택",
-     "apply_start": "2026-12-03",
-     "apply_end": "2026-12-04",
-     "apply_time": "2026.12.03 09:00 ~ 2026.12.04 16:10",
-     "docs_target": "2026-12-08",
-     "docs_start": "2026-12-09",
-     "docs_end": "2026-12-14",
-     "winner": "2026-12-22",
-     "contract_start": "2026-12-30",
-     "contract_end": "2026-12-30"
-    }
-   ],
-   "complexes": [
-    {
-     "name": "수원호매실21(A-7블록)단지 행복주택",
-     "address": "경기도 수원시 권선구 호매실로 103(호매실동,엘에이치호매실스타힐스)",
-     "households": 400,
-     "area": "21.49~36.38",
-     "move_in": "2018.04",
-     "heating": "지역난방"
-    },
-    {
-     "name": "수원고등2(C1블록) 행복주택",
-     "address": "경기도 수원시 팔달구 고등로 8(고등동)",
-     "households": 500,
-     "area": "16.74~36.63",
-     "move_in": "2021.01",
-     "heating": "지역난방"
-    }
-   ],
-   "units": [
-    {
-     "complex": "수원호매실21(A-7블록)단지 행복주택",
-     "type": "36형(신혼부부·한부모가족 등)",
-     "area": 36.38,
-     "supply_area": 57.796,
-     "households": 86,
-     "now_households": 23,
-     "deposit": null,
-     "rent": null,
-     "money_note": "공고문 참조"
-    },
-    {
-     "complex": "수원고등2(C1블록) 행복주택",
-     "type": "36A형(신혼부부·한부모가족)",
-     "area": 36.63,
-     "supply_area": 56.6214,
-     "households": 198,
-     "now_households": 15,
-     "deposit": null,
-     "rent": null,
-     "money_note": "공고문 참조"
-    },
-    {
-     "complex": "수원고등2(C1블록) 행복주택",
-     "type": "36A형(청년)",
-     "area": 36.63,
-     "supply_area": 56.6214,
-     "households": 198,
-     "now_households": 13,
-     "deposit": null,
-     "rent": null,
-     "money_note": "공고문 참조"
-    }
-   ],
-   "files": [
-    {
-     "kind": "기타 첨부파일",
-     "name": "[별첨1.공사양식](필수)개인정보수집이용및제3자제공동의서등.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69527412"
-    },
-    {
-     "kind": "기타 첨부파일",
-     "name": "[별첨2.공사양식](필수)입주자격완화확약서등.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69527414"
-    },
-    {
-     "kind": "기타 첨부파일",
-     "name": "[별첨3.공사양식](예비신혼부부해당)예비신혼부부신청확인서,세대구성확인서.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69527415"
-    },
-    {
-     "kind": "기타 첨부파일",
-     "name": "[별첨4.공사양식](해당시)위임장(양식).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69527416"
-    },
-    {
-     "kind": "기타 첨부파일",
-     "name": "[별첨5]마이마이서비스고객메뉴얼(V7).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69527418"
-    },
-    {
-     "kind": "공고문(hwp)",
-     "name": "★261123수원시지역행복주택입주자격완화모집공고문.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69527406"
-    },
-    {
-     "kind": "공고문(PDF)",
-     "name": "★261123수원시지역행복주택입주자격완화모집공고문.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69527404"
-    },
-    {
-     "kind": "카탈로그",
-     "name": "팸플릿_수원고등2단지(C-1블록)행복주택.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69527420"
-    },
-    {
-     "kind": "카탈로그",
-     "name": "팸플릿_수원호매실21단지(A-7블록)행복주택.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69527425"
-    }
-   ],
-   "etc": "○ 청약신청은 인터넷 PC(LH청약플러스 접속) 또는 인터넷 모바일(“LH청약플러스” 앱(App) 설치)로 가능합니다.\n○ 금회 모집 공고는 입주자격 요건(소득.기간.연령)을 완화하여 동호배정 당첨자에 한해 계약체결 후 입주자격을 검증하는 「선계약 후검증」 방식으로 진행되며, 입주는 입주자격 검증 후 적격자에 한하여 가능합니다.\n○ 당첨동.호는 문자 전송되오나 청약자 본인이 공고문 “6.당첨자발표 및 계약안내”에 따라 필히 확인하시기 바랍니다.\n○ 신청서를 잘못 작성하여 불이익을 받는 일이 발생하지 않도록 신청자께서는 모집공고문을 반드시 숙지하신 후 신청하시기 바랍니다. (공고내용 미숙지로 인한 모든 책임은 신청자 본인에게 있음)\n○ 전화문의는 장시간 접속지연 및 통화대기 등의 불편이 있을 수 있으니, 예비자 모집 신청과 관련한 내용은 공고문을 참고하여 주시기 바랍니다.\n○ 본 단지는 별도로 견본주택(모델하우스) 운영하지 않으며, 지구 및 단지특성을 담은 홍보물(팸플릿 포함)은 소비자의 이해를 돕기 위한 것으로 차이가 있을 수 있습니다.",
-   "office": {
-    "place": "경기도 수원시 영통구 광교로 146(이의동) 안효빌딩 11층 (LH수원권주거복지지사)",
-    "tel": "1600-1004"
-   },
-   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69527404",
-   "notice_text": 54268,
-   "rents": [
-    {
-     "complex": "블록",
-     "type": "36",
-     "group": "신혼부부·한부모",
-     "deposit": 69200000,
-     "rent": 322930
-    },
-    {
-     "complex": "블록",
-     "type": "36A",
-     "group": "청년(소득 없음)",
-     "deposit": 62220000,
-     "rent": 305910
-    },
-    {
-     "complex": "블록",
-     "type": "36A",
-     "group": "청년(소득 있음)",
-     "deposit": 65880000,
-     "rent": 323910
-    },
-    {
-     "complex": "블록",
-     "type": "36A",
-     "group": "신혼부부·한부모",
-     "deposit": 73200000,
-     "rent": 359900
-    }
-   ],
-   "terms": {
-    "relaxed": true,
-    "homeless_relaxed": false,
-    "homeless_max1": false,
-    "income_basis": "도시근로자 월평균소득",
-    "groups": [
-     {
-      "key": "청년",
-      "name": "청년",
-      "homeless": "self",
-      "income_pct": {
-       "1": 150,
-       "2": 150,
-       "3+": 150
-      },
-      "asset_manwon": 25100,
-      "car_manwon": 4542,
-      "age_min": 19,
-      "age_max": 39,
-      "account_by_movein": true
-     },
-     {
-      "key": "신혼부부·한부모",
-      "name": "신혼부부·한부모",
-      "homeless": "household",
-      "income_pct": {
-       "1": null,
-       "2": 150,
-       "3+": 150
-      },
-      "asset_manwon": 34500,
-      "car_manwon": 4542,
-      "age_min": null,
-      "age_max": null,
-      "account_by_movein": true,
-      "dual_add": 0
-     }
-    ],
-    "quotes": {
-     "청년": {
-      "income": "가구원수별 가구당 월평균소득의 100% 이하 (【완화조건】 120%이하 (2순위), 150%이하 (3순위)) … 1인인 경우 120% (【완화조건】 140%(2순위), 150%(3순위)) · 2인인 경우 110% (【완화조건】 130%(2순위), 150%(3순위)) (신청 상한 = 3순위 비율)",
-      "asset": "17원)을 합산하여 산정 ④ 해당세대가 보유하고 있는 총 자산가액이 25,100만원 이하이고 총 자산 중",
-      "car": "5,100만원 이하이고 총 자산 중 자동차가액이 4,542만원 이하 ⑤ 본인 입주전까"
-     },
-     "신혼부부·한부모": {
-      "asset": "예비신혼부부는 혼인으로 구성될 세대)가 보유하고 있는 총 자산가액 합산기준 34,500만원 이하이고, 총 자산 중",
-      "car": ",500만원 이하이고, 총 자산 중 자동차가액이 4,542만원 이하 일 것 ⑤ 본인"
-     }
-    },
-    "income_table_100": {
-     "3": 8168429
-    },
-    "prewed_ok": true,
-    "unknown_groups": []
-   },
-   "api": {
-    "CCR_CNNT_SYS_DS_CD": "03",
-    "SPL_INF_TP_CD": "063",
-    "UPP_AIS_TP_CD": "06",
-    "AIS_TP_CD": "10"
-   },
-   "read": {
-    "tools": [
-     "pypdf",
-     "pdfium",
-     "plumber"
-    ],
-    "conflicts": []
-   }
-  },
-  {
-   "id": "2015122300021146",
-   "name": "[정정공고]수원시지역 호매실21단지, 고등2단지 행복주택 입주자격완화[선계약 후검증] 입주자 모집(2026.11.23)",
-   "type": "행복주택",
-   "type_code": "10",
-   "judge_type": true,
-   "region": "경기도",
-   "posted": "2026-11-26",
-   "close": "2026-12-04",
-   "status": "접수중",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021146&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
-   "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021146&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
-   "schedule": [
-    {
-     "complex": "수원호매실21(A-7블록)단지 행복주택",
-     "apply_start": "2026-12-03",
-     "apply_end": "2026-12-04",
-     "apply_time": "2026.12.03 09:00 ~ 2026.12.04 16:10",
-     "docs_target": "2026-12-08",
-     "docs_start": "2026-12-09",
-     "docs_end": "2026-12-14",
-     "winner": "2026-12-22",
-     "contract_start": "2026-12-30",
-     "contract_end": "2026-12-30"
-    },
-    {
-     "complex": "수원고등2(C1블록) 행복주택",
-     "apply_start": "2026-12-03",
-     "apply_end": "2026-12-04",
-     "apply_time": "2026.12.03 09:00 ~ 2026.12.04 16:10",
-     "docs_target": "2026-12-08",
-     "docs_start": "2026-12-09",
-     "docs_end": "2026-12-14",
-     "winner": "2026-12-22",
-     "contract_start": "2026-12-30",
-     "contract_end": "2026-12-30"
-    }
-   ],
-   "complexes": [
-    {
-     "name": "수원호매실21(A-7블록)단지 행복주택",
-     "address": "경기도 수원시 권선구 호매실로 103(호매실동,엘에이치호매실스타힐스)",
-     "households": 400,
-     "area": "21.49~36.38",
-     "move_in": "2018.04",
-     "heating": "지역난방"
-    },
-    {
-     "name": "수원고등2(C1블록) 행복주택",
-     "address": "경기도 수원시 팔달구 고등로 8(고등동)",
-     "households": 500,
-     "area": "16.74~36.63",
-     "move_in": "2021.01",
-     "heating": "지역난방"
-    }
-   ],
-   "units": [
-    {
-     "complex": "수원호매실21(A-7블록)단지 행복주택",
-     "type": "36형(신혼부부·한부모가족 등)",
-     "area": 36.38,
-     "supply_area": 57.796,
-     "households": 86,
-     "now_households": 23,
-     "deposit": null,
-     "rent": null,
-     "money_note": "공고문 참조"
-    },
-    {
-     "complex": "수원고등2(C1블록) 행복주택",
-     "type": "36A형(신혼부부·한부모가족)",
-     "area": 36.63,
-     "supply_area": 56.6214,
-     "households": 198,
-     "now_households": 15,
-     "deposit": null,
-     "rent": null,
-     "money_note": "공고문 참조"
-    },
-    {
-     "complex": "수원고등2(C1블록) 행복주택",
-     "type": "36A형(청년)",
-     "area": 36.63,
-     "supply_area": 56.6214,
-     "households": 198,
-     "now_households": 13,
-     "deposit": null,
-     "rent": null,
-     "money_note": "공고문 참조"
-    }
-   ],
-   "files": [
-    {
-     "kind": "기타 첨부파일",
-     "name": "[별첨1.공사양식](필수)개인정보수집이용및제3자제공동의서등.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617288"
-    },
-    {
-     "kind": "기타 첨부파일",
-     "name": "[별첨2.공사양식](필수)입주자격완화확약서등.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617291"
-    },
-    {
-     "kind": "기타 첨부파일",
-     "name": "[별첨3.공사양식](예비신혼부부해당)예비신혼부부신청확인서,세대구성확인서.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617292"
-    },
-    {
-     "kind": "기타 첨부파일",
-     "name": "[별첨4.공사양식](해당시)위임장(양식).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617295"
-    },
-    {
-     "kind": "기타 첨부파일",
-     "name": "[별첨5]마이마이서비스고객메뉴얼(V7).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617297"
-    },
-    {
-     "kind": "공고문(hwp)",
-     "name": "★261123수원시지역행복주택입주자격완화모집공고문.hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617279"
-    },
-    {
-     "kind": "공고문(PDF)",
-     "name": "★261123수원시지역행복주택입주자격완화모집공고문.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287"
-    },
-    {
-     "kind": "카탈로그",
-     "name": "팸플릿_수원고등2단지(C-1블록)행복주택.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617298"
-    },
-    {
-     "kind": "카탈로그",
-     "name": "팸플릿_수원호매실21단지(A-7블록)행복주택.pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617302"
-    }
-   ],
-   "etc": "○ 청약신청은 인터넷 PC(LH청약플러스 접속) 또는 인터넷 모바일(“LH청약플러스” 앱(App) 설치)로 가능합니다.\n○ 금회 모집 공고는 입주자격 요건(소득.기간.연령)을 완화하여 동호배정 당첨자에 한해 계약체결 후 입주자격을 검증하는 「선계약 후검증」 방식으로 진행되며, 입주는 입주자격 검증 후 적격자에 한하여 가능합니다.\n○ 당첨동.호는 문자 전송되오나 청약자 본인이 공고문 “6.당첨자발표 및 계약안내”에 따라 필히 확인하시기 바랍니다.\n○ 신청서를 잘못 작성하여 불이익을 받는 일이 발생하지 않도록 신청자께서는 모집공고문을 반드시 숙지하신 후 신청하시기 바랍니다. (공고내용 미숙지로 인한 모든 책임은 신청자 본인에게 있음)\n○ 전화문의는 장시간 접속지연 및 통화대기 등의 불편이 있을 수 있으니, 예비자 모집 신청과 관련한 내용은 공고문을 참고하여 주시기 바랍니다.\n○ 본 단지는 별도로 견본주택(모델하우스) 운영하지 않으며, 지구 및 단지특성을 담은 홍보물(팸플릿 포함)은 소비자의 이해를 돕기 위한 것으로 차이가 있을 수 있습니다.",
-   "office": {
-    "place": "경기도 수원시 영통구 광교로 146(이의동) 안효빌딩 11층 (LH수원권주거복지지사)",
-    "tel": "1600-1004"
-   },
-   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69617287",
-   "notice_text": 53419,
-   "rents": [
-    {
-     "complex": "블록",
-     "type": "36",
-     "group": "신혼부부·한부모",
-     "deposit": 69200000,
-     "rent": 322930
-    },
-    {
-     "complex": "블록",
-     "type": "36A",
-     "group": "청년(소득 없음)",
-     "deposit": 62220000,
-     "rent": 305910
-    },
-    {
-     "complex": "블록",
-     "type": "36A",
-     "group": "청년(소득 있음)",
-     "deposit": 65880000,
-     "rent": 323910
-    },
-    {
-     "complex": "블록",
-     "type": "36A",
-     "group": "신혼부부·한부모",
-     "deposit": 73200000,
-     "rent": 359900
-    }
-   ],
-   "terms": {
-    "relaxed": true,
-    "homeless_relaxed": false,
-    "homeless_max1": false,
-    "income_basis": "도시근로자 월평균소득",
-    "groups": [
-     {
-      "key": "청년",
-      "name": "청년",
-      "homeless": "self",
-      "income_pct": {
-       "1": 150,
-       "2": 150,
-       "3+": 150
-      },
-      "asset_manwon": 25100,
-      "car_manwon": 4542,
-      "age_min": 19,
-      "age_max": 39,
-      "account_by_movein": true
-     },
-     {
-      "key": "신혼부부·한부모",
-      "name": "신혼부부·한부모",
-      "homeless": "household",
-      "income_pct": {
-       "1": null,
-       "2": 150,
-       "3+": 150
-      },
-      "asset_manwon": 34500,
-      "car_manwon": 4542,
-      "age_min": null,
-      "age_max": null,
-      "account_by_movein": true,
-      "dual_add": 0
-     }
-    ],
-    "quotes": {
-     "청년": {
-      "income": "가구원수별 가구당 월평균소득의 100% 이하 (【완화조건】 120%이하 (2순위), 150%이하 (3순위)) … 1인인 경우 120% (【완화조건】 140%(2순위), 150%(3순위)) · 2인인 경우 110% (【완화조건】 130%(2순위), 150%(3순위)) (신청 상한 = 3순위 비율)",
-      "asset": "17원)을 합산하여 산정 ④ 해당세대가 보유하고 있는 총 자산가액이 25,100만원 이하이고 총 자산 중",
-      "car": "5,100만원 이하이고 총 자산 중 자동차가액이 4,542만원 이하 ⑤ 본인 입주전까"
-     },
-     "신혼부부·한부모": {
-      "asset": "예비신혼부부는 혼인으로 구성될 세대)가 보유하고 있는 총 자산가액 합산기준 34,500만원 이하이고, 총 자산 중",
-      "car": ",500만원 이하이고, 총 자산 중 자동차가액이 4,542만원 이하 일 것 ⑤ 본인"
-     }
-    },
-    "income_table_100": {
-     "3": 8168429
-    },
-    "prewed_ok": true,
-    "unknown_groups": []
-   },
-   "api": {
-    "CCR_CNNT_SYS_DS_CD": "03",
-    "SPL_INF_TP_CD": "063",
-    "UPP_AIS_TP_CD": "06",
-    "AIS_TP_CD": "10"
-   },
-   "read": {
-    "tools": [
-     "pypdf",
-     "pdfium",
-     "plumber"
-    ],
-    "conflicts": []
    }
   },
   {
@@ -3686,6 +2895,194 @@
    }
   },
   {
+   "id": "2015122300021155",
+   "name": "군산나운4 영구임대주택 입주자격완화 예비입주자 모집 공고",
+   "type": "영구임대",
+   "type_code": "09",
+   "judge_type": true,
+   "region": "전북특별자치도",
+   "posted": "2026-12-04",
+   "close": "2026-12-15",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021155&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+   "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021155&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+   "schedule": [
+    {
+     "complex": null,
+     "apply_start": "2026-12-15",
+     "apply_end": "2026-12-15",
+     "apply_time": "~",
+     "docs_target": "2026-12-16",
+     "docs_start": "2026-12-17",
+     "docs_end": "2026-12-18",
+     "winner": "2027-03-12",
+     "contract_start": null,
+     "contract_end": null
+    }
+   ],
+   "complexes": [
+    {
+     "name": "군산나운4단지",
+     "address": "전북특별자치도 군산시 문화로 36(나운동,군산 나운 영구임대아파트)",
+     "households": 1954,
+     "area": "26.37~52.74",
+     "move_in": "1993.05",
+     "heating": "중앙가스난방"
+    }
+   ],
+   "units": [
+    {
+     "complex": "군산나운4단지",
+     "type": "26.37",
+     "area": 26.37,
+     "supply_area": 39.12,
+     "households": 1880,
+     "now_households": 500,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "군산나운4단지",
+     "type": "A형",
+     "area": 26.37,
+     "supply_area": 39.14,
+     "households": 15,
+     "now_households": 15,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "군산나운4단지",
+     "type": "B형",
+     "area": 26.37,
+     "supply_area": 39.14,
+     "households": 14,
+     "now_households": 10,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    }
+   ],
+   "files": [
+    {
+     "kind": "공고문(hwp)",
+     "name": "군산시(군산나운4)영구임대주택입주자격2차완화예비입주자모집공고문(모집공고일2026.12.04.).hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69765582"
+    },
+    {
+     "kind": "공고문(PDF)",
+     "name": "군산시(군산나운4)영구임대주택입주자격2차완화예비입주자모집공고문(모집공고일2026.12.04.).pdf",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69765584"
+    }
+   ],
+   "etc": "<예비입주자 선정 세부 절차>\n1. 신청 및 접수: 전북특별자치도 군산시 문화로 36 (군산나운4 관리사무소)\n2. 예비입주자 당첨자발표: 2027년 3월 12일(금) 16:00 (LH 청약플러스, 주택관리공단 홈페이지)\n3. 예비입주자 계약체결: 추후 군산나운4 관리사무소에서 예비입주자 순번에 따라 개별 통보",
+   "office": {
+    "place": "전북특별자치도 군산시 문화로 36(나운동,군산 나운 영구임대아파트) 군산나운4관리소",
+    "tel": "063-465-8264"
+   },
+   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69765584",
+   "notice_text": 56372,
+   "rents": [
+    {
+     "complex": null,
+     "type": "26.37",
+     "group": "가군",
+     "deposit": 2404000,
+     "rent": 47860
+    },
+    {
+     "complex": null,
+     "type": "26.37",
+     "group": "나군",
+     "deposit": 3358000,
+     "rent": 74730
+    },
+    {
+     "complex": null,
+     "type": "26.37",
+     "group": "나군",
+     "deposit": 7828000,
+     "rent": 116560
+    },
+    {
+     "complex": null,
+     "type": "26.37A",
+     "group": "가군",
+     "deposit": 2404000,
+     "rent": 47860
+    },
+    {
+     "complex": null,
+     "type": "26.37A",
+     "group": "나군",
+     "deposit": 3358000,
+     "rent": 74730
+    },
+    {
+     "complex": null,
+     "type": "26.37B",
+     "group": "가군",
+     "deposit": 2404000,
+     "rent": 47860
+    },
+    {
+     "complex": null,
+     "type": "26.37B",
+     "group": "나군",
+     "deposit": 3358000,
+     "rent": 74730
+    }
+   ],
+   "terms": {
+    "relaxed": true,
+    "homeless_relaxed": false,
+    "homeless_max1": false,
+    "income_basis": "도시근로자 월평균소득",
+    "groups": [
+     {
+      "key": "일반",
+      "name": "일반",
+      "homeless": "household",
+      "income_pct": "excluded",
+      "asset_manwon": "excluded",
+      "car_manwon": 4542,
+      "age_min": null,
+      "age_max": null
+     }
+    ],
+    "quotes": {
+     "일반": {
+      "income": "소득·총자산 배제)하는 모집으로 입주자격 해당자만 신청접수 가능합니다. (3. 신청자격 확인) 구분 입주자격 완화 내용 주택요건 무주택 세대구성원 소득요건 소득요건 배제 총자산 요건 총자산 요건 배제 (단, 자동차가액 4,542만원 이하 요건 적용) ▪ 소득 및 총자산 완화모집으",
+      "asset": "입주자격 완화 내용 주택요건 무주택 세대구성원 소득요건 소득요건 배제 총자산 요건 총자산 요건 배제 (단, 자동차가액 4,542만원 이하 요건 적용) ▪ 소득 및 총자산 완화모집으로 입주한 경우 1회차 한하여 재계약이 가능하나 2회차부터는 소",
+      "car": "이 보유하고 있는 개별 자동차가액 (4,542)만원 이하 * 총자산 기준과"
+     }
+    },
+    "income_table_100": null,
+    "local": {
+     "name": "군산시",
+     "sido": "전북",
+     "sigun": "군산시",
+     "quote": "신청자격 입주자 모집공고일(2026.12.4.) 현재 군산시에 거주하는 성년자인 무주택세대구성원"
+    }
+   },
+   "api": {
+    "CCR_CNNT_SYS_DS_CD": "03",
+    "SPL_INF_TP_CD": "062",
+    "UPP_AIS_TP_CD": "06",
+    "AIS_TP_CD": "09"
+   },
+   "read": {
+    "tools": [
+     "pypdf",
+     "pdfium",
+     "plumber"
+    ],
+    "conflicts": []
+   }
+  },
+  {
    "id": "2015122300020974",
    "name": "충주연수2 영구임대주택 예비입주자 모집 공고[2026.11.04]",
    "type": "영구임대",
@@ -4110,6 +3507,120 @@
    }
   },
   {
+   "id": "2015122300021161",
+   "name": "하남풍산3단지 국민임대 예비입주자 모집",
+   "type": "국민임대",
+   "type_code": "07",
+   "judge_type": true,
+   "region": "경기도",
+   "posted": "2026-12-04",
+   "close": "2026-12-16",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021161&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
+   "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021161&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
+   "schedule": [
+    {
+     "complex": null,
+     "apply_start": "2026-12-15",
+     "apply_end": "2026-12-16",
+     "apply_time": "2026.12.15 10:00 ~ 2026.12.16 16:10",
+     "docs_target": "2026-12-29",
+     "docs_start": "2027-01-04",
+     "docs_end": "2027-01-05",
+     "winner": "2027-05-07",
+     "contract_start": "2027-05-08",
+     "contract_end": "2028-05-07"
+    }
+   ],
+   "complexes": [
+    {
+     "name": "하남풍산3 (A-3블럭) 국민임대주택",
+     "address": "경기도 하남시 덕풍동로 90(덕풍동,휴먼시아 새뜰마을)",
+     "households": 401,
+     "area": "39.48~51.93",
+     "move_in": "2008.10",
+     "heating": "개별난방"
+    }
+   ],
+   "units": [
+    {
+     "complex": "하남풍산3 (A-3블럭) 국민임대주택",
+     "type": "39.48",
+     "area": 39.48,
+     "supply_area": 57.6383,
+     "households": 86,
+     "now_households": 20,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    }
+   ],
+   "files": [
+    {
+     "kind": "공고문(hwp)",
+     "name": "첨부1.국민임대예비입주자모집공고문하남풍산3.hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69763954"
+    },
+    {
+     "kind": "공고문(PDF)",
+     "name": "첨부2.국민임대예비입주자모집공고문하남풍산3.pdf",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69763955"
+    }
+   ],
+   "etc": "반드시 모집 공고문을 숙지하시기 바랍니다.\n\n- 하남시 덕풍동로 90 하남풍산3단지 관리사무소 옆 주민공동시설에서 2026년 12월 15일에 현장 서류접수 받습니다.\n- 2026.12.15 에 진행하는 1순위 접수 마감 시  2, 3순위 접수 받지 않습니다.\n- 전화문의는 평일 9시부터 오후6시까지 이며, 점심시간(12:00~13:00)과 주말 및 공휴일은 연락이 불가합니다.\n- 모집공고 관련 전화문의는 장시간 접속지연 및 통화대기 등의 불편이 있을 수 있으니, 필히 첨부된 공고문을 참고하여 주시기 바랍니다.\n- 인터넷신청 1~2일 전에 신청 시 사용할 PC에서 LH 인터넷청약시스템의 청약신청 연습하기로 충분히 모의연습 하신 후 당일 접수하시기 바랍니다.\n- 현장접수자는 첨부된 동의서 등을 미리 작성하여 관련서류와 함께 지참 후 내방하여 주시기 바랍니다. 서류 미비 시 접수불가 등 불이익이 있을 수 있습니다.\n- 모든 제출서류는 공고일 이후 발급분만 인정됩니다.\n- 예비입주자 모집이므로 실제 입주시까지 상당기간 소요되니 이점 꼭 참고하시기 바랍니다.\n\n\n기타문의사항(031-792-3853)",
+   "office": {
+    "place": "경기도 하남시 덕풍동로 90(덕풍동,휴먼시아 새뜰마을) 302동 1층 주민복지센터(관리사무소)",
+    "tel": "031-792-3853"
+   },
+   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69763955",
+   "notice_text": 66935,
+   "rents": [],
+   "terms": {
+    "relaxed": false,
+    "homeless_relaxed": false,
+    "homeless_max1": false,
+    "income_basis": "도시근로자 월평균소득",
+    "groups": [
+     {
+      "key": "일반",
+      "name": "일반",
+      "homeless": "household",
+      "income_pct": {
+       "1": 90,
+       "2": 80,
+       "3+": 70
+      },
+      "asset_manwon": 34500,
+      "car_manwon": 4542,
+      "age_min": null,
+      "age_max": null
+     }
+    ],
+    "quotes": {
+     "일반": {
+      "income": "가구원수별 가구당 월평균 소득(원) 70% 80% 90% 참고사항 1인 2 … 1인 가구 20% 가산, 2인 가구 10% 가산",
+      "asset": "58,337 자산 총자산가액 세대구성원 전원이 보유하고 있는 총자산가액 합산기준 ( 345 )백만원 이하 자동차가액 세대구",
+      "car": "이 보유하고 있는 개별 자동차가액 ( 4,542 )만원 이하 • 소득기준 가산"
+     }
+    },
+    "income_table_100": null
+   },
+   "api": {
+    "CCR_CNNT_SYS_DS_CD": "03",
+    "SPL_INF_TP_CD": "062",
+    "UPP_AIS_TP_CD": "06",
+    "AIS_TP_CD": "07"
+   },
+   "read": {
+    "tools": [
+     "pypdf",
+     "pdfium",
+     "plumber"
+    ],
+    "conflicts": []
+   }
+  },
+  {
    "id": "2015122300021162",
    "name": "남해창선 고령자복지주택(영구) 입주자 모집 공고(2026.12.02.공고일)",
    "type": "영구임대",
@@ -4363,6 +3874,128 @@
     "SPL_INF_TP_CD": "062",
     "UPP_AIS_TP_CD": "06",
     "AIS_TP_CD": "09"
+   },
+   "read": {
+    "tools": [
+     "pypdf",
+     "pdfium",
+     "plumber"
+    ],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "2015122300021164",
+   "name": "구미인의 50년 공공임대주택 예비입주자 모집 공고",
+   "type": "공공임대",
+   "type_code": "08",
+   "judge_type": true,
+   "region": "경상북도",
+   "posted": "2026-12-04",
+   "close": "2026-12-22",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021164&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=08&mi=1026",
+   "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021164&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=08&mi=1026",
+   "schedule": [
+    {
+     "complex": null,
+     "apply_start": "2026-12-22",
+     "apply_end": "2026-12-22",
+     "apply_time": "2026.12.22 10:00 ~ 2026.12.22 16:10",
+     "docs_target": "2026-12-29",
+     "docs_start": "2027-01-04",
+     "docs_end": "2027-01-05",
+     "winner": "2027-02-19",
+     "contract_start": "2027-02-22",
+     "contract_end": "9999-12-31"
+    }
+   ],
+   "complexes": [
+    {
+     "name": "구미인의",
+     "address": "경상북도 구미시 인동16길 48-1(진평동,구미인의주공아파트)",
+     "households": null,
+     "area": "39.64~49.86",
+     "move_in": null,
+     "heating": null
+    }
+   ],
+   "units": [
+    {
+     "complex": "구미인의",
+     "type": "39",
+     "area": 39.64,
+     "supply_area": 54.5492,
+     "households": 130,
+     "now_households": 50,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    }
+   ],
+   "files": [
+    {
+     "kind": "공고문(hwp)",
+     "name": "구미인의50년공공임대주택예비입주자모집공고(2026.12.04.공고).pdf",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69731860"
+    },
+    {
+     "kind": "공고문(PDF)",
+     "name": "구미인의50년공공임대주택예비입주자모집공고(2026.12.04.공고).pdf",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69731857"
+    }
+   ],
+   "etc": null,
+   "office": {
+    "place": "경상북도 구미시 인동16길 48-1(진평동,구미인의주공아파트) 구미인의주공",
+    "tel": "054-472-1288"
+   },
+   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69731857",
+   "notice_text": 28208,
+   "rents": [
+    {
+     "complex": "구미인의단지",
+     "type": "39",
+     "group": null,
+     "deposit": 14198000,
+     "rent": 136080
+    }
+   ],
+   "terms": {
+    "relaxed": false,
+    "homeless_relaxed": false,
+    "homeless_max1": false,
+    "income_basis": null,
+    "groups": [
+     {
+      "key": "일반",
+      "name": "일반",
+      "homeless": "household",
+      "income_pct": null,
+      "asset_manwon": null,
+      "car_manwon": null,
+      "age_min": null,
+      "age_max": null
+     }
+    ],
+    "quotes": {
+     "일반": {
+      "account": "모집공고일(2026.12.04) 현재 주택청약종합저축(청약저축 포함)에 가입하여 6개월이 지난 자로서 매월 약정납입일에 월납입금을 6회 이상 납입한 자 2순위 예비입주자"
+     }
+    },
+    "income_table_100": null,
+    "account": {
+     "months": 6,
+     "count": 6,
+     "rank2_any": true
+    },
+    "local_unread": "현재 당해 주택건설지역에 거주하는 무주택세대구성원"
+   },
+   "api": {
+    "CCR_CNNT_SYS_DS_CD": "03",
+    "SPL_INF_TP_CD": "061",
+    "UPP_AIS_TP_CD": "06",
+    "AIS_TP_CD": "08"
    },
    "read": {
     "tools": [
