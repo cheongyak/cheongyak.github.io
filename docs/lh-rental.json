@@ -1,178 +1,8 @@
 {
- "updated": "2026-12-04 19:48",
+ "updated": "2026-12-05 07:48",
  "source": "LH 청약플러스 임대 공고 (공공데이터포털 한국토지주택공사 분양임대공고 조회)",
- "count": 26,
+ "count": 25,
  "notices": [
-  {
-   "id": "2015122300021109",
-   "name": "2026년 서울특별시 영구임대주택 예비입주자 모집",
-   "type": "영구임대",
-   "type_code": "09",
-   "judge_type": true,
-   "region": "서울특별시",
-   "posted": "2026-11-19",
-   "close": "2026-12-04",
-   "status": "공고중",
-   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021109&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
-   "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021109&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
-   "schedule": [
-    {
-     "complex": "서울대방1",
-     "apply_start": "2026-11-30",
-     "apply_end": "2026-12-04",
-     "apply_time": "~",
-     "docs_target": null,
-     "docs_start": null,
-     "docs_end": null,
-     "winner": "2027-03-25",
-     "contract_start": null,
-     "contract_end": null
-    },
-    {
-     "complex": "서울양원 S1BL 영구임대",
-     "apply_start": "2026-11-30",
-     "apply_end": "2026-12-04",
-     "apply_time": "~",
-     "docs_target": null,
-     "docs_start": null,
-     "docs_end": null,
-     "winner": "2027-03-25",
-     "contract_start": null,
-     "contract_end": null
-    }
-   ],
-   "complexes": [
-    {
-     "name": "서울양원 S1BL 영구임대",
-     "address": "서울특별시 중랑구 양원역로 92(망우동,LH서울양원1단지)",
-     "households": 100,
-     "area": "26.75~26.75",
-     "move_in": "2022.02",
-     "heating": "지역난방"
-    },
-    {
-     "name": "서울대방1",
-     "address": "서울특별시 동작구 여의대방로44길 47(대방동,대방1,2단지주공아파트)",
-     "households": 925,
-     "area": "26.37~31.32",
-     "move_in": "1993.04",
-     "heating": "중앙가스난방"
-    }
-   ],
-   "units": [],
-   "files": [
-    {
-     "kind": "공고문(hwp)",
-     "name": "2026년서울시영구임대주택예비입주자모집공고문(LH).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69480871"
-    },
-    {
-     "kind": "공고문(PDF)",
-     "name": "2026년서울시영구임대주택예비입주자모집공고문(LH).pdf",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69480894"
-    },
-    {
-     "kind": "기타 첨부파일",
-     "name": "2026년서울시영구임대주택예비입주자모집신청양식(LH).hwpx",
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69481476"
-    }
-   ],
-   "etc": "★ 상기 <공급정보>의 단지 외에도 모집단지가 존재하므로, 모집단지 및 호수 등은 모집공고문을 필히 확인해 주시기 바랍니다.\n\n★ 신청양식 등은 거주지 주민센터에 비치되어 있으므로 참고하시기 바랍니다.",
-   "office": {
-    "place": "거주지 동 주민센터",
-    "tel": null
-   },
-   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69480894",
-   "notice_text": 27452,
-   "rents": [],
-   "terms": {
-    "relaxed": false,
-    "homeless_relaxed": false,
-    "homeless_max1": false,
-    "income_basis": "도시근로자 월평균소득",
-    "groups": [
-     {
-      "key": "일반",
-      "name": "일반",
-      "homeless": "household",
-      "income_pct": {
-       "1": 90,
-       "2": 80,
-       "3+": 70
-      },
-      "asset_manwon": 24500,
-      "car_manwon": 4542,
-      "age_min": null,
-      "age_max": null
-     }
-    ],
-    "quotes": {
-     "일반": {
-      "income": "월평균 소득 70%(1인 : 90%, 2인 : 80%)이하",
-      "asset": "세대구성원 전원이 보유하고 있는 총 자산(부동산, 자동차, 금융자산(부채반영), 일반자산) 가액 \n합산 기준 ( 24,500 )만원 이하",
-      "car": "세대구성원 전원이 보유하고 있는 개별 자동차가액 ( 4,542 )만원 이하"
-     }
-    },
-    "income_table_100": null,
-    "local": {
-     "name": "서울특별시",
-     "sido": "서울",
-     "sigun": null,
-     "quote": "신 청 자 격 입주자 모집공고일(2026.11.19.) 현재 서울특별시에 거주하는 성년자인 무주택세대구성원"
-    },
-    "ai": {
-     "fields": [
-      "일반.income_pct",
-      "일반.asset_manwon",
-      "일반.car_manwon"
-     ],
-     "model": "claude-session",
-     "at": "2026-11-19 13:16"
-    }
-   },
-   "api": {
-    "CCR_CNNT_SYS_DS_CD": "03",
-    "SPL_INF_TP_CD": "062",
-    "UPP_AIS_TP_CD": "06",
-    "AIS_TP_CD": "09"
-   },
-   "read": {
-    "tools": [
-     "pypdf",
-     "pdfium",
-     "plumber"
-    ],
-    "conflicts": []
-   },
-   "terms_pre_ai": {
-    "relaxed": false,
-    "homeless_relaxed": false,
-    "homeless_max1": false,
-    "income_basis": "도시근로자 월평균소득",
-    "groups": [
-     {
-      "key": "일반",
-      "name": "일반",
-      "homeless": "household",
-      "income_pct": null,
-      "asset_manwon": null,
-      "car_manwon": null,
-      "age_min": null,
-      "age_max": null
-     }
-    ],
-    "quotes": {
-     "일반": {}
-    },
-    "income_table_100": null,
-    "local": {
-     "name": "서울특별시",
-     "sido": "서울",
-     "sigun": null,
-     "quote": "신 청 자 격 입주자 모집공고일(2026.11.19.) 현재 서울특별시에 거주하는 성년자인 무주택세대구성원"
-    }
-   }
-  },
   {
    "id": "2015122300021066",
    "name": "충주시 지역 국민임대주택 예비입주자 모집[2026.11.16]",
@@ -3971,16 +3801,19 @@
       "key": "일반",
       "name": "일반",
       "homeless": "household",
-      "income_pct": null,
-      "asset_manwon": null,
-      "car_manwon": null,
+      "income_pct": "excluded",
+      "asset_manwon": "excluded",
+      "car_manwon": "excluded",
       "age_min": null,
       "age_max": null
      }
     ],
     "quotes": {
      "일반": {
-      "account": "모집공고일(2026.12.04) 현재 주택청약종합저축(청약저축 포함)에 가입하여 6개월이 지난 자로서 매월 약정납입일에 월납입금을 6회 이상 납입한 자 2순위 예비입주자"
+      "region": "해당 주택건설지역(구미시)의 거주자에게 우선 공급하고, 남은주택이 있을 경우 다른지역 (구미시외 경상북도 및 대구광역시)거주자에게 공급",
+      "account": "모집공고일(2026.12.04) 현재 주택청약종합저축(청약저축 포함)에 가입하여 6개월이 지난 자로서 매월 약정납입일에 월납입금을 6회 이상 납입한 자 2순위 예비입주자",
+      "income": "신청자격 절에 소득·자산 기준 없음: 4. 신청자격 입주자모집공고일(2026.12.04.) 현재 당해 주택건설지역에 거주하는 무주택세대구성원으로서 아래의 기준을 충족하는 사람. (단, 모집공고일로부터 입주 시까지 무주택세대구성원을 유지해야 하며, 무주택세대구성원을 유지하지 않을 경우 당첨 취소 및 계약거절 등의 불이익을 받",
+      "asset": "신청자격 절에 소득·자산 기준 없음: 4. 신청자격 입주자모집공고일(2026.12.04.) 현재 당해 주택건설지역에 거주하는 무주택세대구성원으로서 아래의 기준을 충족하는 사람. (단, 모집공고일로부터 입주 시까지 무주택세대구성원을 유지해야 하며, 무주택세대구성원을 유지하지 않을 경우 당첨 취소 및 계약거절 등의 불이익을 받"
      }
     },
     "income_table_100": null,
@@ -3989,7 +3822,18 @@
      "count": 6,
      "rank2_any": true
     },
-    "local_unread": "현재 당해 주택건설지역에 거주하는 무주택세대구성원"
+    "regions": [
+     "경북",
+     "대구"
+    ],
+    "local": {
+     "name": "구미시",
+     "sido": "경북",
+     "sigun": "구미시",
+     "quote": "해당 주택건설지역(구미시)의 거주자에게 우선 공급하고, 남은주택이 있을 경우 다른지역 (구미시외 경상북도 및 대구광역시)거주자에게 공급",
+     "sigun_others_check": "남은 주택이 있으면 다른 지역(구미시 외 경상북도 및 대구광역시) 거주자에게도 공급한다고 해요(후순위)",
+     "others_check": "남은 주택이 있으면 다른 지역(구미시 외 경상북도 및 대구광역시) 거주자에게도 공급한다고 해요(후순위)"
+    }
    },
    "api": {
     "CCR_CNNT_SYS_DS_CD": "03",
