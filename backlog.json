@@ -13,7 +13,7 @@
    "effort": "S",
    "status": "parked",
    "first_seen": "2026-11-04",
-   "last_seen": "2026-12-04",
+   "last_seen": "2026-12-05",
    "tries": 0,
    "pr": null,
    "notes": "고칠 방향 후보: 이슈 제목을 실제 원인(못 읽은 공고·판정 불일치·수집 멈춤)으로, 같은 원인이면 새 이슈 대신 열린 이슈에 댓글. 이슈를 닫는 것은 운영자 몫(고정 규칙 7) · 2026-11-04 밤 parked: 고칠 곳이 .github/workflows/verify.yml 뿐이라 루프가 못 고침(고정 규칙 6). 운영자 판단 필요: 손으로 일하는 세션에 '원인별 제목·같은 원인이면 열린 이슈에 댓글'을 맡기기 · 11-13: #129·#130 새로 열림(판정 974/974, #130 본문은 빈 코드 블록 — verify.yml 이슈 본문이 원인을 못 담음). 여전히 workflows 몫 · 11-16: #132~#142 11건 새로 열림(모두 974/974, 오후 판정 검증 성공·verify ok=true). 여전히 workflows 몫 · 11-19 열린 것 #150~#152(사례 980/980, 원인은 새 임대 공고 3건 못 읽음 — 손 세션이 답 파일로 메움, 읽기 규칙은 lh-unread·아침 몫, 닫기는 운영자 허락) · 11-21 열린 것 #160·#161 — 원인은 계약금 점검(pay_audit) 거짓 경보, 손 세션이 11:00 고침(HANDOFF -130), 닫기는 운영자 허락 · 11-25: #167·#168(21129 거주지역, v1.94.3 로 고쳐짐), #169 는 판정 검증이 수집 3~4개 동시 실행을 45분 기다리다 건너뛰어 실패(tools/qa/wait_collect.sh, 본문 빈 칸) — 판정 1070/1070·verify ok=true. 워크플로 몫(고정 규칙 6) · 11-28: #171 은 시세 원자료 대조 도구 거짓 경보(손 세션 dce4d78e 로 고침), 닫기는 운영자 허락 대기 · 12-01: #177·#178 은 v1.96.2(임대 상세 넘침)로 고쳐짐, 닫기는 운영자 허락 대기 · 12-04 밤: #186·#187 은 판정 1070/1070 일치인데 verify-status ok=false(lh_unread 6 — 새로 못 읽은 21164·SH-314336, 아침 몫) 탓. 여전히 워크플로 문구 문제(parked)",
@@ -203,7 +203,7 @@
    "effort": "S",
    "status": "open",
    "first_seen": "2026-11-04",
-   "last_seen": "2026-12-04",
+   "last_seen": "2026-12-05",
    "tries": 0,
    "pr": null,
    "success_check": null,
@@ -221,7 +221,7 @@
    "effort": "S",
    "status": "open",
    "first_seen": "2026-11-04",
-   "last_seen": "2026-12-04",
+   "last_seen": "2026-12-05",
    "tries": 0,
    "pr": null,
    "success_check": null,
@@ -822,13 +822,13 @@
    "reach": 1,
    "confidence": 2,
    "effort": "M",
-   "status": "open",
+   "status": "gone",
    "first_seen": "2026-12-04",
    "last_seen": "2026-12-04",
    "tries": 0,
    "pr": null,
    "success_check": null,
-   "notes": "신호 owner 아침 자동 고치기 — 루프가 고르지 않음"
+   "notes": "신호 owner 아침 자동 고치기 — 루프가 고르지 않음 · 12-05 아침 v1.97.3 로 고쳐짐"
   },
   {
    "key": "flagged:SH-314336",
@@ -842,7 +842,7 @@
    "effort": "M",
    "status": "open",
    "first_seen": "2026-12-04",
-   "last_seen": "2026-12-04",
+   "last_seen": "2026-12-05",
    "tries": 0,
    "pr": null,
    "success_check": null,
@@ -865,6 +865,27 @@
    "pr": null,
    "success_check": null,
    "notes": "12-04 밤 발견, 안 고름: 같은 시세 코드에 루프 PR #181·#183 이 열려 있어 충돌 위험, '한 단지가 대부분인 근거를 뺄지' 같은 추정 방법 변경이라 근거 문장 없음 — #181·#183 정리 뒤 후보. 다른 마진율 -50% 이하 10건(일광·동탄·거제)은 근거 단지가 여럿이라 다른 문제"
+  },
+  {
+   "key": "manual:lhqa-solo-contra",
+   "title": "LH 임대 검사 정보 감소 거짓 경보(1인 세대·본인 무주택인데 세대 집 1채 이상)",
+   "area": "qa",
+   "source": "HANDOFF -162 ⑤·-75",
+   "evidence": "tools/qa/lh_qa.cjs 400회 redBad 12건(21111·21075 hhHomes→지움 no→ok), 프로필 hhSize 1·married false·selfOwn false·hhHomes 2+",
+   "severity": "P2",
+   "reach": 1,
+   "confidence": 3,
+   "effort": "S",
+   "status": "in_pr",
+   "first_seen": "2026-12-05",
+   "last_seen": "2026-12-05",
+   "tries": 1,
+   "pr": 194,
+   "success_check": {
+    "how": "NODE_PATH=$(npm root -g) node tools/qa/lh_qa.cjs 400",
+    "expect": "정보 감소 안전성: 내 조건 … 새로 '가능' 0"
+   },
+   "notes": "판정 오류 아님(화면이 두 상태 모두 맞게 읽음). 참고: 이 어긋난 입력에 화면은 '입력이 서로 달라요'를 안 띄움 — 판정 변경이라 따로"
   }
  ]
 }
