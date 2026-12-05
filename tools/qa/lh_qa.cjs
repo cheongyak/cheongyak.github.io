@@ -93,7 +93,7 @@ const ROOT = join(__dirname, '../..'), DOCS = join(ROOT, 'docs'), NF = Number(pr
       const pin = p.household === 'parents' || p.eldersOnDeed > 0;
       if ((p.hhHomes === '0' && (p.selfOwn === true || (p.married === true && p.spouseOwn === true) || (pin && p.parentsOwn === true))) ||
           (p.hhSize === 1 && (pin || p.kidsOnDeed > 0 || p.married === true)) ||
-          (p.hhSize === 1 && p.married === false && p.selfOwn === false && (p.hhHomes === '1' || p.hhHomes === '2+'))) { R.contra = (R.contra || 0) + 1; continue; }
+          (p.hhSize === 1 && p.married === false && p.selfOwn === false && p.lhPreWed !== true && (p.hhHomes === '1' || p.hhHomes === '2+'))) { R.contra = (R.contra || 0) + 1; continue; }
       for (const N of NS) {
         const A = rentalJudge(N, p);
         for (const k of Object.keys(DEFAULT_PROFILE)) {
