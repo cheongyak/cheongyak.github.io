@@ -88,10 +88,12 @@ const ROOT = join(__dirname, '../..'), DOCS = join(ROOT, 'docs'), NF = Number(pr
     // 5) 정보 감소 안전성 — 내 조건 (퍼징 프로필 앞 NF/4 개 × 공고 × 칸 × 지우는 방식)
     for (let i = 0; i < Math.max(20, NF / 4); i++) {
       const p = Object.assign({}, DEFAULT_PROFILE, gen());
-      // 서로 어긋난 입력(세대 0채인데 집 있는 세대원, 1인 세대인데 같은 등본 부모·자녀)은 한쪽을 지우면 나머지가 맞는 정보가 되므로 뺀다
+      // 서로 어긋난 입력(세대 0채인데 집 있는 세대원, 1인 세대인데 같은 등본 부모·자녀, 혼인 안 한 1인 세대·본인 무주택인데 세대 집 1채 이상)은
+      // 한쪽을 지우면 나머지가 맞는 정보가 되므로 뺀다 (마지막 꼴: 세대 주택 수를 지우면 화면이 '1인 세대 무주택'으로 맞게 읽음 — 2026-12-05 21111·21075)
       const pin = p.household === 'parents' || p.eldersOnDeed > 0;
       if ((p.hhHomes === '0' && (p.selfOwn === true || (p.married === true && p.spouseOwn === true) || (pin && p.parentsOwn === true))) ||
-          (p.hhSize === 1 && (pin || p.kidsOnDeed > 0 || p.married === true))) { R.contra = (R.contra || 0) + 1; continue; }
+          (p.hhSize === 1 && (pin || p.kidsOnDeed > 0 || p.married === true)) ||
+          (p.hhSize === 1 && p.married === false && p.selfOwn === false && p.lhPreWed !== true && (p.hhHomes === '1' || p.hhHomes === '2+'))) { R.contra = (R.contra || 0) + 1; continue; }
       for (const N of NS) {
         const A = rentalJudge(N, p);
         for (const k of Object.keys(DEFAULT_PROFILE)) {
