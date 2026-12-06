@@ -1575,6 +1575,9 @@ def parse_resale(flat: str) -> Optional[dict]:
         #  2026910298 광산구 하산동 무순위 '전매제한은 최초 입주자모집공고의 당첨자발표일 로부터 (2026.10.26.) 개월간 적용됩니다6 .' — 날짜가 '로부터' 뒤, 숫자는 문장 끝 (2026-11-21 아침 자동 고치기)
         (head + r"(?:로부터|부터)" + _D + r"(개월|년)간?적용됩니다(\d{1,2})(?!\d|[,.]\d)",
          lambda m: _resale_table_agrees(flat, _rs_ymd(m, 1), m.group(4), m.group(5)) and {"months": mon(m.group(5), m.group(4)), "base": _rs_ymd(m, 1), "passed": False}),
+        #  2026910308 화성 향남 롯데캐슬 시그니처 무순위 '전매제한은 최초 입주자모집공고의 당첨자발표일 로부터 개월간 적용됩니다(2026.11.10.) 6 .' — 날짜·숫자가 모두 문장 끝 (2026-12-07)
+        (head + r"(?:로부터|부터)(개월|년)간?적용됩니다" + _D + r"(\d{1,2})(?!\d|[,.]\d)",
+         lambda m: _resale_table_agrees(flat, _rs_ymd(m, 2), m.group(1), m.group(5)) and {"months": mon(m.group(5), m.group(1)), "base": _rs_ymd(m, 2), "passed": False}),
         (head + r"(?:로부터|부터)(개월|년)간적용되어현재전매제한기간이?도과하였습니다" + _D + r"(\d{1,2})(?!\d|[,.]\d)",
          lambda m: _resale_table_agrees(flat, _rs_ymd(m, 2), m.group(1), m.group(5)) and {"months": mon(m.group(5), m.group(1)), "base": _rs_ymd(m, 2), "passed": True}),
     ]
