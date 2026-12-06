@@ -20,7 +20,7 @@ import httpx
 from . import region as RG
 from . import rules as R
 from .engine import grade
-from .market import dong_of, estimate_jeonse, estimate_market, months_back, market_diag
+from .market import dong_of, estimate_jeonse, estimate_market, months_back, market_diag, scope_word
 from .models import Listing
 from .sources.applyhome import RAW_KEYS, ApplyhomeClient, iter_open_listings, probe_fields
 from .sources.rtms import RtmsClient
@@ -222,6 +222,8 @@ def build_listing(raw: dict, rtms: Optional[RtmsClient], today: date, lawd_cache
     # 기능 land_lease_value(2026-10-20): 주변 시세는 그대로 조회하고, 화면·등급이 '분양가 + 토지임대료를 보증금으로 환산한 땅 몫'과 비교한다 (engine.grade)
     if rtms and lawd and not rental and not (land_lease and not feature_on("land_lease_value")):
         months = months_back(today, R.MARKET_MONTHS)
+        # 실거래 조회 범위를 부르는 말 — 구가 없는 시·군(거제시 등)·세종은 '같은 시·군' (2026-12-03)
+        scope = scope_word(LC.area_name(addr, lawd_cache if lawd_cache is not None else {}, raw.get("area_code_nm")))
 
         def safe(kind):
             try:
@@ -232,13 +234,13 @@ def build_listing(raw: dict, rtms: Optional[RtmsClient], today: date, lawd_cache
         trades, presales, rents = safe("trade"), safe("presale"), safe("rent")
         if trades is not None or presales is not None:
             mk = estimate_market(raw["name"], raw["area"], trades or [], presales or [], today.year, area_fallback=feature_on("mkt_area_fallback"),
-                                 large_fallback=feature_on("mkt_large_fallback"), unit=raw["unit"], dong=dong_of(addr))
+                                 large_fallback=feature_on("mkt_large_fallback"), unit=raw["unit"], dong=dong_of(addr), scope=scope)
             if mk.get("mkt_low") is None:
                 MARKET_DIAG.append((raw["name"], raw["unit"], raw["area"], lawd, market_diag(raw["name"], raw["area"], trades or [], presales or [], today.year, dong_of(addr))))
         else:
             mk["mkt_note"] = MARKET_FAIL_NOTE
         if rents is not None:
-            js = estimate_jeonse(raw["name"], raw["area"], rents, today.year, dong_of(addr))
+            js = estimate_jeonse(raw["name"], raw["area"], rents, today.year, dong_of(addr), scope=scope)
 
     remainder = raw["category"] == "remainder"
     # 준공 임박(입주 6개월 이내) 단지는 중도금 없이 잔금, 그 외엔 중도금 60% 가정
@@ -288,19 +290,21 @@ def refill_market(out: list, rt, today: date, lawd_cache: dict, log: list[str]) 
         if not lawd:
             continue
         months = months_back(today, R.MARKET_MONTHS)
+        scope = scope_word(LC.area_name(L.address, lawd_cache, L.sido))
         try:
             trades, presales = rt.recent("trade", lawd, months), rt.recent("presale", lawd, months)
         except Exception as e:
             RTMS_ERRORS.add(str(e)[:160])
             continue
         mk = estimate_market(L.name, L.area, trades, presales, today.year, area_fallback=feature_on("mkt_area_fallback"),
-                             large_fallback=feature_on("mkt_large_fallback"), unit=L.unit, dong=dong_of(L.address))
+                             large_fallback=feature_on("mkt_large_fallback"), unit=L.unit, dong=dong_of(L.address),
+                             scope=scope)
         for k, v in mk.items():
             setattr(L, k, v)
         if mk.get("mkt_low") is None:
             MARKET_DIAG.append((L.name, L.unit, L.area, lawd, market_diag(L.name, L.area, trades, presales, today.year, dong_of(L.address))))
         try:
-            js = estimate_jeonse(L.name, L.area, rt.recent("rent", lawd, months), today.year, dong_of(L.address))
+            js = estimate_jeonse(L.name, L.area, rt.recent("rent", lawd, months), today.year, dong_of(L.address), scope=scope)
             for k, v in js.items():
                 setattr(L, k, v)
         except Exception:
