@@ -1,48 +1,59 @@
 {
- "at": "2026-12-07 06:58",
- "ok": true,
+ "at": "2026-12-07 07:15",
+ "ok": false,
  "collect_run": "2026-12-07 · 공고 288건",
- "banner": null,
+ "banner": {
+  "kind": "notice",
+  "text": "최근 자동 검증에서 공고문과 다른 값이 발견돼 확인 중이에요.",
+  "why": [
+   "공고문 대조 0건 · 정답 데이터 1건 다름"
+  ]
+ },
  "flagged": {},
- "pending": [],
+ "pending": [
+  "임대 기관 거르기 화면",
+  "경고 범위 화면",
+  "임대 판정",
+  "임대 화면"
+ ],
  "coverage_missing": 0,
  "observe": [],
  "warnings": [],
  "freshness": [
   {
    "name": "분양",
-   "updated": "2026-12-07 06:24",
-   "hours": 0.6,
+   "updated": "2026-12-07 07:02",
+   "hours": 0.2,
    "stale": false
   },
   {
    "name": "LH 임대",
    "updated": "2026-12-07 06:19",
-   "hours": 0.7,
+   "hours": 0.9,
    "stale": false
   },
   {
    "name": "SH 임대",
    "updated": "2026-12-07 06:19",
-   "hours": 0.7,
+   "hours": 0.9,
    "stale": false
   },
   {
    "name": "GH 임대",
    "updated": "2026-12-07 06:19",
-   "hours": 0.7,
+   "hours": 0.9,
    "stale": false
   },
   {
    "name": "공공지원 민간임대",
    "updated": "2026-12-06 11:58",
-   "hours": 19.0,
+   "hours": 19.3,
    "stale": false
   },
   {
    "name": "LH 주거복지·신혼희망",
    "updated": "2026-12-06 11:50",
-   "hours": 19.1,
+   "hours": 19.4,
    "stale": false
   }
  ],
@@ -56,9 +67,16 @@
   "mismatches": []
  },
  "golden": {
-  "mismatches": []
+  "mismatches": [
+   "[검증·정답 불일치] 화성 향남 롯데캐슬 시그니처 84D · resale: 수집값 {'months': None, 'base': None, 'registration': None, 'passed': None} ≠ 공고문 {'months': 6, 'base': '2026-11-10', 'registration': False, 'passed': False}"
+  ]
  },
- "qa_stale": [],
+ "qa_stale": [
+  "rent-org.json",
+  "verify-scope.json",
+  "lh-qa.json",
+  "lh-screen.json"
+ ],
  "qa": {
   "gate": true,
   "supply_type_fails": 0,
@@ -76,8 +94,8 @@
   "e2e_fails": 0,
   "past_chat_fails": 0,
   "lh_invariant_violations": 0,
-  "lh_judge_qa_fails": 0,
-  "lh_screen_fails": 0,
+  "lh_judge_qa_fails": null,
+  "lh_screen_fails": null,
   "lh_unread": 0,
   "lh_pdf_merged_wrong": 0,
   "pay_audit_bad": 0,
@@ -89,6 +107,6 @@
   "cross_rule_checks": 218281,
   "market_at": "2026-12-07",
   "supply_type_at": "2026-12-06",
-  "invariants_at": "2026-12-06"
+  "invariants_at": "2026-12-07"
  }
 }
