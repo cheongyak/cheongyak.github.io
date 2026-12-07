@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07 11:54",
+ "updated": "2026-12-08 06:14",
  "source": "SH 인터넷청약시스템 공고 및 공지 > 주택임대 (서울주택도시개발공사)",
- "count": 19,
+ "count": 17,
  "notices": [
   {
    "id": "SH-314237",
    "org": "SH",
-   "name": "NEW 마곡 이음스테이(도전숙) 입주자 모집 공고",
+   "name": "마곡 이음스테이(도전숙) 입주자 모집 공고",
    "type": "기타 임대",
    "youth": false,
    "judge_type": false,
@@ -190,49 +190,6 @@
    "office": {
     "place": null,
     "tel": null
-   },
-   "notice_ai": {
-    "groups": [
-     {
-      "name": "도시근로자",
-      "items": [
-       {
-        "k": "homeless",
-        "label": "무주택",
-        "text": "세대원 전원 무주택(무주택세대구성원)",
-        "quote": "서울시에서 학업 및 취업 등의 목적으로 거주하고 있는 무주택 세대 구성원 (서울시에 주소지를 둔 서울시민)"
-       },
-       {
-        "k": "income_pct",
-        "label": "소득",
-        "text": "70% 이하",
-        "quote": "당시 도시근로자 월평균 소득 70% 이하 기준을 충족하는 자"
-       }
-      ]
-     },
-     {
-      "name": "신혼부부",
-      "items": [
-       {
-        "k": "homeless",
-        "label": "무주택",
-        "text": "세대원 전원 무주택(무주택세대구성원)",
-        "quote": "서울시에서 학업 및 취업 등의 목적으로 거주하고 있는 무주택 세대 구성원 (서울시에 주소지를 둔 서울시민)"
-       },
-       {
-        "k": "income_pct",
-        "label": "소득",
-        "text": "120% 이하",
-        "quote": "당시 신혼부부로 도시근로자 월평균 소득 120% 이하 기준을 충족하는 세대"
-       }
-      ]
-     }
-    ],
-    "need": [
-     "자격"
-    ],
-    "model": "claude-session",
-    "at": "2026-12-02 07:19"
    }
   },
   {
@@ -829,110 +786,6 @@
     ],
     "model": "claude-session",
     "at": "2026-11-21 00:22"
-   }
-  },
-  {
-   "id": "SH-313227",
-   "org": "SH",
-   "name": "2026년 하반기 금천구 홀몸어르신(수요자맞춤형)주택 잔여세대 입주자 모집 공고",
-   "type": "기타 임대",
-   "youth": false,
-   "judge_type": false,
-   "region": "서울특별시",
-   "posted": "2026-11-19",
-   "close": null,
-   "status": null,
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?multi_itm_seq=2&seq=313227",
-   "url_mobile": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=313227",
-   "schedule": [],
-   "complexes": [],
-   "units": [],
-   "rents": [],
-   "terms": null,
-   "files": [
-    {
-     "kind": "PDF 공고문",
-     "name": "2026년 하반기 금천구 홀몸어르신 맞춤형 보린주택 입주자 모집 공고문.pdf",
-     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313227&fileSeq=1&fileTp=A"
-    },
-    {
-     "kind": "첨부",
-     "name": "신청서식(2026년 하반기 금천구 홀몸어르신 맞춤형 보린주택 입주자 모집).hwp",
-     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313227&fileSeq=2&fileTp=A"
-    }
-   ],
-   "notice_pdf": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313227&fileSeq=1&fileTp=A",
-   "notice_text": 25485,
-   "office": {
-    "place": null,
-    "tel": null
-   }
-  },
-  {
-   "id": "SH-313225",
-   "org": "SH",
-   "name": "2026년 하반기 금천구 신혼부부(수요자맞춤형)주택 잔여세대 입주자 모집 공고",
-   "type": "신혼·신생아 매입임대",
-   "youth": false,
-   "judge_type": false,
-   "region": "서울특별시",
-   "posted": "2026-11-19",
-   "close": "2026-12-07",
-   "status": null,
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?multi_itm_seq=2&seq=313225",
-   "url_mobile": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=313225",
-   "schedule": [
-    {
-     "complex": null,
-     "apply_start": "2026-11-19",
-     "apply_end": "2026-12-07",
-     "docs_target": null,
-     "winner": null,
-     "rank1": false,
-     "quote": "신청접수 소득․재산 조사 당첨자 발표 호실추첨 공동체교육 계약․입주 '26.11.19.(목) ~'26.12.7."
-    }
-   ],
-   "complexes": [],
-   "units": [],
-   "rents": [],
-   "terms": null,
-   "files": [
-    {
-     "kind": "PDF 공고문",
-     "name": "2026년 하반기 신혼부부 맞춤형주택 입주자 모집 공고문.pdf",
-     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313225&fileSeq=1&fileTp=A"
-    },
-    {
-     "kind": "첨부",
-     "name": "신청서식(2026 하반기 신혼부부 맞춤형 주택).hwp",
-     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313225&fileSeq=2&fileTp=A"
-    }
-   ],
-   "notice_pdf": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313225&fileSeq=1&fileTp=A",
-   "notice_text": 30876,
-   "office": {
-    "place": null,
-    "tel": null
-   },
-   "notice_ai": {
-    "groups": [
-     {
-      "name": "신혼부부",
-      "items": [
-       {
-        "k": "homeless",
-        "label": "무주택",
-        "text": "세대원 전원 무주택(무주택세대구성원)",
-        "quote": "모집 공고일(’26.11.19.) 현재 서울특별시에 주민등록등재된 무주택세대구성원으로"
-       }
-      ]
-     }
-    ],
-    "need": [
-     "자격"
-    ],
-    "model": "claude-session",
-    "at": "2026-11-20 08:54"
    }
   },
   {
