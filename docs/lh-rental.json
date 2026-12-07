@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-07 06:19",
+ "updated": "2026-12-07 11:52",
  "source": "LH 청약플러스 임대 공고 (공공데이터포털 한국토지주택공사 분양임대공고 조회)",
- "count": 23,
+ "count": 24,
  "notices": [
   {
    "id": "2015122300021066",
@@ -12,7 +12,7 @@
    "region": "충청북도",
    "posted": "2026-11-16",
    "close": "2026-12-07",
-   "status": "공고중",
+   "status": "접수중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021066&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
    "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021066&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
    "schedule": [
@@ -812,7 +812,7 @@
      "complex": "대전유성타워 국민임대",
      "apply_start": "2026-12-07",
      "apply_end": "2026-12-09",
-     "apply_time": "~",
+     "apply_time": "2026.12.07 10:00 ~ 2026.12.09 16:10",
      "docs_target": "2026-12-23",
      "docs_start": "2026-12-29",
      "docs_end": "2026-12-31",
@@ -824,7 +824,7 @@
      "complex": "대전주은반석 국민임대",
      "apply_start": "2026-12-07",
      "apply_end": "2026-12-09",
-     "apply_time": "~",
+     "apply_time": "2026.12.07 10:00 ~ 2026.12.09 16:10",
      "docs_target": "2026-12-23",
      "docs_start": "2026-12-29",
      "docs_end": "2026-12-31",
@@ -1060,7 +1060,7 @@
    "region": "대전광역시",
    "posted": "2026-11-18",
    "close": "2026-12-09",
-   "status": "공고중",
+   "status": "접수중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021111&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
    "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021111&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
    "schedule": [
@@ -1068,7 +1068,7 @@
      "complex": "대전주은반석 국민임대",
      "apply_start": "2026-12-07",
      "apply_end": "2026-12-09",
-     "apply_time": "~",
+     "apply_time": "2026.12.07 10:00 ~ 2026.12.09 16:10",
      "docs_target": "2026-12-23",
      "docs_start": "2026-12-29",
      "docs_end": "2026-12-31",
@@ -1080,7 +1080,7 @@
      "complex": "대전유성타워 국민임대",
      "apply_start": "2026-12-07",
      "apply_end": "2026-12-09",
-     "apply_time": "~",
+     "apply_time": "2026.12.07 10:00 ~ 2026.12.09 16:10",
      "docs_target": "2026-12-23",
      "docs_start": "2026-12-29",
      "docs_end": "2026-12-31",
@@ -1458,7 +1458,7 @@
      "complex": null,
      "apply_start": "2026-12-07",
      "apply_end": "2026-12-11",
-     "apply_time": "~",
+     "apply_time": "2026.12.07 09:30 ~ 2026.12.11 17:15",
      "docs_target": "2026-12-17",
      "docs_start": "2026-12-18",
      "docs_end": "2026-12-24",
@@ -4112,6 +4112,492 @@
     "SPL_INF_TP_CD": "062",
     "UPP_AIS_TP_CD": "06",
     "AIS_TP_CD": "48"
+   },
+   "read": {
+    "tools": [
+     "pypdf",
+     "pdfium",
+     "plumber"
+    ],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "2015122300021172",
+   "name": "20261207_부천시 행복주택 예비입주자 모집공고",
+   "type": "행복주택",
+   "type_code": "10",
+   "judge_type": true,
+   "region": "경기도",
+   "posted": "2026-12-07",
+   "close": "2026-12-23",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021172&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+   "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021172&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+   "schedule": [
+    {
+     "complex": "부천상동 행복주택",
+     "apply_start": "2026-12-21",
+     "apply_end": "2026-12-23",
+     "apply_time": "2026.12.21 10:00 ~ 2026.12.23 16:10",
+     "docs_target": "2027-01-07",
+     "docs_start": "2027-01-07",
+     "docs_end": "2027-01-13",
+     "winner": "2027-05-14",
+     "contract_start": null,
+     "contract_end": null
+    },
+    {
+     "complex": "부천도당 A1블록 행복주택",
+     "apply_start": "2026-12-21",
+     "apply_end": "2026-12-23",
+     "apply_time": "2026.12.21 10:00 ~ 2026.12.23 16:10",
+     "docs_target": "2027-01-07",
+     "docs_start": "2027-01-07",
+     "docs_end": "2027-01-13",
+     "winner": "2027-05-14",
+     "contract_start": null,
+     "contract_end": null
+    },
+    {
+     "complex": "부천중동1 행복주택",
+     "apply_start": "2026-12-21",
+     "apply_end": "2026-12-23",
+     "apply_time": "2026.12.21 10:00 ~ 2026.12.23 16:10",
+     "docs_target": "2027-05-14",
+     "docs_start": "2027-01-07",
+     "docs_end": "2027-01-13",
+     "winner": "2027-05-14",
+     "contract_start": null,
+     "contract_end": null
+    },
+    {
+     "complex": "부천원종 행복주택(LH참여형 가로주택정비사업)",
+     "apply_start": "2026-12-21",
+     "apply_end": "2026-12-23",
+     "apply_time": "2026.12.21 10:00 ~ 2026.12.23 16:10",
+     "docs_target": "2027-01-07",
+     "docs_start": "2027-01-07",
+     "docs_end": "2027-01-13",
+     "winner": "2027-05-14",
+     "contract_start": null,
+     "contract_end": null
+    },
+    {
+     "complex": "부천옥길 행복주택",
+     "apply_start": "2026-12-21",
+     "apply_end": "2026-12-23",
+     "apply_time": "2026.12.21 10:00 ~ 2026.12.23 16:10",
+     "docs_target": "2027-01-07",
+     "docs_start": "2027-01-07",
+     "docs_end": "2027-01-13",
+     "winner": "2027-05-14",
+     "contract_start": null,
+     "contract_end": null
+    }
+   ],
+   "complexes": [
+    {
+     "name": "부천상동 행복주택",
+     "address": "경기도 부천시 원미구 부일로 232(상동)",
+     "households": 630,
+     "area": "16.98~44.98",
+     "move_in": "2023.02",
+     "heating": "지역난방"
+    },
+    {
+     "name": "부천옥길 행복주택",
+     "address": "경기도 부천시 소사구 양지로 151(옥길동)",
+     "households": 270,
+     "area": "16.75~36.3",
+     "move_in": "2019.02",
+     "heating": "지역난방"
+    },
+    {
+     "name": "부천도당 A1블록 행복주택",
+     "address": "경기도 부천시 원미구 삼작로292번길 41-9(도당동)",
+     "households": 136,
+     "area": "16.67~44.41",
+     "move_in": "2025.01",
+     "heating": "개별난방"
+    },
+    {
+     "name": "부천중동1 행복주택",
+     "address": "경기도 부천시 원미구 중동로 88(중동)",
+     "households": 26,
+     "area": "16.34~36.79",
+     "move_in": "2018.12",
+     "heating": "개별난방"
+    },
+    {
+     "name": "부천원종 행복주택(LH참여형 가로주택정비사업)",
+     "address": "경기도 부천시 오정구 원종로93번길 39(원종동,브라운스톤 원종)",
+     "households": 28,
+     "area": "26.95~49.97",
+     "move_in": "2024.05",
+     "heating": "개별난방"
+    }
+   ],
+   "units": [
+    {
+     "complex": "부천상동 행복주택",
+     "type": "16 대학생/청년",
+     "area": 16.98,
+     "supply_area": 28.3535,
+     "households": 174,
+     "now_households": 70,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "부천상동 행복주택",
+     "type": "26A 대학생/청년",
+     "area": 26.77,
+     "supply_area": 43.9575,
+     "households": 76,
+     "now_households": 40,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "부천상동 행복주택",
+     "type": "36A 신혼부부·한부모가족",
+     "area": 36.96,
+     "supply_area": 60.4308,
+     "households": 92,
+     "now_households": 20,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "부천상동 행복주택",
+     "type": "36A 청년",
+     "area": 36.96,
+     "supply_area": 60.4308,
+     "households": 92,
+     "now_households": 35,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "부천상동 행복주택",
+     "type": "44 신혼부부·한부모가족",
+     "area": 44.98,
+     "supply_area": 73.015,
+     "households": 224,
+     "now_households": 120,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "부천옥길 행복주택",
+     "type": "16형 대학생 사회초년생",
+     "area": 16.75,
+     "supply_area": 25.7101,
+     "households": 96,
+     "now_households": 30,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "부천옥길 행복주택",
+     "type": "36형 신혼부부",
+     "area": 36.14,
+     "supply_area": 55.4724,
+     "households": 116,
+     "now_households": 60,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "부천도당 A1블록 행복주택",
+     "type": "44(신혼부부·한부모가족)",
+     "area": 44.41,
+     "supply_area": 68.7,
+     "households": 16,
+     "now_households": 10,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "부천중동1 행복주택",
+     "type": "16A 청년",
+     "area": 16.34,
+     "supply_area": 27.699,
+     "households": 36,
+     "now_households": 10,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "부천중동1 행복주택",
+     "type": "36A  신혼부부",
+     "area": 36.79,
+     "supply_area": 62.3651,
+     "households": 56,
+     "now_households": 20,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "부천원종 행복주택(LH참여형 가로주택정비사업)",
+     "type": "26A(대학생,청년)",
+     "area": 26.95,
+     "supply_area": 40.8102,
+     "households": 21,
+     "now_households": 5,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    }
+   ],
+   "files": [
+    {
+     "kind": "기타 첨부파일",
+     "name": "[양식1]공통제출서류(예비자중복선정,개인정보수집,자산보유,금융정보)_전원필수제출.hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69791439"
+    },
+    {
+     "kind": "기타 첨부파일",
+     "name": "[양식2]추가제출서류(예비신혼부부_신청시).hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69791445"
+    },
+    {
+     "kind": "기타 첨부파일",
+     "name": "[양식3]위임장(현장대리인_신청시).hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69791448"
+    },
+    {
+     "kind": "공고문(hwp)",
+     "name": "붙임_부천시행복주택예비자모집공고(20261207).hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69791410"
+    },
+    {
+     "kind": "공고문(PDF)",
+     "name": "붙임_부천시행복주택예비자모집공고(20261207).pdf",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69791421"
+    }
+   ],
+   "etc": "○ 해당단지는 기 준공된 단지로 현재 상태로 공급하므로 현장방문 등을 통해 단지 및 주변여건 등을 확인하시기 바라며, 미확인에 따른 책임은 신청자 본인에게 있습니다. \n\n○ 모집대상은 '대학생' 계층, '청년' 계층'과 신혼부부 및 한부모가족' 계층입니다.\n\n※ 본 공고는 공공 마이데이터 활용, 온라인 전자서명을 활용하여 간편하게 서류를 제출할 수 있는 “MyMy서비스” 적용 단지입니다. 자세한 활용 방법은 공고문을 참고하시기 바랍니다.\n\n○ 예비입주자는 당첨자의 계약포기 또는 해약 등으로 잔여세대 발생 시 예비순번에 따라 차례대로 계약체결을 진행하며, 순번 도래시 별도로 안내드릴 예정입니다.\n    (예비입주자의 계약체결까지는 상당한 기간이 소요될 수 있습니다.)\n\n○ 1세대 1주택 신청을 원칙으로 하며, 중복 신청하는 경우 전부 무효처리됩니다.\n- (예비)신혼부부가 각각 신청하는 경우 중복신청으로 부적격처리 됨\n\n○ 공고내용 미숙지로 인한 모든 책임은 신청자 본인에게 있사오니, 반드시 모집공고문을 확인하신 후 신청하시기 바랍니다.",
+   "office": {
+    "place": "경기도 부천시 원미구 길주로 281(중동) 6층 LH부천권주거복지지사",
+    "tel": "1600-1004"
+   },
+   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69791421",
+   "notice_text": 54322,
+   "rents": [
+    {
+     "complex": null,
+     "type": "16",
+     "group": "대학생",
+     "deposit": 26856000,
+     "rent": 111900
+    },
+    {
+     "complex": null,
+     "type": "10",
+     "group": "청년",
+     "deposit": 28436000,
+     "rent": 118480,
+     "type_unsure": true
+    },
+    {
+     "complex": null,
+     "type": "36",
+     "group": "신혼부부·한부모",
+     "deposit": 69624000,
+     "rent": 290100
+    },
+    {
+     "complex": null,
+     "type": "16",
+     "group": "대학생",
+     "deposit": 41408000,
+     "rent": 172530
+    },
+    {
+     "complex": null,
+     "type": "10",
+     "group": "청년",
+     "deposit": 43844000,
+     "rent": 182680,
+     "type_unsure": true
+    },
+    {
+     "complex": null,
+     "type": "26",
+     "group": "대학생",
+     "deposit": 63369000,
+     "rent": 264030
+    },
+    {
+     "complex": null,
+     "type": "10",
+     "group": "청년",
+     "deposit": 67096000,
+     "rent": 279570,
+     "type_unsure": true
+    },
+    {
+     "complex": null,
+     "type": "36",
+     "group": "청년",
+     "deposit": 91789000,
+     "rent": 382450
+    },
+    {
+     "complex": null,
+     "type": "36",
+     "group": "신혼부부·한부모",
+     "deposit": 101988000,
+     "rent": 424950
+    },
+    {
+     "complex": null,
+     "type": "44",
+     "group": "신혼부부·한부모",
+     "deposit": 122860000,
+     "rent": 511910
+    },
+    {
+     "complex": null,
+     "type": "44",
+     "group": "신혼부부·한부모",
+     "deposit": 87144000,
+     "rent": 363100
+    },
+    {
+     "complex": null,
+     "type": "16",
+     "group": "청년(소득 없음)",
+     "deposit": 24918000,
+     "rent": 103820
+    },
+    {
+     "complex": null,
+     "type": "10",
+     "group": "청년(소득 있음)",
+     "deposit": 26384000,
+     "rent": 109930,
+     "type_unsure": true
+    },
+    {
+     "complex": null,
+     "type": "36",
+     "group": "신혼부부·한부모",
+     "deposit": 68220000,
+     "rent": 284250
+    },
+    {
+     "complex": null,
+     "type": "26",
+     "group": "대학생",
+     "deposit": 47586000,
+     "rent": 198270
+    },
+    {
+     "complex": null,
+     "type": "10",
+     "group": "청년",
+     "deposit": 50385000,
+     "rent": 209940,
+     "type_unsure": true
+    }
+   ],
+   "terms": {
+    "relaxed": false,
+    "homeless_relaxed": false,
+    "homeless_max1": false,
+    "income_basis": "도시근로자 월평균소득",
+    "groups": [
+     {
+      "key": "대학생",
+      "name": "대학생",
+      "homeless": "self",
+      "income_pct": {
+       "1": 120,
+       "2": 110,
+       "3+": 100
+      },
+      "asset_manwon": 10800,
+      "car_manwon": 0,
+      "age_min": null,
+      "age_max": null
+     },
+     {
+      "key": "청년",
+      "name": "청년",
+      "homeless": "self",
+      "income_pct": {
+       "1": 120,
+       "2": 110,
+       "3+": 100
+      },
+      "asset_manwon": 25100,
+      "car_manwon": 4542,
+      "age_min": 19,
+      "age_max": 39,
+      "account_by_movein": true
+     },
+     {
+      "key": "신혼부부·한부모",
+      "name": "신혼부부·한부모",
+      "homeless": "household",
+      "income_pct": {
+       "1": null,
+       "2": 110,
+       "3+": 100
+      },
+      "asset_manwon": 34500,
+      "car_manwon": 4542,
+      "age_min": null,
+      "age_max": null,
+      "account_by_movein": true,
+      "dual_add": 20
+     }
+    ],
+    "quotes": {
+     "대학생": {
+      "income": "가구원수별 가구당 월평균소득의 100퍼센트 이하 ※ 단, 가구원 수가 1인인 경우에는 120퍼센트, 2인인 경우에는 110퍼센트 이하일 것 가구원",
+      "asset": "579,278원을 합산하여 산정 ④ 신청자 본인의 총 자산가액 합산기준이 10,800만원 이하이고, 자동차가액",
+      "car": "산기준이 10,800만원 이하이고, 자동차가액 산출대상 자동차를 소유하고 있지 않을 것"
+     },
+     "청년": {
+      "income": "가구원수별 가구당 월평균소득의 100퍼센트 이하 ※ 단, 가구원수가 1인인 경우에는 120퍼센트, 2인인 경우에는 110퍼센트 이하일 것 * 7",
+      "asset": "278원을 합산하여 산정 ④ 해당세대가 보유하고 있는 총 자산가액이 25,100만원 이하이고 총 자산 중",
+      "car": "5,100만원 이하이고 총 자산 중 자동차가액이 4,542만원 이하 ⑤ 본인 입주전까"
+     },
+     "신혼부부·한부모": {
+      "income": "가구원수별 가구당 월평균소득의 100퍼센트 이하(맞벌이 부부 120퍼센트 이하)일 것 ※ 단, 가구원 수가 2인인 경우에는 110퍼센트, 맞벌이 2인 가",
+      "asset": "예비신혼부부는 혼인으로 구성될 세대)가 보유하고 있는 총 자산가액 합산기준 34,500만원 이하이고, 총 자산 중",
+      "car": ",500만원 이하이고, 총 자산 중 자동차가액이 4,542만원 이하 일 것 ⑤ 본인",
+      "dual": "구당 월평균소득의 100퍼센트 이하(맞벌이 부부 120퍼센트 이하)일 것 ※ 단, 가구원 수가"
+     }
+    },
+    "income_table_100": {
+     "3": 8168429,
+     "4": 8802202,
+     "5": 9326985,
+     "6": 9906263
+    },
+    "prewed_ok": true,
+    "unknown_groups": []
+   },
+   "api": {
+    "CCR_CNNT_SYS_DS_CD": "03",
+    "SPL_INF_TP_CD": "063",
+    "UPP_AIS_TP_CD": "06",
+    "AIS_TP_CD": "10"
    },
    "read": {
     "tools": [
