@@ -1,0 +1,21 @@
+{
+  "id": "2026910312",
+  "name": "아크메르 동탄 95 (무순위 사후)",
+  "fields": {
+    "supply_class": {"value": "민영주택", "status": "stated", "quote": "주택유형 규제지역여부 ... 민영 투기과열지구, 청약과열지역", "note": "주상복합"},
+    "supply_kind": {"value": "무순위(사후접수)", "status": "stated", "quote": "아크메르 동탄 95 무순위(사후) 입주자모집공고", "note": "최초 공고 2026.10.16. 주택관리번호 2026000508, 총 812세대 중 잔여 182세대"},
+    "correction": {"value": null, "status": "not_stated", "quote": "", "note": "정정·변경 공고 문구 없음"},
+    "need_head": {"value": false, "status": "stated", "quote": "무순위(사후) 입주자모집공고일 현재 수도권에 거주하는 무주택세대구성원", "note": "세대주 요건 없음. 단, 재당첨 제한 기간 중인 분 및 그 세대원은 신청 불가"},
+    "price_cap": {"value": false, "status": "stated", "quote": "본 주택은 수도권 투기과열지구 및 청약과열지역에서 공급하는 분양가상한제 미적용 민영주택으로", "note": "주요정보 표 '미적용'"},
+    "residence_duty": {"value": 0, "status": "stated", "quote": "재당첨제한 전매제한 거주의무기간 분양가상한제 / 10년 ... 3년 ... 없음 미적용", "note": "주요정보 표 거주의무기간 '없음'"},
+    "rewin_years": {"value": 10, "status": "stated", "quote": "당첨자로 선정 시 계약 체결 여부와 관계없이 「주택공급에 관한 규칙」 제2조에 따른 당첨자로 관리되며, 동 규칙 제54조에 따른 재당첨 제한을 적용받습니다. ... 투기과열지구에서 공급되는 주택(제1항제6호) 10년", "note": "무순위인데도 규제지역이라 재당첨 10년 + 당첨자 세대 5년간 투기과열·청약과열지역 1순위 제한"},
+    "resale": {"value": {"months": 36, "base": "최초 입주자모집공고의 당첨자발표일 2026-11-03 (3년 내 소유권이전등기 시 그때까지)"}, "status": "stated", "quote": "본 주택의 전매제한은 최초 입주자모집공고의 당첨자발표일(2026.11.03.)로부터 3년간(단, 3년 내 소유권이전등기 시 해제) 적용됩니다.", "note": ""},
+    "account_months": {"value": 0, "status": "stated", "quote": "청약통장 가입여부와 무관하게 신청가능", "note": "무순위라 통장 요건 없음"},
+    "deposit_count": {"value": 0, "status": "stated", "quote": "청약통장 가입여부와 무관하게 신청가능", "note": "민영·무순위, 납입횟수 요건 없음"},
+    "residence": {"value": {"area": "수도권", "months": 0, "since": "2026-12-02", "others": [], "equal": true}, "status": "stated", "quote": "본 주택은 무순위(사후) 입주자모집공고일 현재 수도권에 거주하는 무주택세대구성원을 대상으로 공급합니다. (외국인 청약불가)", "note": "해당/기타지역 구분 없이 주택형별 무작위 추첨"},
+    "score_ratio": {"value": [], "status": "stated", "quote": "한국부동산원 입주자 선정 프로그램에 의해 주택형별 무작위 추첨으로 무순위(사후) 당첨자 선정", "note": "가점제 없음, 100% 무작위 추첨"},
+    "pay_ratio": {"value": {"contract_pct": 10, "mid_pct": 60, "balance_pct": 30}, "status": "stated", "quote": "분양대금은 계약금(10%), 중도금(1~6회차 60%), 잔금(30%)의 순서로 납부하며", "note": "계약금 1차 1,000만원(계약시)+2차(계약 후 30일 이내). 표의 중도금 4·5회차 날짜가 둘 다 2030.09.05.로 적혀 있음(원문 표기 그대로)"},
+    "mc_quota": {"value": null, "status": "not_stated", "quote": "", "note": "무순위 공고로 특별공급 없음"},
+    "special_supply": {"value": {"types": [], "no_special_supply": true, "total_units": 182, "complex_units": 812}, "status": "stated", "quote": "총 812세대 중 잔여 182세대 / 84C 110, 84F 68, PH184B 2, PH188A 2", "note": "특별공급 언급 없음"}
+  }
+}
