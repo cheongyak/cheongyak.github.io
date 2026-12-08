@@ -6,13 +6,7 @@
  "kinds": {
   "글자가 거의 없는 쪽 N개 (스캔 이미지·표 그림 추정)": 3
  },
- "errors": [
-  {
-   "notice": "2026000457",
-   "name": "부천대장 하우스토리 디센트(부천대장지구 A2BL) 공공분양주택",
-   "error": "RemoteProtocolError: Server disconnected without sending a response."
-  }
- ],
+ "errors": [],
  "results": [
   {
    "notice": "2026000621",
@@ -2257,7 +2251,68 @@
   {
    "notice": "2026000457",
    "name": "부천대장 하우스토리 디센트(부천대장지구 A2BL) 공공분양주택",
-   "error": "RemoteProtocolError: Server disconnected without sending a response."
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000457&pblancNo=2026000457",
+   "attachments": 1,
+   "pdfs": 1,
+   "attachment_list": [
+    {
+     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000457&pblancNo=2026000457&atchmnflSeqNo=2023090&atchmnflSn=3",
+     "bytes": 1992048,
+     "pages": 46,
+     "chars": 185132,
+     "head": "- 1 - 부천대장 하우스토리 디센트(부천대장지구 A2BL) 공공분양주택 입주자모집공고 ❚공급위치 : 경기도 부천시 오정구 대장동, 오정동, 원"
+    }
+   ],
+   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000457&pblancNo=2026000457&atchmnflSeqNo=2023090&atchmnflSn=3",
+   "pages": 46,
+   "pages_read": 46,
+   "chars_read": 185177,
+   "empty_pages": [],
+   "chars_per_page_min": 1399,
+   "fields": {
+    "need_head": false,
+    "price_cap": true,
+    "residence_duty": 3,
+    "rewin_years": 10,
+    "account_months": 12,
+    "deposit_count": 12,
+    "residence": {
+     "area": "경기도 부천시",
+     "months": 12,
+     "since": "2025-11-12"
+    },
+    "pub_limits_kind": null
+   },
+   "fields_merged": {
+    "need_head": false,
+    "price_cap": true,
+    "residence_duty": 3,
+    "rewin_years": 10,
+    "account_months": 12,
+    "deposit_count": 12,
+    "residence": {
+     "area": "경기도 부천시",
+     "months": 12,
+     "since": "2025-11-12"
+    },
+    "pub_limits_kind": null
+   },
+   "fields_pdfium": {
+    "need_head": false,
+    "price_cap": true,
+    "residence_duty": 3,
+    "rewin_years": 10,
+    "account_months": 12,
+    "deposit_count": 12,
+    "residence": {
+     "area": "경기도 부천시",
+     "months": 12,
+     "since": "2025-11-12"
+    },
+    "pub_limits_kind": null
+   },
+   "pdfium_chars": 181027,
+   "problem": []
   },
   {
    "notice": "2026820015",
