@@ -1,20 +1,20 @@
 {
  "date": "2026-12-08",
- "listings": 304,
+ "listings": 303,
  "profiles": 42,
- "checks": 221201,
- "conflicts": 4,
+ "checks": 216970,
+ "conflicts": 3,
  "severity": {
   "CRITICAL": 0,
   "HIGH": 0,
-  "MEDIUM": 4
+  "MEDIUM": 3
  },
  "rules": {
-  "DUTY-001": 4
+  "DUTY-001": 3
  },
  "states": {
   "UNKNOWN": 51,
-  "NORMAL": 143,
+  "NORMAL": 142,
   "WARNING": 110
  },
  "examples": [
@@ -39,22 +39,6 @@
    "severity": "MEDIUM",
    "id": "2026000435-059.9783A",
    "name": "삼도이동 2지구 토지임대부 공공분양주택",
-   "profile": null,
-   "condition": "거주의무 CONFIRMED",
-   "actual": "수도권 분양가상한제 아님",
-   "expected": "거주의무는 수도권 분양가상한제 주택만",
-   "conflicting_fields": [
-    "residenceDuty",
-    "capital",
-    "priceCap"
-   ],
-   "evidence": "주택법 제57조의2"
-  },
-  {
-   "rule_id": "DUTY-001",
-   "severity": "MEDIUM",
-   "id": "2026000434-049.5837A",
-   "name": "삼도이동 1지구 토지임대부 공공분양주택",
    "profile": null,
    "condition": "거주의무 CONFIRMED",
    "actual": "수도권 분양가상한제 아님",
@@ -327,7 +311,7 @@
  ],
  "pageErrors": [],
  "_data": {
-  "listings": "6de3dcc97b94",
-  "code": "5e76f857862f"
+  "listings": "a59712919bf9",
+  "code": "2995be2ca8cf"
  }
 }

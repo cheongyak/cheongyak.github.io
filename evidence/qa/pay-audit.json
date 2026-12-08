@@ -1,7 +1,7 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "notices": 260,
- "read": 240,
+ "read": 242,
  "bad": 0,
  "flags": {
   "misread": [],
@@ -860,9 +860,11 @@
   },
   {
    "id": "2026000502",
-   "read": null,
-   "mid": null,
-   "rows": {},
+   "read": 5,
+   "mid": 60,
+   "rows": {
+    "5": 156
+   },
    "flag": null
   },
   {
@@ -1070,7 +1072,8 @@
    "read": 5,
    "mid": 60,
    "rows": {
-    "5": 277
+    "5": 277,
+    "30": 1
    },
    "flag": null
   },
@@ -2132,9 +2135,11 @@
   },
   {
    "id": "2026910308",
-   "read": null,
-   "mid": null,
-   "rows": {},
+   "read": 5,
+   "mid": 60,
+   "rows": {
+    "5": 11
+   },
    "flag": null
   },
   {
@@ -2356,6 +2361,6 @@
   }
  ],
  "_data": {
-  "listings": "6de3dcc97b94"
+  "listings": "a59712919bf9"
  }
 }
