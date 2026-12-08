@@ -42,9 +42,46 @@ _STOP = re.compile(r"^(일원|일대|외|및)$|블록$|BL$|지구$|단지$|[A-Za
 _ADMIN_END = re.compile(r"(동|읍|면|리|\d가)$")
 
 
+# 도로명 뒤에 건물번호가 붙어 적힌 꼴 '장현천로155' → '장현천로 155'. '을지로3가'(동 이름)·'중앙로12번길'·'테헤란로7길'은 그대로
+_ROAD_NUM = re.compile(r"([가-힣\d]*[가-힣][로길])(\d+(?:-\d+)?)(?![\d가번로]|[가-힣]?길)")
+_ADMIN_HEAD = re.compile(r"^[가-힣]{1,4}(시|군|구)$")
+
+
 def address_queries(address: str) -> list[tuple[str, str]]:
-    """공고 주소 → [(검색어, 정밀도)] (정확한 것부터)."""
-    s = re.sub(r"\([^)]*\)", " ", RG.norm_city(RG.main_address(address)))   # '화성특례시' → '화성시' (네이버 지오코딩이 특례시 이름을 못 찾음)
+    """공고 주소 → [(검색어, 정밀도)] (정확한 것부터).
+    본문 주소로 검색어를 못 만들면 괄호 안 주소('(인천광역시 검단구 이음4로 101)'·'(내동 495번지 외)')로 한 번 더 만든다 (2026-12-07)."""
+    base = RG.norm_city(RG.main_address(address))   # '화성특례시' → '화성시' (네이버 지오코딩이 특례시 이름을 못 찾음)
+    out = _queries(re.sub(r"\([^)]*\)", " ", base))
+    if out:
+        return out
+    # 괄호 안: 시·도로 시작하면 그대로, 아니면 본문 앞쪽 시·도·시군구를 붙인다 (동·지번·도로명이 있을 때만 검색어가 생김)
+    head = []
+    for i, t in enumerate(base.split()):
+        if (i == 0 and RG.sido_of(t)) or (i > 0 and _ADMIN_HEAD.match(t) and not re.search(r"(지구|도시)$", t)):
+            head.append(t)
+        else:
+            break
+    for inner in re.findall(r"\(([^)]*)\)", base):
+        inner = inner.strip()
+        if not inner:
+            continue
+        rest = inner.split()
+        if any(re.fullmatch(r"\d+동", t) for t in rest):   # '(아파트 101동)' 같은 건물 동은 주소가 아님
+            continue
+        while rest and rest[0] in head:      # '(유성구 용계동 …)' 처럼 본문과 겹치는 시군구는 한 번만
+            rest.pop(0)
+        if not RG.sido_of(inner) and rest and _ADMIN_HEAD.match(rest[0]) and not re.search(r"(지구|도시)$", rest[0]):
+            continue                         # 본문과 다른 시군구가 괄호에 있으면 섞지 않는다
+        # 시·도만 있고 시군구가 없는 머리('인천 …')에는 붙이지 않는다 — 같은 동 이름이 다른 구에도 있을 수 있음
+        cand = inner if RG.sido_of(inner) else (" ".join(head + rest) if len(head) >= 2 and rest else "")
+        out = _queries(cand) if cand else []
+        if out:
+            return out
+    return []
+
+
+def _queries(s: str) -> list[tuple[str, str]]:
+    s = _ROAD_NUM.sub(r"\1 \2", s)
     s = s.split(" 및 ")[0].split(",")[0]
     area: list[str] = []
     lot = None
