@@ -332,6 +332,16 @@ def _row_check(seg: str, c: int, unit: int, mi: int = None) -> tuple[int, list[i
     return whole, fixed, Ts
 
 
+_GLUED_AMT = re.compile(r"(?<=\d,\d{3})(?=\d{1,3}(?:,\d{3})+(?!\d))")
+
+
+def _unglue_amounts(seg: str) -> str:
+    """PDF 글에서 금액 칸 사이 띄어쓰기가 빠져 붙어 나온 줄을 칸마다 띄운다.
+    '501,000,00010,000,00015,050,000' → '501,000,000 10,000,000 15,050,000' (2026910308 화성 향남 롯데캐슬 시그니처 공급금액 표, 2026-12-07 주간 원문 대조 P2).
+    쉼표 뒤 숫자는 언제나 세 자리라, 쉼표 뒤 세 자리 다음에 숫자가 이어지고 그 뒤에 다시 쉼표 금액이 오면 거기서 새 금액이 시작된 것이다(뜻이 하나로 정해짐)."""
+    return _GLUED_AMT.sub(" ", seg)
+
+
 def pay_terms(text: str) -> tuple[dict | None, dict | None]:
     """분양대금 표에서 (비율, 계약금 나눔). 비율 = {contract, mid, balance, quote, rows}. 못 믿으면 (None, None).
     - 머리 형식: '계약금(5%) 중도금(60%) 잔금(35%)' · '계약금10% 1차중도금15% … 잔금'(LH, 중도금 여러 차례 합) · '계약금(계약시10%) 잔금(입주시90%)' ·
@@ -357,7 +367,7 @@ def pay_terms(text: str) -> tuple[dict | None, dict | None]:
         # 그 표의 금액 줄: 원문(t)에서 머리 위치부터 다음 머리 전까지(최대 3,000자)
         s0 = pos[m.start()] if m.start() < len(pos) else len(text)   # pos 는 공백 뺀 글 → 원문(text) 위치
         nxt = pos[heads[k + 1].start()] if k + 1 < len(heads) and heads[k + 1].start() < len(pos) else len(text)
-        seg = re.sub(r"[ \t]+", " ", text[s0: min(nxt, s0 + 4000)])
+        seg = _unglue_amounts(re.sub(r"[ \t]+", " ", text[s0: min(nxt, s0 + 4000)]))
         u0 = flat.rfind("단위", max(0, m.start() - 1500), m.start())   # 표 위 가장 가까운 '(단위: 세대, 천원)' · '[단위:천원]' · '(단위:세대,만원)'(2026000103)
         uw = flat[u0: u0 + 16] if u0 >= 0 else ""
         unit = 10000 if "만원" in uw or re.search(r"\(만원\)", pre[-150:]) else 1000 if "천원" in uw or re.search(r"\(천원\)", pre[-150:]) else 1   # 열 머리 '주택가격(천원)'(2026000041)
