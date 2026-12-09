@@ -1,8 +1,71 @@
 {
- "updated": "2026-12-09 07:22",
+ "updated": "2026-12-09 15:42",
  "source": "국토교통부 마이홈포털 공공주택 모집공고 조회 서비스 (LH·SH·GH 제외)",
- "count": 6,
+ "count": 8,
  "notices": [
+  {
+   "id": "LOC-21653",
+   "org": "LOCAL",
+   "inst": "전북개발공사",
+   "name": "2026년 군산금광 행복주택 입주자격완화 예비입주자 수시모집 공고",
+   "type": "행복주택",
+   "judge_type": false,
+   "youth": false,
+   "region": "전북특별자치도",
+   "posted": "2026-12-07",
+   "close": "2027-05-31",
+   "status": "일반공고",
+   "url": "https://www.jbdc.co.kr/sale_lease/sale_lease.do",
+   "url_mobile": "https://m.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21653&houseSn=1",
+   "myhome_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21653&houseSn=1",
+   "schedule": [
+    {
+     "complex": "군산금광",
+     "apply_start": "2026-12-07",
+     "apply_end": "2027-05-31",
+     "docs_target": null,
+     "winner": "2027-07-30",
+     "contract_start": null,
+     "contract_end": null
+    }
+   ],
+   "complexes": [
+    {
+     "name": "군산금광",
+     "address": "전북특별자치도 군산시 오룡재길 22",
+     "households": null,
+     "heating": null,
+     "house_type": "아파트"
+    }
+   ],
+   "units": [
+    {
+     "complex": "군산금광",
+     "type": "아파트",
+     "area": null,
+     "households": null,
+     "now_households": null,
+     "deposit": null,
+     "rent": null
+    }
+   ],
+   "rents": [
+    {
+     "complex": "군산금광",
+     "type": "아파트",
+     "group": null,
+     "deposit": 11968000,
+     "rent": 39840
+    }
+   ],
+   "terms": null,
+   "files": [],
+   "notice_pdf": null,
+   "office": {
+    "place": null,
+    "tel": "전북개발공사 주거복지처 행복주택담당자(063-280-7415)"
+   }
+  },
   {
    "id": "LOC-21629",
    "org": "LOCAL",
@@ -21,23 +84,21 @@
    "schedule": [
     {
      "complex": "평촌두산위브더프라임아파트",
-     "apply_start": "2026-12-14",
-     "apply_end": "2026-12-18",
+     "apply_start": "2026-11-30",
+     "apply_end": "2027-03-31",
      "docs_target": null,
      "winner": "2027-03-31",
      "contract_start": null,
-     "contract_end": null,
-     "apply_time": "2026.12.14 10:00 ~ 2026.12.18 17:00"
+     "contract_end": null
     },
     {
      "complex": "평촌엘프라우드 아파트",
-     "apply_start": "2026-12-14",
-     "apply_end": "2026-12-18",
+     "apply_start": "2026-11-30",
+     "apply_end": "2027-03-31",
      "docs_target": null,
      "winner": "2027-03-31",
      "contract_start": null,
-     "contract_end": null,
-     "apply_time": "2026.12.14 10:00 ~ 2026.12.18 17:00"
+     "contract_end": null
     }
    ],
    "complexes": [
@@ -78,44 +139,16 @@
    ],
    "rents": [
     {
-     "complex": "삼신6차아파트",
-     "type": "59",
-     "group": "소득 없는 청년",
-     "deposit": 115260000,
-     "rent": 470640
-    },
-    {
-     "complex": "삼신6차아파트",
-     "type": "59",
-     "group": "소득 있는 청년",
-     "deposit": 122040000,
-     "rent": 498330
-    },
-    {
-     "complex": "삼신6차아파트",
-     "type": "59",
-     "group": "(예비)신혼부부, 한부모가족, 다자녀가구",
+     "complex": "평촌두산위브더프라임아파트",
+     "type": "아파트",
+     "group": null,
      "deposit": 135600000,
      "rent": 553700
     },
     {
-     "complex": "비산초교주변",
-     "type": "",
-     "group": "소득 없는 청년",
-     "deposit": 153153000,
-     "rent": 612610
-    },
-    {
-     "complex": "비산초교주변",
-     "type": "",
-     "group": "소득 있는 청년",
-     "deposit": 162162000,
-     "rent": 648640
-    },
-    {
-     "complex": "비산초교주변",
-     "type": "",
-     "group": "(예비)신혼부부, 한부모가족, 다자녀가구",
+     "complex": "평촌엘프라우드 아파트",
+     "type": "아파트",
+     "group": null,
      "deposit": 180180000,
      "rent": 720720
     }
@@ -126,39 +159,125 @@
    "office": {
     "place": null,
     "tel": null
-   },
-   "read": {
-    "source": "모집공고문",
-    "file": "청년임대주택 예비입주자 모집공고문(삼신6차,비산초교).pdf",
-    "post": "281",
-    "chars": 50358,
-    "apply_quote": "인터넷 청약 (PC) ◾ 신청기간 : 2026.12.14.(월) 10:00 ~ 12.18.(금) 17:00",
-    "apply_api": [
-     [
-      "2026-11-30",
-      "2027-03-31"
-     ],
-     [
-      "2026-11-30",
-      "2027-03-31"
-     ]
-    ],
-    "rents_api": [
-     {
-      "complex": "평촌두산위브더프라임아파트",
-      "type": "아파트",
-      "group": null,
-      "deposit": 135600000,
-      "rent": 553700
-     },
-     {
-      "complex": "평촌엘프라우드 아파트",
-      "type": "아파트",
-      "group": null,
-      "deposit": 180180000,
-      "rent": 720720
-     }
-    ]
+   }
+  },
+  {
+   "id": "LOC-21654",
+   "org": "LOCAL",
+   "inst": "부산도시공사",
+   "name": "2026년 2차 청년 매입임대주택 (예비)입주자 모집공고",
+   "type": "매입임대",
+   "judge_type": false,
+   "youth": false,
+   "region": "부산광역시",
+   "posted": "2026-11-27",
+   "close": "2026-12-11",
+   "status": "일반공고",
+   "url": "https://www.bmc.busan.kr/board/view.do?boardId=BBS_0000004&menuCd=DOM_000000101001003000&orderBy=DATA_SID%20DESC&paging=ok&startPage=1&dataSid=800752",
+   "url_mobile": "https://m.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21654",
+   "myhome_url": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21654",
+   "schedule": [
+    {
+     "complex": null,
+     "apply_start": "2026-12-09",
+     "apply_end": "2026-12-11",
+     "docs_target": null,
+     "winner": "2027-03-31",
+     "contract_start": null,
+     "contract_end": null
+    }
+   ],
+   "complexes": [],
+   "units": [
+    {
+     "complex": null,
+     "type": "다가구주택",
+     "area": null,
+     "households": 13,
+     "now_households": 13,
+     "deposit": null,
+     "rent": null
+    },
+    {
+     "complex": null,
+     "type": "다가구주택",
+     "area": null,
+     "households": 8,
+     "now_households": 8,
+     "deposit": null,
+     "rent": null
+    },
+    {
+     "complex": null,
+     "type": "다가구주택",
+     "area": null,
+     "households": 49,
+     "now_households": 49,
+     "deposit": null,
+     "rent": null
+    },
+    {
+     "complex": null,
+     "type": "다가구주택",
+     "area": null,
+     "households": 42,
+     "now_households": 42,
+     "deposit": null,
+     "rent": null
+    },
+    {
+     "complex": null,
+     "type": "다가구주택",
+     "area": null,
+     "households": 3,
+     "now_households": 3,
+     "deposit": null,
+     "rent": null
+    },
+    {
+     "complex": null,
+     "type": "다가구주택",
+     "area": null,
+     "households": 12,
+     "now_households": 12,
+     "deposit": null,
+     "rent": null
+    },
+    {
+     "complex": null,
+     "type": "다가구주택",
+     "area": null,
+     "households": 10,
+     "now_households": 10,
+     "deposit": null,
+     "rent": null
+    },
+    {
+     "complex": null,
+     "type": "다가구주택",
+     "area": null,
+     "households": 74,
+     "now_households": 74,
+     "deposit": null,
+     "rent": null
+    },
+    {
+     "complex": null,
+     "type": "다가구주택",
+     "area": null,
+     "households": 7,
+     "now_households": 7,
+     "deposit": null,
+     "rent": null
+    }
+   ],
+   "rents": [],
+   "terms": null,
+   "files": [],
+   "notice_pdf": null,
+   "office": {
+    "place": null,
+    "tel": "051)810-1305, 8563, 1365, 1325"
    }
   },
   {
