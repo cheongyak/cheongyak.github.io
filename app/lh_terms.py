@@ -124,7 +124,8 @@ def _general_terms(t: str, kind: str) -> tuple[dict, dict]:
          or _base_excluded(sec))
     if m:
         asset, q["asset"] = "excluded", _q(sec if m.string is sec else rel, m)
-    elif (m := re.search(r"총\s?자산(?:가액)?[^.]{0,80}?합\s?산\s?기준\s?\(?\s?([\d,]+)\s?\)?\s?(백만원|만원)\s?이하", sec)) or \
+    # '기 준' — 줄이 '합산 기' 에서 바뀐 공고문(영암남풍 고령자복지주택 2015122300021181 '가액 합산 기\n준 24,500만원 이하', 2026-12-10)
+    elif (m := re.search(r"총\s?자산(?:가액)?[^.]{0,80}?합\s?산\s?기\s?준\s?\(?\s?([\d,]+)\s?\)?\s?(백만원|만원)\s?이하", sec)) or \
             (m := re.search(r"총자산가액\s?합산기준\s?([\d,]+)(만원)\s?이하", sec)):
         asset, q["asset"] = _manwon(m.group(1), m.group(2)), _q(sec, m, 10, 10)
     elif (m := re.search(r"총자산가액\s?합산기준\s?(백만원|만원)\s?이하\s?\(\s?([\d,]+)\s?\)", sec)):   # PDF 글 순서가 뒤집힌 표 (태백철암1)
