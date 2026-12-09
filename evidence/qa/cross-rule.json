@@ -1,55 +1,23 @@
 {
  "date": "2026-12-09",
- "listings": 303,
+ "listings": 295,
  "profiles": 42,
- "checks": 217882,
- "conflicts": 3,
+ "checks": 214766,
+ "conflicts": 1,
  "severity": {
   "CRITICAL": 0,
   "HIGH": 0,
-  "MEDIUM": 3
+  "MEDIUM": 1
  },
  "rules": {
-  "DUTY-001": 3
+  "DUTY-001": 1
  },
  "states": {
   "UNKNOWN": 51,
-  "NORMAL": 145,
-  "WARNING": 107
+  "NORMAL": 150,
+  "WARNING": 94
  },
  "examples": [
-  {
-   "rule_id": "DUTY-001",
-   "severity": "MEDIUM",
-   "id": "2026000435-049.5837A",
-   "name": "삼도이동 2지구 토지임대부 공공분양주택",
-   "profile": null,
-   "condition": "거주의무 CONFIRMED",
-   "actual": "수도권 분양가상한제 아님",
-   "expected": "거주의무는 수도권 분양가상한제 주택만",
-   "conflicting_fields": [
-    "residenceDuty",
-    "capital",
-    "priceCap"
-   ],
-   "evidence": "주택법 제57조의2"
-  },
-  {
-   "rule_id": "DUTY-001",
-   "severity": "MEDIUM",
-   "id": "2026000435-059.9783A",
-   "name": "삼도이동 2지구 토지임대부 공공분양주택",
-   "profile": null,
-   "condition": "거주의무 CONFIRMED",
-   "actual": "수도권 분양가상한제 아님",
-   "expected": "거주의무는 수도권 분양가상한제 주택만",
-   "conflicting_fields": [
-    "residenceDuty",
-    "capital",
-    "priceCap"
-   ],
-   "evidence": "주택법 제57조의2"
-  },
   {
    "rule_id": "DUTY-001",
    "severity": "MEDIUM",
@@ -311,7 +279,7 @@
  ],
  "pageErrors": [],
  "_data": {
-  "listings": "335afb0ed787",
-  "code": "2995be2ca8cf"
+  "listings": "f069bddd4ecd",
+  "code": "2cc2302781e6"
  }
 }
