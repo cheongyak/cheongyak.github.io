@@ -3,38 +3,19 @@
  "listings": 267,
  "profiles": 42,
  "checks": 208722,
- "conflicts": 1,
+ "conflicts": 0,
  "severity": {
   "CRITICAL": 0,
   "HIGH": 0,
-  "MEDIUM": 1
+  "MEDIUM": 0
  },
- "rules": {
-  "DUTY-001": 1
- },
+ "rules": {},
  "states": {
   "UNKNOWN": 31,
   "NORMAL": 147,
   "WARNING": 89
  },
- "examples": [
-  {
-   "rule_id": "DUTY-001",
-   "severity": "MEDIUM",
-   "id": "2026000434-059.9783A",
-   "name": "삼도이동 1지구 토지임대부 공공분양주택",
-   "profile": null,
-   "condition": "거주의무 CONFIRMED",
-   "actual": "수도권 분양가상한제 아님",
-   "expected": "거주의무는 수도권 분양가상한제 주택만",
-   "conflicting_fields": [
-    "residenceDuty",
-    "capital",
-    "priceCap"
-   ],
-   "evidence": "주택법 제57조의2"
-  }
- ],
+ "examples": [],
  "unknown": [
   {
    "id": "2026000621-059.0000A",
