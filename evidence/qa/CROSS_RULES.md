@@ -40,7 +40,7 @@ UNKNOWN 이 중요한 결과에 영향을 주면 결과도 '확인 필요'가 �
 | LEASE-003 | 거주의무 NOT_APPLICABLE | 모름 문구 없음, 상한제와 함께면 이유 안내 | '있을 수 있어요'·'확인 필요' | HIGH | 공고문 거주의무기간 '없음' | cross_rule.cjs |
 | LEASE-004 | 전세 불가 | 전세 시나리오 막음 | 전세 계산이 보임 | CRITICAL | 자금 플랜 | cross_rule.cjs |
 | LEASE-005 | 전세 불가·확인 필요 | 기본 계획 = 잔금대출(실거주) | 기본 계획 = 전세 | HIGH | 자금 플랜 | cross_rule.cjs |
-| DUTY-001 | 거주의무 > 0 | 수도권 분양가상한제 주택 | 비수도권·상한제 아님 | MEDIUM | 주택법 제57조의2 | cross_rule.cjs, app/validate.py |
+| DUTY-001 | 거주의무 > 0 | 수도권 분양가상한제 주택 (예외: 토지임대부이고 거주의무를 공고문에서 읽음 — 2026000434) | 비수도권·상한제 아님 | MEDIUM | 주택법 제57조의2 · 공고문 제한사항 표 | cross_rule.cjs, app/validate.py |
 | DUTY-002 | 상한제 NOT_APPLICABLE | 거주의무 NOT_APPLICABLE | 거주의무 UNKNOWN | MEDIUM | 주택법 제57조의2 | cross_rule.cjs |
 | FUND-001 | 분양가·확장비 | 필요 자금 ≥ 분양가 + 확장비 | 필요 자금이 더 작음 | HIGH | 자금 계산 | cross_rule.cjs |
 | FUND-002 | 필요 자금·내 자금 | 외부 조달 = max(0, 필요 − 내 자금) | 다른 값 | HIGH | 자금 플랜 타일 | cross_rule.cjs |
