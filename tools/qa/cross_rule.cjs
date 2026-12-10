@@ -42,8 +42,11 @@ const ROOT = join(__dirname, '../..'), DOCS = join(ROOT, 'docs');
       const known = { duty: L.residenceDuty == null ? 'UNKNOWN' : L.residenceDuty > 0 ? 'CONFIRMED' : 'NOT_APPLICABLE', cap: L.priceCap == null ? 'UNKNOWN' : L.priceCap ? 'CONFIRMED' : 'NOT_APPLICABLE' };
       stat[L.id] = { name: L.name, unit: L.unit, fixture: !!L._fixture, duty: known.duty, priceCap: known.cap, state: 'NORMAL' };
       // DUTY-001·002: 실거주 의무는 수도권 분양가상한제 주택만 (주택법 제57조의2). 상한제가 아니면 거주의무를 '모름'으로 둘 이유가 없다
+      // DUTY-001 예외는 app/validate.py 와 같은 범위: 토지임대부는 공고문에 적힌 거주의무 기간이 지역과 관계없이 맞다
+      // (2026000434 제주 삼도이동 '거주의무 최초 입주가능일 5년 「주택법」제57조의2', PR #88 — 그 뒤로 이 검사만 거짓 충돌을 냄)
       checks += 2;
-      if (L.residenceDuty > 0 && !(L.capital && L.priceCap)) v('DUTY-001', 'MEDIUM', L, '거주의무 CONFIRMED', '수도권 분양가상한제 아님', '거주의무는 수도권 분양가상한제 주택만', ['residenceDuty', 'capital', 'priceCap'], '주택법 제57조의2');
+      const dutyLandLease = (L.fromNotice || []).includes('실거주 의무') && /토지임대부/.test(L.name || '');
+      if (L.residenceDuty > 0 && !(L.capital && L.priceCap) && !dutyLandLease) v('DUTY-001', 'MEDIUM', L, '거주의무 CONFIRMED', '수도권 분양가상한제 아님', '거주의무는 수도권 분양가상한제 주택만', ['residenceDuty', 'capital', 'priceCap'], '주택법 제57조의2');
       if (L.priceCap === false && L.residenceDuty == null) v('DUTY-002', 'MEDIUM', L, '분양가상한제 NOT_APPLICABLE', '거주의무 UNKNOWN', '거주의무 NOT_APPLICABLE', ['priceCap', 'residenceDuty'], '주택법 제57조의2');
       // RENT-001: 임대(청약홈 RENT_SECD_NM 또는 공고명)는 분양처럼 보이면 안 됨 — 카드에 '공공임대', 금액은 '임대보증금', 시세 차익 없음
       if (L.rental || /임대/.test(L.rentSecd || '')) { checks += 3; const card = document.createElement('div'); card.innerHTML = cardBadges(L) + ' ' + (typeof kindOf === 'function' ? kindOf(L) : '');
