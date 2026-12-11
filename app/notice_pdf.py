@@ -1200,6 +1200,9 @@ def _parse_residence(text: str) -> Optional[dict]:
         area = _area(a.group(1)) if a and a.group(1) else None
         if not area:
             return None
+        # 같은 거주기간 구절이 두 번 찍힌 꼴 '기존 광주광역시 1년 이상 계속 거주자 1년 이상 계속 거주자 (2025.12.11. 이전부터 계속 거주)'
+        #   (2026000447 더루나스535, 2026-12-12 아침 자동 고치기) — 숫자까지 똑같고 바로 뒤에 날짜 괄호가 올 때만 하나로 줄인다
+        mid = re.sub(r"(\d{1,2} ?(?:년|개월) 이상 (?:계속 )?거주자) \1(?= ?\(\d{4}\.)", r"\1", mid, count=1)
         head = re.search(r"거주자\s*(?:\d\s*)?(?:\([^)]*\)|이전부터 계속 ?거주\s*(?:\d\s*)?\([^)]*\))?", mid)   # '거주자 이전부터 계속 거주1 (2025.10.08. )' 숫자가 뒤로 밀림 (2026000471, 10-09 블라인드 대조)
         hpart = mid[:head.end()] if head else mid
         rest = mid[head.end():] if head else ""
