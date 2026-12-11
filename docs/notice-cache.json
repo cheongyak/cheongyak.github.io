@@ -1,4 +1,183 @@
 {
+ "2026000447": {
+  "found": {
+   "account_months": 6,
+   "complex": {
+    "buildings": 5,
+    "households": 535,
+    "quote": ": 아파트 지하 3층, 지상 35층 5개동 총 535세대 중 조합원 362세대 제외한 일반분양 173세대 [특별공급 94세대(기관추천 17세대, 다자녀가구 17세대, 신혼부부 26세대, 노부모부양 5세대, 생애최초"
+   },
+   "facts": {
+    "asset_thousand": {
+     "부동산": [],
+     "부동산_만원": [
+      33100
+     ],
+     "자동차": []
+    },
+    "deposit_rows": {
+     "102": {
+      "metro": 400,
+      "other": 300,
+      "seoul_busan": 600
+     },
+     "135": {
+      "metro": 700,
+      "other": 400,
+      "seoul_busan": 1000
+     },
+     "85": {
+      "metro": 250,
+      "other": 200,
+      "seoul_busan": 300
+     },
+     "all": {
+      "metro": 1000,
+      "other": 500,
+      "seoul_busan": 1500
+     }
+    },
+    "income_rows": {
+     "100": [
+      7533763,
+      8802202,
+      9326985,
+      9906263,
+      10485541,
+      11064819
+     ],
+     "120": [
+      9040516,
+      10562642,
+      11192382,
+      11887516,
+      12582649,
+      13277783
+     ],
+     "130": [
+      9793892,
+      11442863,
+      12125081,
+      12878142,
+      13631203,
+      14384265
+     ],
+     "160": [
+      12054021,
+      14083523,
+      14923176,
+      15850021,
+      16776866,
+      17703710
+     ]
+    },
+    "price_seen": {
+     "059.7790": true,
+     "074.9536": true,
+     "084.5556B": true,
+     "084.6824A": true
+    }
+   },
+   "need_head": false,
+   "pay_ratio": {
+    "balance": 0.35,
+    "contract": 0.05,
+    "mid": 0.6
+   },
+   "price_cap": false,
+   "quotes": {
+    "account_months": "…1순위 : 입주자저축에 가입하여 가입기간이 6개월이 경과하고 지역별·면적별 예치금액 이상 납입한 분 ※ 2순위 : 입주자저축에…",
+    "need_head": "…예치금 충족 1순위(6개월 이상, 지역별·면적별 예치금 충족) 가입 세대주 요건 - - - 필요 - - - - 소득 또는 자산기준 - - 적용 - 적용 적용 - - ※ 단, 기관추천 특별공급…",
+    "pay_ratio": "…층 해당 세대 수 공급금액 계약금(5%) 중도금(60%) 잔금(35%) 대지비 건축비 부가세 총 공급가 계약시 1차…",
+    "price_cap": "…민간택지에서 공급하는 분양가상한제 미적용 민영주택으로, 당첨자로 선정되더라도 「주택공급에 관한 규칙」…",
+    "resale": "…구분 특별공급 일반공급 전매제한기간 최초 당첨자발표일(2026.12.30.)로부터 6개월 3 공급대상 및 공급금액 ■ 「주택공급에 관한 규칙」 제20조의 규정에…",
+    "residence": "…5350 주택유형 해당지역 기타지역 규제지역여부 민영 기존 광주광역시 1년 이상 계속 거주자 1년 이상 계속 거주자 (2025.12.11. 이전부터 계속 거주) 기존 광주광역시 1년 미만 계속 거주자 및 기존 전라남도 거주자 비규제지역 재당첨제한 전매제한 거주의무기간 분…",
+    "residence_duty": "(1쪽 단지 주요정보 표) 전매제한 거주의무기간 분양가상한제 택지유형 없음 6개월 없음 미적용 민간택지",
+    "rewin_years": "…관한 규칙」 제54조에 따 른 재당첨 제한을 적용받지 않으며, 기존 주택 당첨으로 인해 재당첨 제한 기간 내에 있는 분 및 그 세대에…",
+    "score_ratio": "…전용면적별 1순위 가점제/추첨제 적용비율 구분 가점제 추첨제 전용면적 60㎡ 이하 40% 60% 전용면적 60㎡ 초과 85㎡ 이하 40% 60% - 가점 산정기준(「주택공급에 관한 규칙」 별표1 제2호나목) 가점항목 가점상한 가점구분 점수 가점구분 점수 ①무주택기간 32 만30세 미만 미혼자 또는 유주택…"
+   },
+   "resale": {
+    "base": "2026-12-30",
+    "forbidden": false,
+    "months": 6,
+    "none": false,
+    "passed": false,
+    "registration": false,
+    "until_reg": false
+   },
+   "residence": {
+    "area": {
+     "name": "광주광역시",
+     "sido": "광주"
+    },
+    "months": 12,
+    "others": [
+     "광주",
+     "전남"
+    ],
+    "since": null
+   },
+   "residence_duty": 0,
+   "rewin_years": 0,
+   "score_ratio": {
+    "rows": [
+     {
+      "lottery": 60,
+      "over": 0,
+      "score": 40,
+      "upto": 60
+     },
+     {
+      "lottery": 60,
+      "over": 60,
+      "score": 40,
+      "upto": 85
+     }
+    ]
+   },
+   "sp_table": {
+    "059.7790": {
+     "agency": 1,
+     "elder": 1,
+     "first": 1,
+     "multichild": 1,
+     "newborn": 1,
+     "newlywed": 2,
+     "total": 7
+    },
+    "074.9536": {
+     "agency": 8,
+     "elder": 2,
+     "first": 5,
+     "multichild": 8,
+     "newborn": 8,
+     "newlywed": 11,
+     "total": 42
+    },
+    "084.5556B": {
+     "agency": 1,
+     "elder": 0,
+     "first": 1,
+     "multichild": 1,
+     "newborn": 1,
+     "newlywed": 2,
+     "total": 6
+    },
+    "084.6824A": {
+     "agency": 7,
+     "elder": 2,
+     "first": 5,
+     "multichild": 7,
+     "newborn": 7,
+     "newlywed": 11,
+     "total": 39
+    }
+   }
+  },
+  "name": "더루나스535",
+  "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000447&pblancNo=2026000447&atchmnflSeqNo=2050138&atchmnflSn=4",
+  "v": 70
+ },
  "2026000457": {
   "found": {
    "account_months": 12,
@@ -5130,6 +5309,546 @@
   "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000598&pblancNo=2026000598&atchmnflSeqNo=2027349&atchmnflSn=3",
   "v": 70
  },
+ "2026000606": {
+  "found": {
+   "account_months": 6,
+   "complex": {
+    "buildings": 2,
+    "households": 78,
+    "quote": ": 공동주택 지하 2층, 지상 22층 2개동 총 78세대 중 일반분양 70세대 [특별공급 35세대(다자녀가구 7세대, 신혼부부 11세대, 노부모부양 3세대, 생애최초 6세대, 신생아 8세대) 포함] 및 부대복리시설"
+   },
+   "contract_split": {
+    "first_won": 10000000,
+    "rest_within": "30일",
+    "rows": 8
+   },
+   "facts": {
+    "asset_thousand": {
+     "부동산": [],
+     "부동산_만원": [
+      33100
+     ],
+     "자동차": []
+    },
+    "deposit_rows": {
+     "102": {
+      "metro": 400,
+      "other": 300,
+      "seoul_busan": 600
+     },
+     "135": {
+      "metro": 700,
+      "other": 400,
+      "seoul_busan": 1000
+     },
+     "85": {
+      "metro": 250,
+      "other": 200,
+      "seoul_busan": 300
+     },
+     "all": {
+      "metro": 1000,
+      "other": 500,
+      "seoul_busan": 1500
+     }
+    },
+    "income_rows": {
+     "100": [
+      7533763,
+      8802202,
+      9326985,
+      9906263,
+      10485541,
+      11064819
+     ],
+     "120": [
+      9040516,
+      10562642,
+      11192382,
+      11887516,
+      12582649,
+      13277783
+     ],
+     "130": [
+      9793892,
+      11442863,
+      12125081,
+      12878142,
+      13631203,
+      14384265
+     ],
+     "160": [
+      12054021,
+      14083523,
+      14923176,
+      15850021,
+      16776866,
+      17703710
+     ]
+    },
+    "price_seen": {
+     "059.8218B": true,
+     "059.9958A": true
+    }
+   },
+   "need_head": false,
+   "pay_ratio": {
+    "balance": 0.9,
+    "contract": 0.1,
+    "mid": 0.0
+   },
+   "price_cap": false,
+   "quotes": {
+    "account_months": "…1순위 : 입주자저축에 가입하여 가입기간이 6개월이 경과하고 지역별·면적별 예치금액 이상 납입한 분 ※ 2순위 : 입주자저축에…",
+    "need_head": "…예치금 충족 1순위(6개월 이상, 지역별·면적별 예치금 충족) 가입 세대주 요건 - - 필요 - - - - 소득 또는 자산기준 - 적용 - 적용 적용 - - ※ 1순위 : 입주자저축에…",
+    "pay_ratio": "…해당 세대수 공급 금액 계약금(10%) 잔금(90%) 대지비 건축비 계 계약일 계약일로부터…",
+    "price_cap": "…민간택지에서 공급하는 분양가상한제 미적용 민영주택으로, 당첨자로 선정되더라도 「주택공급에 관한 규칙」…",
+    "resale": "…7 - 구분 특별공급 일반공급 전매제한기간 당첨자 발표일로부터 6개월까지 3 공급대상 및 공급금액 ■ 주택공급에 관한 규칙 제20조의 규정에…",
+    "residence": "…■ 최초 입주자모집공고일 현재 부산광역시에 거주하거나 울산광역시 및 경상남도에 거주하는 무주택세대구성원 - 과거 주택을 소유하였더…",
+    "residence_duty": "(1쪽 단지 주요정보 표) 전매제한 거주의무기간 분양가상한제 택지유형 없음 6개월 없음 미적용 민간택지",
+    "rewin_years": "…관한 규칙」 제54조에 따 른 재당첨 제한을 적용받지 않으며, 기존 주택 당첨으로 인해 재당첨 제한 기간 내에 있는 분 및 그 세대에…",
+    "score_ratio": "…전용면적별 1순위 가점제/추첨제 적용비율 구분 가점제 추첨제 전용면적 60㎡ 이하 40% 60% - 가점 산정기준(「주택공급에 관한 규칙」 별표1 제2호나목) 가점항목 가점상한 가점구분 점수 가점구분 점수 ①무주택기간 32 만30세 미만 미혼자 또는 유주택자 0 8년 이상 ~ 9년 미만 18 1년 미만…"
+   },
+   "resale": {
+    "base": "당첨자 발표일",
+    "forbidden": false,
+    "months": 6,
+    "none": false,
+    "passed": false,
+    "registration": false,
+    "until_reg": false
+   },
+   "residence": {
+    "area": {
+     "name": "부산광역시",
+     "sido": "부산"
+    },
+    "equal": false,
+    "months": 0,
+    "others": [
+     "부산",
+     "울산",
+     "경남"
+    ],
+    "since": null
+   },
+   "residence_duty": 0,
+   "rewin_years": 0,
+   "score_ratio": {
+    "rows": [
+     {
+      "lottery": 60,
+      "over": 0,
+      "score": 40,
+      "upto": 60
+     }
+    ]
+   }
+  },
+  "name": "양정엘리온",
+  "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000606&pblancNo=2026000606&atchmnflSeqNo=2052121&atchmnflSn=3",
+  "v": 70
+ },
+ "2026000609": {
+  "found": {
+   "account_months": 6,
+   "complex": {
+    "buildings": 7,
+    "households": 542,
+    "quote": ": 공동주택(아파트) 지하 3층, 지상 27층, 7개동 총 542세대(조합원 253세대, 임대 30세대, 보류지 1세대 포함) 중 일반분양 258세대 [특별공급 138세대(기관추천 25세대, 다자녀가구 25세대,"
+   },
+   "contract_split": {
+    "first_won": 10000000,
+    "rest_within": null,
+    "rows": 26
+   },
+   "facts": {
+    "asset_thousand": {
+     "부동산": [],
+     "부동산_만원": [
+      33100
+     ],
+     "자동차": []
+    },
+    "deposit_rows": {
+     "102": {
+      "metro": 400,
+      "other": 300,
+      "seoul_busan": 600
+     },
+     "135": {
+      "metro": 700,
+      "other": 400,
+      "seoul_busan": 1000
+     },
+     "85": {
+      "metro": 250,
+      "other": 200,
+      "seoul_busan": 300
+     },
+     "all": {
+      "metro": 1000,
+      "other": 500,
+      "seoul_busan": 1500
+     }
+    },
+    "income_rows": {
+     "100": [
+      7533763,
+      8802202,
+      9326985,
+      9906263,
+      10485541,
+      11064819
+     ],
+     "120": [
+      9040516,
+      10562642,
+      11192382,
+      11887516,
+      12582649,
+      13277783
+     ],
+     "130": [
+      9793892,
+      11442863,
+      12125081,
+      12878142,
+      13631203,
+      14384265
+     ],
+     "160": [
+      12054021,
+      14083523,
+      14923176,
+      15850021,
+      16776866,
+      17703710
+     ]
+    },
+    "price_seen": {
+     "059.8200": true,
+     "073.8600": true,
+     "084.9200B": true,
+     "084.9400A": true,
+     "084.9600C": true
+    }
+   },
+   "need_head": false,
+   "pay_ratio": {
+    "balance": 0.35,
+    "contract": 0.05,
+    "mid": 0.6
+   },
+   "price_cap": false,
+   "quotes": {
+    "account_months": "…1순위 : 입주자저축에 가입하여 가입기간이 6개월이 경과하고 지역별·면적별 예치금액 이상 납입한 분 ※ 2순위 : 입주자저축에…",
+    "need_head": "…예치금 충족 1순위(6개월 이상, 지역별·면적별 예치금 충족) 가입 세대주 요건 - - - 필요 - - - - 소득 또는 자산기준 - - 적용 - 적용 적용 - - ※ 단, 기관추천 특별공급…",
+    "pay_ratio": "…층 해당 세대수 공급금액 계약금(5%) 중도금(60%) 잔금(35%) 대지비 건축비 계 1차 2차 1차(10%)…",
+    "price_cap": "…민간택지에서 공급하는 분양가상한제 미적용 민영주택으로, 당첨자로 선정되더라도 「주택공급에 관한 규칙」…",
+    "resale": "…구분 특별공급 일반공급 전매제한기간 당첨자 발표일로부터 6개월 - 향후 1순위 자격 제한 : 본 아파트의 당첨자로 선정 시 당첨자 및 그…",
+    "residence": "…5420 주택유형 해당지역 기타지역 규제지역여부 민영 입주자모집공고일 현재 부산광역시 거주자 입주자모집공고일 현재 울산광역시, 경상남도 거주자 비규제지역 재당첨제한 전매제한 거주의무기간 분…",
+    "residence_duty": "(1쪽 단지 주요정보 표) 전매제한 거주의무기간 분양가상한제 택지유형 없음 6개월 없음 미적용 민간택지",
+    "rewin_years": "…관한 규칙」 제54조에 따른 재당첨 제한을 적용받지 않으며, 기존 주택 당첨으로 인해 재당첨 제한 기간 내에 있는 분 및 그 세대에…"
+   },
+   "resale": {
+    "base": "당첨자 발표일",
+    "forbidden": false,
+    "months": 6,
+    "none": false,
+    "passed": false,
+    "registration": false,
+    "until_reg": false
+   },
+   "residence": {
+    "area": {
+     "name": "부산광역시",
+     "sido": "부산"
+    },
+    "months": 0,
+    "others": [
+     "울산",
+     "경남"
+    ],
+    "since": null
+   },
+   "residence_duty": 0,
+   "rewin_years": 0,
+   "score_ratio": {
+    "unknown": true
+   },
+   "sp_table": {
+    "059.8200": {
+     "agency": 3,
+     "elder": 1,
+     "first": 2,
+     "multichild": 3,
+     "newborn": 3,
+     "newlywed": 5,
+     "total": 17
+    },
+    "073.8600": {
+     "agency": 2,
+     "elder": 0,
+     "first": 2,
+     "multichild": 2,
+     "newborn": 2,
+     "newlywed": 3,
+     "total": 11
+    },
+    "084.9200B": {
+     "agency": 4,
+     "elder": 1,
+     "first": 3,
+     "multichild": 4,
+     "newborn": 4,
+     "newlywed": 7,
+     "total": 23
+    },
+    "084.9400A": {
+     "agency": 14,
+     "elder": 4,
+     "first": 9,
+     "multichild": 14,
+     "newborn": 14,
+     "newlywed": 20,
+     "total": 75
+    },
+    "084.9600C": {
+     "agency": 2,
+     "elder": 1,
+     "first": 2,
+     "multichild": 2,
+     "newborn": 2,
+     "newlywed": 3,
+     "total": 12
+    }
+   }
+  },
+  "name": "대신 해모로 클래시움",
+  "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000609&pblancNo=2026000609&atchmnflSeqNo=2050351&atchmnflSn=4",
+  "v": 70
+ },
+ "2026000610": {
+  "found": {
+   "account_months": 24,
+   "complex": {
+    "buildings": 3,
+    "households": 236,
+    "quote": ": 아파트 지하 3층 ~ 지상 20층, 3개동, 총 236세대(조합원 95세대, 보류지 1세대 포함) 중 일반분양 140세대 [특별공급 68세대(기관추천 12세대, 다자녀가구 14세대, 신혼부부 18세대, 노부모부"
+   },
+   "facts": {
+    "asset_thousand": {
+     "부동산": [],
+     "부동산_만원": [
+      33100
+     ],
+     "자동차": []
+    },
+    "deposit_rows": {
+     "102": {
+      "metro": 400,
+      "other": 300,
+      "seoul_busan": 600
+     },
+     "135": {
+      "metro": 700,
+      "other": 400,
+      "seoul_busan": 1000
+     },
+     "85": {
+      "metro": 250,
+      "other": 200,
+      "seoul_busan": 300
+     },
+     "all": {
+      "metro": 1000,
+      "other": 500,
+      "seoul_busan": 1500
+     }
+    },
+    "income_rows": {
+     "100": [
+      7533763,
+      8802202,
+      9326985,
+      9906263,
+      10485541,
+      11064819
+     ],
+     "120": [
+      9040516,
+      10562642,
+      11192382,
+      11887516,
+      12582649,
+      13277783
+     ],
+     "130": [
+      9793892,
+      11442863,
+      12125081,
+      12878142,
+      13631203,
+      14384265
+     ],
+     "160": [
+      12054021,
+      14083523,
+      14923176,
+      15850021,
+      16776866,
+      17703710
+     ]
+    },
+    "price_seen": {
+     "015.9900": true,
+     "059.9900": true,
+     "075.9900A": true,
+     "075.9900B": true,
+     "084.9900A": true,
+     "084.9900B": true,
+     "104.9900": true
+    }
+   },
+   "mc_quota": {
+    "unknown": true
+   },
+   "need_head": false,
+   "pay_ratio": {
+    "balance": 0.35,
+    "contract": 0.05,
+    "mid": 0.6
+   },
+   "price_cap": false,
+   "quotes": {
+    "account_months": "…1순위 : 입주자저축에 가입하여 가입기간이 24개월이 경과하고 지역별·면적별 예치금액 이상 납입한 분 ※ 2순위 : 입주자저축에…",
+    "need_head": "…충족 1순위(24개월 이상, 지역별·면적별 예치금 충족) 가입 세대주 요건 - - - 필요 필요 필요 필요 - 소득 또는 자산기준 - - 적용 - 적용 적용 - - ※ 단, 기관추천 특별공급…",
+    "pay_ratio": "…층 해당 세대수 분양가격 계약금(5%) 중도금(60%) 잔금 (35%) 대지비 건축비 부가세 계 1차 2차…",
+    "price_cap": "…민간택지에서 공급하는 분양가상한제 미적용 민영주택으로, 당첨자로 선정 시 「주택공급에 관한 규칙」 제54조에…",
+    "resale": "…및 일반공급 관계 법령 전매제한기간 소유권이전등기일까지(다만, 그 기간이 3년을 초과하는 경우 3년) 「주택법 시행령」 제73조제1항 별표 3 규정에 따름 ■ 전매금지 등의…",
+    "residence": "…1140 주택유형 해당지역 기타지역 규제지역여부 민영 경기도 성남시 2년 이상 계속 거주자 (2024.12.11. 이전부터 계속 거주) 경기도 성남시 2년 미만 계속 거주자 및 수도권(경기도, 서울특별시, 인천광역시) 거주자 투기과열지구 / 청약과열지역 재당첨제한 전매제한…",
+    "residence_duty": "(1쪽 단지 주요정보 표) 전매제한 거주의무기간 분양가상한제 택지유형 10년 3년 (단, 소유권이전등기를 완료한 경우 소유권이전등기를 완료한 때까지) 없음 미적용 민간택지",
+    "rewin_years": "…/ 청약과열지역 재당첨제한 전매제한 거주의무기간 분양가상한제 택지유형 10년 3년 (단, 소유권이전등기를 완료한 경우 소유권이전등기를 완료한…",
+    "score_ratio": "…전용면적별 1순위 가점제/추첨제 적용비율 구분 가점제 추첨제 전용면적 60㎡ 이하 40% 60% 전용면적 60㎡ 초과 85㎡ 이하 70% 30% 전용면적 85㎡ 초과 80% 20% - 20 - 당첨자 선정방법 - 가점 산정기준(「주택공급에 관한 규칙」 별표1 제2호나목) ※ 2024.03.25. 시행된…"
+   },
+   "resale": {
+    "base": "당첨자 발표일",
+    "forbidden": false,
+    "months": 36,
+    "none": false,
+    "passed": false,
+    "registration": true,
+    "until_reg": false
+   },
+   "residence": {
+    "area": {
+     "name": "경기도 성남시",
+     "sido": "경기",
+     "sigungu": "성남시"
+    },
+    "months": 24,
+    "others": [
+     "서울",
+     "경기",
+     "인천"
+    ],
+    "since": "2024-12-11"
+   },
+   "residence_duty": 0,
+   "rewin_years": 10,
+   "score_ratio": {
+    "rows": [
+     {
+      "lottery": 60,
+      "over": 0,
+      "score": 40,
+      "upto": 60
+     },
+     {
+      "lottery": 30,
+      "over": 60,
+      "score": 70,
+      "upto": 85
+     },
+     {
+      "lottery": 20,
+      "over": 85,
+      "score": 80,
+      "upto": null
+     }
+    ]
+   },
+   "sp_table": {
+    "015.9900": {
+     "agency": 0,
+     "elder": 0,
+     "first": 0,
+     "multichild": 0,
+     "newborn": 0,
+     "newlywed": 0,
+     "total": 0
+    },
+    "059.9900": {
+     "agency": 2,
+     "elder": 0,
+     "first": 1,
+     "multichild": 2,
+     "newborn": 2,
+     "newlywed": 3,
+     "total": 10
+    },
+    "075.9900A": {
+     "agency": 1,
+     "elder": 1,
+     "first": 1,
+     "multichild": 2,
+     "newborn": 1,
+     "newlywed": 3,
+     "total": 9
+    },
+    "075.9900B": {
+     "agency": 4,
+     "elder": 1,
+     "first": 3,
+     "multichild": 4,
+     "newborn": 4,
+     "newlywed": 6,
+     "total": 22
+    },
+    "084.9900A": {
+     "agency": 1,
+     "elder": 0,
+     "first": 1,
+     "multichild": 1,
+     "newborn": 1,
+     "newlywed": 1,
+     "total": 5
+    },
+    "084.9900B": {
+     "agency": 4,
+     "elder": 1,
+     "first": 2,
+     "multichild": 4,
+     "newborn": 4,
+     "newlywed": 5,
+     "total": 20
+    },
+    "104.9900": {
+     "agency": 0,
+     "elder": 1,
+     "first": 0,
+     "multichild": 1,
+     "newborn": 0,
+     "newlywed": 0,
+     "total": 2
+    }
+   }
+  },
+  "name": "남한산성입구역 한신더휴 아르크엘",
+  "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000610&pblancNo=2026000610&atchmnflSeqNo=2039029&atchmnflSn=3",
+  "v": 70
+ },
  "2026000611": {
   "found": {
    "account_months": 12,
@@ -6222,6 +6941,694 @@
   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69779174",
   "v": 70
  },
+ "2026000624": {
+  "found": {
+   "account_months": 6,
+   "complex": {
+    "buildings": 5,
+    "households": 536,
+    "quote": ": 아파트 지하 3층 ~ 지상 36층 5개동 총 536세대 중 조합원분 273세대, 보류지 4세대 제외한 일반분양 259세대 [특별공급 143세대(기관추천 26세대, 다자녀가구 26세대, 신혼부부 39세대, 노부모"
+   },
+   "facts": {
+    "asset_thousand": {
+     "부동산": [],
+     "부동산_만원": [
+      33100
+     ],
+     "자동차": []
+    },
+    "deposit_rows": {
+     "102": {
+      "metro": 400,
+      "other": 300,
+      "seoul_busan": 600
+     },
+     "135": {
+      "metro": 700,
+      "other": 400,
+      "seoul_busan": 1000
+     },
+     "85": {
+      "metro": 250,
+      "other": 200,
+      "seoul_busan": 300
+     },
+     "all": {
+      "metro": 1000,
+      "other": 500,
+      "seoul_busan": 1500
+     }
+    },
+    "income_rows": {
+     "100": [
+      7533763,
+      8802202,
+      9326985,
+      9906263,
+      10485541,
+      11064819
+     ],
+     "120": [
+      9040516,
+      10562642,
+      11192382,
+      11887516,
+      12582649,
+      13277783
+     ],
+     "130": [
+      9793892,
+      11442863,
+      12125081,
+      12878142,
+      13631203,
+      14384265
+     ],
+     "160": [
+      12054021,
+      14083523,
+      14923176,
+      15850021,
+      16776866,
+      17703710
+     ]
+    },
+    "price_seen": {
+     "047.9837": true,
+     "059.9716B": true,
+     "059.9899A": true,
+     "084.9732B": true,
+     "084.9761C": true,
+     "084.9804A": true
+    }
+   },
+   "need_head": false,
+   "pay_ratio": {
+    "balance": 0.35,
+    "contract": 0.05,
+    "mid": 0.6
+   },
+   "price_cap": false,
+   "quotes": {
+    "account_months": "…1순위 : 입주자저축에 가입하여 가입기간이 6개월이 경과하고 지역별·면적별 예치금액 이상 납입한 분 ※ 2순위 : 입주자저축에…",
+    "need_head": "…예치금 충족 1순위(6개월 이상, 지역별·면적별 예치금 충족) 가입 세대주 요건 - - - 필요 - - - - 소득 또는 자산기준 - - 적용 - 적용 적용 - - ※ 단, 기관추천 특별공급…",
+    "pay_ratio": "…해당 세대수 분양금액 계약금(5%) 중도금(60%) 잔금(35%)1회(10%) 2회(10%)…",
+    "price_cap": "…민간택지에서 공급하는 분양가상한제 미적용 민영주택으로, 당첨자로 선정되더라도 「주택공급에 관한 규칙」…",
+    "resale": "…구분 특별공급 일반공급 전매제한기간 당첨자 발표일로부터 6개월 Ⅲ 공급대상 및 공급금액 ■ 주택공급에 관한 규칙 제20조의 규정에 의거…",
+    "residence": "…2777 주택유형 해당지역 기타지역 규제지역 여부 민영 부산광역시 1년 이상 계속 거주자 (2025.12.11. 이전부터 계속 거주) 부산광역시 1년 미만 거주자 및 울산광역시, 경상남도 거주자 비규제지역 재당첨제한 전매제한 거주의무기간 분…",
+    "residence_duty": "(1쪽 단지 주요정보 표) 전매제한 거주의무기간 분양가상한제 택지유형 없음 6개월 없음 미적용 민간택지",
+    "rewin_years": "…관한 규칙」 제54조에 따른 재당첨 제한을 적용받지 않으며, 기존 주택 당첨으로 인해 재당첨 제한 기간 내에 있는 분 및 그 세대에…"
+   },
+   "resale": {
+    "base": "당첨자 발표일",
+    "forbidden": false,
+    "months": 6,
+    "none": false,
+    "passed": false,
+    "registration": false,
+    "until_reg": false
+   },
+   "residence": {
+    "area": {
+     "name": "부산광역시",
+     "sido": "부산"
+    },
+    "months": 12,
+    "others": [
+     "부산",
+     "울산",
+     "경남"
+    ],
+    "since": "2025-12-11"
+   },
+   "residence_duty": 0,
+   "rewin_years": 0,
+   "score_ratio": {
+    "unknown": true
+   },
+   "sp_table": {
+    "047.9837": {
+     "agency": 5,
+     "elder": 1,
+     "first": 3,
+     "multichild": 5,
+     "newborn": 5,
+     "newlywed": 7,
+     "total": 26
+    },
+    "059.9716B": {
+     "agency": 8,
+     "elder": 3,
+     "first": 6,
+     "multichild": 8,
+     "newborn": 8,
+     "newlywed": 13,
+     "total": 46
+    },
+    "059.9899A": {
+     "agency": 4,
+     "elder": 1,
+     "first": 3,
+     "multichild": 4,
+     "newborn": 4,
+     "newlywed": 5,
+     "total": 21
+    },
+    "084.9732B": {
+     "agency": 3,
+     "elder": 1,
+     "first": 2,
+     "multichild": 3,
+     "newborn": 3,
+     "newlywed": 5,
+     "total": 17
+    },
+    "084.9761C": {
+     "agency": 4,
+     "elder": 1,
+     "first": 3,
+     "multichild": 4,
+     "newborn": 4,
+     "newlywed": 6,
+     "total": 22
+    },
+    "084.9804A": {
+     "agency": 2,
+     "elder": 1,
+     "first": 1,
+     "multichild": 2,
+     "newborn": 2,
+     "newlywed": 3,
+     "total": 11
+    }
+   }
+  },
+  "name": "e편한세상 센텀 리버루체",
+  "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000624&pblancNo=2026000624&atchmnflSeqNo=2050460&atchmnflSn=3",
+  "v": 70
+ },
+ "2026000629": {
+  "found": {
+   "account_months": 6,
+   "complex": {
+    "buildings": 3,
+    "households": 436,
+    "quote": ": 아파트 지하 3층, 지상 35~40층 3개동 총 436세대 [특별공급 261세대(기관추천 45세대, 다자녀가구 65세대, 신혼부부 65세대, 노부모부양 12세대, 생애최초 29세대, 신생아 45세대) 포함] 및"
+   },
+   "contract_split": {
+    "first_won": 5000000,
+    "rest_within": "30일",
+    "rows": 23
+   },
+   "facts": {
+    "asset_thousand": {
+     "부동산": [],
+     "부동산_만원": [
+      33100
+     ],
+     "자동차": []
+    },
+    "deposit_rows": {
+     "102": {
+      "metro": 400,
+      "other": 300,
+      "seoul_busan": 600
+     },
+     "135": {
+      "metro": 700,
+      "other": 400,
+      "seoul_busan": 1000
+     },
+     "85": {
+      "metro": 250,
+      "other": 200,
+      "seoul_busan": 300
+     },
+     "all": {
+      "metro": 1000,
+      "other": 500,
+      "seoul_busan": 1500
+     }
+    },
+    "income_rows": {
+     "100": [
+      7533763,
+      8802202,
+      9326985,
+      9906263,
+      10485541,
+      11064819
+     ],
+     "120": [
+      9040516,
+      10562642,
+      11192382,
+      11887516,
+      12582649,
+      13277783
+     ],
+     "130": [
+      9793892,
+      11442863,
+      12125081,
+      12878142,
+      13631203,
+      14384265
+     ],
+     "160": [
+      12054021,
+      14083523,
+      14923176,
+      15850021,
+      16776866,
+      17703710
+     ]
+    },
+    "price_seen": {
+     "084.2762D": true,
+     "084.3514A": true,
+     "084.4135B": true,
+     "084.5560C": true
+    }
+   },
+   "need_head": false,
+   "pay_ratio": {
+    "balance": 0.35,
+    "contract": 0.05,
+    "mid": 0.6
+   },
+   "price_cap": false,
+   "quotes": {
+    "account_months": "…1순위 : 입주자저축에 가입하여 가입기간이 6개월이 경과하고 지역별·면적별 예치금액 이상 납입한 분 힐스테이트…",
+    "need_head": "…예치금 충족 1순위(6개월 이상, 지역별·면적별 예치금 충족) 가입 세대주 요건 - - - 필요 - - - - 소득 또는 자산기준 - - 적용 - 적용 적용 - - ※ 단, 기관추천 특별공급…",
+    "pay_ratio": "…해당 세대수 분양가격 계약금(5%) 중도금(60%) 잔금(35%) 대지비 건축비 계 계약시 (1차) 계약일로부터…",
+    "price_cap": "…민간택지에서 공급하는 분양가상한제 미적용 민영주택으로, 당첨자로 선정되더라도 「주택공급에 관한 규칙」…",
+    "resale": "…구분 특별공급 일반공급 전매제한기간 당첨자 발표일(2026.12.30.)로부터 6개월 - 6 - 3 공급대상 및 공급금액 ■ 「주택공급에 관한 규칙」 제20조의…",
+    "residence": "…0220 주택유형 해당지역 기타지역 규제지역여부 민영 울산광역시 거주자 부산광역시, 경상남도 거주자 비규제지역 재당첨제한 전매제한 거주의무기간 분…",
+    "residence_duty": "(1쪽 단지 주요정보 표) 전매제한 거주의무기간 분양가상한제 택지유형 없음 6개월 없음 미적용 민간택지",
+    "rewin_years": "…관한 규칙」 제54조에 따 른 재당첨 제한을 적용받지 않으며, 기존 주택 당첨으로 인해 재당첨 제한 기간 내에 있는 분 및 그 세대에…",
+    "score_ratio": "…전용면적별 1순위 가점제/추첨제 적용비율 구분 가점제 추첨제 전용면적 60㎡ 초과 85㎡ 이하 40% 60% - 가점 산정기준(「주택공급에 관한 규칙」 별표1의 제2호나목) 가점항목 가점상한 가점구분 점수 가점구분 점수 ①무주택기간 32 만30세 미만 미혼자 또는 유주택자 0 8년 이상 ~ 9년 미만 1…"
+   },
+   "resale": {
+    "base": "2026-12-30",
+    "forbidden": false,
+    "months": 6,
+    "none": false,
+    "passed": false,
+    "registration": false,
+    "until_reg": false
+   },
+   "residence": {
+    "area": {
+     "name": "울산광역시",
+     "sido": "울산"
+    },
+    "months": 0,
+    "others": [
+     "부산",
+     "경남"
+    ],
+    "since": null
+   },
+   "residence_duty": 0,
+   "rewin_years": 0,
+   "score_ratio": {
+    "rows": [
+     {
+      "lottery": 60,
+      "over": 60,
+      "score": 40,
+      "upto": 85
+     }
+    ]
+   },
+   "sp_table": {
+    "084.2762D": {
+     "agency": 7,
+     "elder": 2,
+     "first": 4,
+     "multichild": 10,
+     "newborn": 7,
+     "newlywed": 10,
+     "total": 40
+    },
+    "084.3514A": {
+     "agency": 15,
+     "elder": 4,
+     "first": 10,
+     "multichild": 22,
+     "newborn": 15,
+     "newlywed": 22,
+     "total": 88
+    },
+    "084.4135B": {
+     "agency": 8,
+     "elder": 2,
+     "first": 5,
+     "multichild": 11,
+     "newborn": 8,
+     "newlywed": 11,
+     "total": 45
+    },
+    "084.5560C": {
+     "agency": 15,
+     "elder": 4,
+     "first": 10,
+     "multichild": 22,
+     "newborn": 15,
+     "newlywed": 22,
+     "total": 88
+    }
+   }
+  },
+  "name": "힐스테이트 울산역리버포레",
+  "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000629&pblancNo=2026000629&atchmnflSeqNo=2050385&atchmnflSn=2",
+  "v": 70
+ },
+ "2026000635": {
+  "found": {
+   "account_months": 12,
+   "complex": {
+    "buildings": 4,
+    "households": 218,
+    "quote": ": 아파트 지하 2층, 지상 15층 4개동 총 218세대(조합원158세대, 일반분양 30세대, 보류지 3세대, 조합원 취소분 27세대) 중 조합원 취소분 3세대 및 부 대복리시설 ■ 본 아파트는 분양가상한제 미적용"
+   },
+   "facts": {
+    "asset_thousand": {
+     "부동산": [],
+     "부동산_만원": [],
+     "자동차": []
+    },
+    "deposit_rows": {
+     "102": {
+      "metro": 400,
+      "other": 300,
+      "seoul_busan": 600
+     },
+     "135": {
+      "metro": 700,
+      "other": 400,
+      "seoul_busan": 1000
+     },
+     "85": {
+      "metro": 250,
+      "other": 200,
+      "seoul_busan": 300
+     },
+     "all": {
+      "metro": 1000,
+      "other": 500,
+      "seoul_busan": 1500
+     }
+    },
+    "income_rows": {},
+    "price_seen": {
+     "039.1570": true,
+     "048.8190": true,
+     "059.0050B": true
+    }
+   },
+   "need_head": false,
+   "pay_ratio": {
+    "balance": 0.9,
+    "contract": 0.1,
+    "mid": 0.0
+   },
+   "price_cap": false,
+   "quotes": {
+    "account_months": "…1순위 : 입주자저축에 가입하여 가입기간이 12개월이 경과하고 지역별·면적별 예치금액 이상 납입한 분 ※ 2순위 : 입주자저축에…",
+    "need_head": "…자격요건 1순위(12개월 이상, 지역별·면적별 예치금 충족) 가입 세대주 요건 - - 소득 또는 자산기준 - - - 3 - 부양가족 판단 시 직계비속은 미혼자녀와…",
+    "pay_ratio": "…층 해당세대수 분양가 계약금 (10%) 잔금 (90%) 대지비 건축비 합계 계약시 계약 후 30일 이내…",
+    "price_cap": "…민간택지에서 공급하는 분양가상한제 미적용 민영주택으로, 당첨자로 선정되더라도 「주택공급에 관한 규칙」…",
+    "resale": "…같습니다. 구분 일반공급 전매제한기간 1년 3 공급대상 및 공급금액 ■ 「주택공급에 관한 규칙」 제20조의 규정에…",
+    "residence": "…4998 주택유형 해당지역 기타지역 규제지역여부 민영 경기도 시흥시 1년 이상 계속 거주자 (2025.12.11. 이전부터 거주) 경기도 시흥시 1년 미만 계속 거주자 및 서울특별시, 인천광역시, 경기도 거주자 비규제지역 재당첨제한 전매제한 거주의무기간 분…",
+    "residence_duty": "(1쪽 단지 주요정보 표) 전매제한 거주의무기간 분양가상한제 택지유형 없음 1년 없음 미적용 민간택지",
+    "rewin_years": "…관한 규칙」 제54조에 따른 재당첨 제한을 적용받지 않으며, 기존 주택 당첨으로 인해 재당첨 제한 기간 내에 있는 분 및 그 세대에…",
+    "score_ratio": "…전용면적별 1순위 가점제/추첨제 적용비율 구분 가점제 추첨제 전용면적 60㎡ 이하 40% 60% - 가점 산정기준(「주택공급에 관한 규칙」 별표1 제2호나목) 가점항목 가점상한 가점구분 점수 가점구분 점수 ①무주택기간 32 만30세 미만 미혼자 또는 유주택자 0 8년 이상 ~ 9년 미만 18 1년 미만…"
+   },
+   "resale": {
+    "base": "당첨자 발표일",
+    "forbidden": false,
+    "months": 12,
+    "none": false,
+    "passed": false,
+    "registration": false,
+    "until_reg": false
+   },
+   "residence": {
+    "area": {
+     "name": "경기도 시흥시",
+     "sido": "경기",
+     "sigungu": "시흥시"
+    },
+    "months": 12,
+    "others": [
+     "서울",
+     "인천",
+     "경기"
+    ],
+    "since": "2025-12-11"
+   },
+   "residence_duty": 0,
+   "rewin_years": 0,
+   "score_ratio": {
+    "rows": [
+     {
+      "lottery": 60,
+      "over": 0,
+      "score": 40,
+      "upto": 60
+     }
+    ]
+   }
+  },
+  "name": "시흥 은계 에피트(조합원 취소분)(2회차)",
+  "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000635&pblancNo=2026000635&atchmnflSeqNo=2048067&atchmnflSn=5",
+  "v": 70
+ },
+ "2026000644": {
+  "found": {
+   "account_months": 12,
+   "complex": {
+    "buildings": 6,
+    "households": 301,
+    "quote": "․공급대상 및 공급가격 등 1. 공급규모 ■ 시흥거모지구 A-10블록 : 공공분양주택 12∼25층 6개동 전용면적 60㎡ 이하 301세대 (사전청약 191세대, 특별공급 83세대, 일반공급 27세대) 2. 공급대상"
+   },
+   "deposit_count": 12,
+   "duty_silent": true,
+   "facts": {
+    "asset_thousand": {
+     "부동산": [
+      215500,
+      237050,
+      258600
+     ],
+     "부동산_만원": [],
+     "자동차": [
+      45420,
+      49960,
+      54510
+     ]
+    },
+    "deposit_rows": {},
+    "income_rows": {
+     "100": [
+      7533763,
+      8802202,
+      9326985,
+      9906263,
+      10485541,
+      11064819
+     ],
+     "110": [
+      8287139,
+      9682422,
+      10259684,
+      10896889,
+      11534095,
+      12171301
+     ],
+     "120": [
+      9040516,
+      10562642,
+      11192382,
+      11887516,
+      12582649,
+      13277783
+     ],
+     "130": [
+      9793892,
+      11442863,
+      12125081,
+      12878142,
+      13631203,
+      14384265
+     ],
+     "140": [
+      10547268,
+      12323083,
+      13057779,
+      13868768,
+      14679757,
+      15490747
+     ],
+     "150": [
+      11300645,
+      13203303,
+      13990478,
+      14859395,
+      15728312,
+      16597229
+     ],
+     "160": [
+      12054021,
+      14083523,
+      14923176,
+      15850021,
+      16776866,
+      17703710
+     ],
+     "170": [
+      12807397,
+      14963743,
+      15855875,
+      16840647,
+      17825420,
+      18810192
+     ],
+     "200": [
+      15067526,
+      17604404,
+      18653970,
+      19812526,
+      20971082,
+      22129638
+     ],
+     "210": [
+      15820902,
+      18484624,
+      19586669,
+      20803152,
+      22019636,
+      23236120
+     ],
+     "220": [
+      16574279,
+      19364844,
+      20519367,
+      21793779,
+      23068190,
+      24342602
+     ],
+     "80": [
+      6027010,
+      7041762,
+      7461588,
+      7925010,
+      8388433,
+      8851855
+     ],
+     "90": [
+      6780387,
+      7921982,
+      8394287,
+      8915637,
+      9436987,
+      9958337
+     ]
+    },
+    "price_seen": {
+     "051.0000A": true,
+     "059.0000A": true,
+     "059.0000B": true
+    }
+   },
+   "mc_quota": {
+    "buckets": [
+     {
+      "name": "경기도",
+      "pct": 50,
+      "regions": [
+       "경기"
+      ],
+      "rest_months": 6
+     },
+     {
+      "name": "기타지역(수도권)",
+      "pct": 50,
+      "regions": [
+       "서울",
+       "인천",
+       "경기"
+      ]
+     }
+    ]
+   },
+   "need_head": false,
+   "pay_ratio": {
+    "balance": 0.3,
+    "contract": 0.1,
+    "mid": 0.6
+   },
+   "price_cap": true,
+   "quotes": {
+    "account_months": "…1순위 입주자저축에 가입하여 1년(12개월)이 경과된 분으로서 매월 약정납입일에 월 납입금을 12회 이상 납입한 분. 2순위…",
+    "deposit_count": "…1순위 입주자저축에 가입하여 1년(12개월)이 경과된 분으로서 매월 약정납입일에 월 납입금을 12회 이상 납입한 분. 2순위…",
+    "mc_quota": "…다자녀 특별공급 지역 우선공급 기준 기준일 지역구분 우선공급 비율 지역 우선공급 거주 입력 대상자 입주자모집공고일 (2026.12.11) ① 경기도 50% ․ 공고일 현재 해당주택건설지역(시흥시) 1년 이상 거주자에게 우선 공급. - 주민등록표등본상 ‘25.12.11 이전부터 계속하여 시흥시 거주 (‘2…",
+    "need_head": "…다자녀가구 · 노부모부양 · 생애최초 · 신혼부부 · 신생아 특별공급 및 일반공급 신청자 ■ 공급신청 자격자 • 주택공급 신청은 무주택세대구성원 중 1인만 가능합니다 ※ 부부(예비신혼부부 제외)는 당첨자발표일이 동일한 주택에…",
+    "pay_ratio": "…평형 층별 구분 주택가격 계약금 (10%) 1차 중도금 (15%) 2차 중도금 (15%) 3차 중도금 (15%) 4차 중도금 (15%) 잔금 융자금 (주택도시기금) 계약시…",
+    "price_cap": "…의한 과밀억제권역의 분양가상한제 적용주택으로「주택공급에 관한 규칙」제54조에 따라 재당첨제한은 10년…",
+    "resale": "…관한 규칙」제54조 전매제한 당첨자 발표일 3년 「주택법」제64조,「주택법 시행령」제73조 제1항 별표3 ■…",
+    "residence": "…6.12.11.) ① 해당 주택건설지역 (시흥시) 30% ․ 공고일 현재 시흥시 1년 이상 거주자 - 주민등록표등본상 ‘25.12.11. 이전부터 계속하여 시흥시 거주 (‘25.12.11. 전입한 경우 포함) ② 경기도 20% ․ 공고일 현재 경기도 6개월 이상 거주자 - 주민등록표등본상 ‘26…",
+    "rewin_years": "…관한 규칙」제54조에 따라 재당첨제한은 10년 적용되고, 「주택법 시행령」 제73조에 의해 전매제한이 3년…"
+   },
+   "resale": {
+    "base": "당첨자 발표일",
+    "forbidden": false,
+    "months": 36,
+    "none": false,
+    "passed": false,
+    "registration": false,
+    "until_reg": false
+   },
+   "residence": {
+    "area": {
+     "name": "시흥시",
+     "sigungu": "시흥시"
+    },
+    "gyeonggi": {
+     "months": 6,
+     "since": "2026-06-11"
+    },
+    "months": 12,
+    "others": [
+     "서울",
+     "인천",
+     "경기"
+    ],
+    "quota": {
+     "경기": 20,
+     "기타": 50,
+     "해당": 30
+    },
+    "since": "2025-12-11"
+   },
+   "rewin_years": 10,
+   "schedule": {
+    "general": [
+     "2027-01-05",
+     "2027-01-05"
+    ],
+    "special": [
+     "2027-01-04",
+     "2027-01-04"
+    ]
+   }
+  },
+  "name": "시흥거모지구 A-10블록 공공분양주택(본청약)",
+  "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69899821",
+  "v": 70
+ },
  "2026820013": {
   "found": {
    "account_months": 6,
@@ -6852,77 +8259,6 @@
   "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910298&pblancNo=2026910298&atchmnflSeqNo=2027997&atchmnflSn=2",
   "v": 70
  },
- "2026910300": {
-  "found": {
-   "complex": {
-    "buildings": 20,
-    "households": 2706,
-    "quote": ": 아파트 지하 3층, 지상 33층 20개동, 총 2,706세대 중 일반분양 1,289세대의 잔여 550세대 ■ 입주시기 : 2029년 12월 예정(정확한 입주일자는 추후 통보함) ■ 공급대상 (단위: ㎡, 세대)"
-   },
-   "contract_split": {
-    "first_won": 10000000,
-    "rest_within": null,
-    "rows": 45
-   },
-   "facts": {
-    "asset_thousand": {
-     "부동산": [],
-     "부동산_만원": [],
-     "자동차": []
-    },
-    "deposit_rows": {},
-    "income_rows": {},
-    "price_seen": {
-     "050.2600A": true,
-     "050.2600B": true,
-     "059.9900B": true,
-     "075.5600A": true,
-     "075.6200B": true,
-     "084.9200A": true,
-     "084.9800B": true
-    }
-   },
-   "need_head": false,
-   "pay_ratio": {
-    "balance": 0.35,
-    "contract": 0.05,
-    "mid": 0.6
-   },
-   "price_cap": false,
-   "quotes": {
-    "need_head": "…민영 비규제지역 무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원 재당첨제한 전매제한 거주의무기간 분양가상한제 없음 최초…",
-    "pay_ratio": "…공급 세대수 공급금액 계약금(5%) 중도금(60%) 잔금(35%) 대지비 건축비 부가가치세 계 1차 2차…",
-    "price_cap": "(1쪽 단지 주요정보 표) 재당첨제한 전매제한 거주의무기간 분양가상한제 없음 최초 당첨자발표일(2026.10.27.)로부터 1년 없음 미적용 구분",
-    "resale": "…바랍니다. ■ 본 아파트의 전매제한은 최초 입주자모집공고의 당첨자발표일(2026.10.27.)로부터 1년간 적용됩니다. 3 3 공급대상 및 공급금액 ■ 공급위치 : 인천광역시 부평구…",
-    "residence": "…(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원 재당첨제한 전매제한 거주의…",
-    "residence_duty": "(1쪽 단지 주요정보 표) 재당첨제한 전매제한 거주의무기간 분양가상한제 없음 최초 당첨자발표일(2026.10.27.)로부터 1년 없음 미적용 구분",
-    "rewin_years": "…거주하는 무주택세대구성원 재당첨제한 전매제한 거주의무기간 분양가상한제 없음 최초 당첨자발표일(2026.10.27.)로부터 1년 없음…"
-   },
-   "resale": {
-    "base": "2026-10-27",
-    "forbidden": false,
-    "months": 12,
-    "none": false,
-    "passed": false,
-    "registration": false,
-    "until_reg": false
-   },
-   "residence": {
-    "area": null,
-    "equal": true,
-    "months": 0,
-    "others": [
-     "전국"
-    ],
-    "since": null
-   },
-   "residence_duty": 0,
-   "rewin_years": 0
-  },
-  "name": "산곡역자이힐스테이트앤하늘채",
-  "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910300&pblancNo=2026910300&atchmnflSeqNo=2027185&atchmnflSn=2",
-  "v": 70
- },
  "2026910301": {
   "found": {
    "complex": {
@@ -7317,66 +8653,6 @@
   },
   "name": "광안센텀 비스타동원(조합원 취소분)",
   "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910306&pblancNo=2026910306&atchmnflSeqNo=2028171&atchmnflSn=5",
-  "v": 70
- },
- "2026910307": {
-  "found": {
-   "complex": {
-    "buildings": 8,
-    "households": 905,
-    "quote": ": 아파트 지하 2층, 지상 29층 8개동 총 905세대 중 잔여 1세대 ■ 입주시기 : 2026년 12월 예정 ■ 공급대상 (단위: , 세대) 주택관리번호 모델 주택형 (전용면적기준) 약식표기 (타입) 잔여세"
-   },
-   "facts": {
-    "asset_thousand": {
-     "부동산": [],
-     "부동산_만원": [],
-     "자동차": []
-    },
-    "deposit_rows": {},
-    "income_rows": {},
-    "price_seen": {
-     "097.9655P": true
-    }
-   },
-   "need_head": false,
-   "pay_ratio": {
-    "balance": 0.9,
-    "contract": 0.1,
-    "mid": 0.0
-   },
-   "price_cap": true,
-   "quotes": {
-    "need_head": "…비규제지역 무순위(사후) 입주자모집공고일 현재 ‘인천광역시’에 거주하는 무주택세대구성원 재당첨제한 전매제한 거주의무기간 분양가상한제 없음 최초 당첨자…",
-    "pay_ratio": "…층 해당 세대수 공급 금액 계약금(10%) 잔금(90%) 대지비 건축비 부가세 합계 계약시 입주시…",
-    "price_cap": "(1쪽 단지 주요정보 표) 재당첨제한 전매제한 거주의무기간 분양가상한제 없음 최초 당첨자 발표일(2025.12.12.)로부터 3년 (단, 소유권이전등기를 완료한 경우 소유권이전등기를 완료한 때) 없음 적용 구분",
-    "resale": "…바랍니다. ■ 본 아파트의 전매제한은 최초 입주자모집공고의 당첨자발표일(2025.12.12.)로부터 3년간 적용됩니다.(단, 소유권이전등기를 완료한 경우 소유권이전등기를…",
-    "residence": "…(사후) 입주자모집공고일 현재 ‘인천광역시’에 거주하는 무주택세대구성원 재당첨제한 전매제한 거주의…",
-    "residence_duty": "(1쪽 단지 주요정보 표) 재당첨제한 전매제한 거주의무기간 분양가상한제 없음 최초 당첨자 발표일(2025.12.12.)로부터 3년 (단, 소유권이전등기를 완료한 경우 소유권이전등기를 완료한 때) 없음 적용 구분",
-    "rewin_years": "…거주하는 무주택세대구성원 재당첨제한 전매제한 거주의무기간 분양가상한제 없음 최초 당첨자 발표일(2025.12.12.)로부터 3년 (단,…"
-   },
-   "resale": {
-    "base": "2025-12-12",
-    "forbidden": false,
-    "months": 36,
-    "none": false,
-    "passed": false,
-    "registration": false,
-    "until_reg": false
-   },
-   "residence": {
-    "area": null,
-    "equal": true,
-    "months": 0,
-    "others": [
-     "인천"
-    ],
-    "since": null
-   },
-   "residence_duty": 0,
-   "rewin_years": 0
-  },
-  "name": "인천 검단신도시 AB13블록 호반써밋Ⅲ",
-  "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910307&pblancNo=2026910307&atchmnflSeqNo=2027111&atchmnflSn=5",
   "v": 70
  },
  "2026910308": {
@@ -7944,6 +9220,71 @@
   "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910316&pblancNo=2026910316&atchmnflSeqNo=2048019&atchmnflSn=4",
   "v": 70
  },
+ "2026910317": {
+  "found": {
+   "complex": {
+    "buildings": 7,
+    "households": 770,
+    "quote": ": 아파트 지하 2층, 지상 29층, 7개동 총 770세대(조합원 628세대, 보류지 7세대) 및 부대복리시설. 일반분양 135세대 중 잔여 72세대 ■ 입주시기 : 2028년 12월 예정(정확한 입주일자는 추후"
+   },
+   "contract_split": {
+    "first_won": 10000000,
+    "rest_within": null,
+    "rows": 18
+   },
+   "facts": {
+    "asset_thousand": {
+     "부동산": [],
+     "부동산_만원": [],
+     "자동차": []
+    },
+    "deposit_rows": {},
+    "income_rows": {},
+    "price_seen": {
+     "059.9883A": true
+    }
+   },
+   "need_head": false,
+   "pay_ratio": {
+    "balance": 0.3,
+    "contract": 0.1,
+    "mid": 0.6
+   },
+   "price_cap": false,
+   "quotes": {
+    "need_head": "…민영 비규제지역 무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원인 성년자 재당첨제한 전매제한 거주의무기간 분양가상한제 없음 없음…",
+    "pay_ratio": "…해당 세대수 공급금액 계약금(10%) 중도금(60%) 잔금(30%) 대지비 건축비 계 1차 2차 1회(10%)…",
+    "price_cap": "…수 있습니다. •본 아파트는 분양가상한제 미적용 주택으로 분양가 자율화에 따라 공급총액 범위 내에서 층별 차등을 두어…",
+    "resale": "…무주택세대구성원인 성년자 재당첨제한 전매제한 거주의무기간 분양가상한제 없음 없음 없음 미적용 구분 최초 입주자모집공고일 무순위(사후) 입주자모집공고일…",
+    "residence": "…(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원인 성년자 재당첨제한 전매제…",
+    "residence_duty": "(1쪽 단지 주요정보 표) 재당첨제한 전매제한 거주의무기간 분양가상한제 없음 없음 없음 미적용 구분",
+    "rewin_years": "…무주택세대구성원인 성년자 재당첨제한 전매제한 거주의무기간 분양가상한제 없음 없음 없음 미적용 구분 최초 입주자모집공고일 무순위(사후)…"
+   },
+   "resale": {
+    "base": null,
+    "forbidden": false,
+    "months": 0,
+    "none": true,
+    "passed": false,
+    "registration": false,
+    "until_reg": false
+   },
+   "residence": {
+    "area": null,
+    "equal": true,
+    "months": 0,
+    "others": [
+     "전국"
+    ],
+    "since": null
+   },
+   "residence_duty": 0,
+   "rewin_years": 0
+  },
+  "name": "형곡 센트럴 아테라",
+  "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910317&pblancNo=2026910317&atchmnflSeqNo=2052007&atchmnflSn=3",
+  "v": 70
+ },
  "2026910319": {
   "found": {
    "complex": {
@@ -8132,109 +9473,6 @@
   },
   "name": "청라 아크원 푸르지오",
   "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910321&pblancNo=2026910321&atchmnflSeqNo=2050056&atchmnflSn=2",
-  "v": 70
- },
- "2026930045": {
-  "found": {
-   "complex": {
-    "buildings": 23,
-    "households": 2678,
-    "quote": ": 아파트 지하 4층, 지상 9~35층 23개동 총 2,678세대 중 일반분양 589세대의 불법행위재공급 3세대[특별공급 1세대(신혼부부 1세대) 포함] 및 부대복리시설 ■ 입주시기 : 2027년 01월 예정(당첨"
-   },
-   "facts": {
-    "asset_thousand": {
-     "부동산": [],
-     "부동산_만원": [],
-     "자동차": []
-    },
-    "deposit_rows": {},
-    "income_rows": {
-     "140": [
-      10547268,
-      12323083,
-      13057779,
-      13868768,
-      14679757,
-      15490747
-     ],
-     "160": [
-      12054021,
-      14083523,
-      14923176,
-      15850021,
-      16776866,
-      17703710
-     ]
-    },
-    "price_seen": {
-     "043.7300": true,
-     "059.4700A": true,
-     "084.9600D": true
-    }
-   },
-   "need_head": true,
-   "pay_ratio": {
-    "balance": 0.7,
-    "contract": 0.3,
-    "mid": 0.0
-   },
-   "price_cap": true,
-   "quotes": {
-    "need_head": "…청약Home 앱 설치 바로가기 - 2 - ■ 본 입주자모집공고의 일반공급은 해당 주택건설지역 거주자 중 무주택세대주(무주택세대의 세대주)를 대상으로 추첨의 방법으로 공급합니다. ■…",
-    "pay_ratio": "…동호수 세대수 공급금액 계약금(30%) 잔금(70%) 대지비 건축비 재분양비 합계 계약 시 계약일 후…",
-    "price_cap": "…주택(제1항제6호), 분양가상한제 적용주택(제1항제3호) 10년 ※ (예외1)2024.03.25.…",
-    "resale": "…바랍니다. ■ 본 주택의 전매제한은 최초 입주자모집공고의 당첨자발표일(2024.10.30.)로부터 3년간 적용됩니다. - 5 - 3 공급대상 및 공급금액 ■ 「주택공급에 관한 규칙」…",
-    "residence": "…상자 ■ 입주자모집공고일 현재 해당 주택건설지역인 서울특별시에 거주하는 무주택세대주(무주택세대의 세대주) 당첨자…",
-    "residence_duty": "(1쪽 단지 주요정보 표) 전매제한 거주의무기간 분양가상한제 택지유형 최초 당첨자 발표일(2024.10.30.)로부터 3년 (단, 소유권이전등기 시 해제) 2년 적용 민간택지",
-    "rewin_years": "…규제지역여부 거주요건 재당첨제한 민영 투기과열지구 / 청약과열지역 서울특별시 거주자 10년 전매제한 거주의무기간 분양가상한제 택지유형 최초 당첨자…"
-   },
-   "resale": {
-    "base": "2024-10-30",
-    "forbidden": false,
-    "months": 36,
-    "none": false,
-    "passed": false,
-    "registration": false,
-    "until_reg": false
-   },
-   "residence": {
-    "area": {
-     "name": "서울특별시",
-     "sido": "서울"
-    },
-    "equal": true,
-    "months": 0,
-    "others": [],
-    "since": null
-   },
-   "residence_duty": 2,
-   "rewin_years": 10,
-   "sp_table": {
-    "043.7300": {
-     "newlywed": 0,
-     "total": 0
-    },
-    "059.4700A": {
-     "newlywed": 0,
-     "total": 0
-    },
-    "084.9600D": {
-     "newlywed": 1,
-     "total": 1
-    }
-   },
-   "supply_scale": {
-    "general": null,
-    "quote": "불법행위재공급 3세대[특별공급 1세대(신혼부부 1세대)",
-    "special": {
-     "newlywed": 1
-    },
-    "special_total": 1,
-    "total": 3
-   }
-  },
-  "name": "잠실 래미안아이파크",
-  "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026930045&pblancNo=2026930045&atchmnflSeqNo=2023023&atchmnflSn=9",
   "v": 70
  },
  "2026930047": {
