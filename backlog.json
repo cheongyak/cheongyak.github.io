@@ -1007,7 +1007,7 @@
     "how": "합친 뒤 수집이 끝나면 docs/listings.json 2026910316(또는 495) contract_rate·contract_split · run-log [검증·정답 불일치]",
     "expect": "contract_rate 0.05, contract_split.first_won 10000000, 정답 불일치 없음 (공고가 목록에서 빠졌으면 python -m tools.qa.pay_audit 의 missed 에 두 공고가 없음)"
    },
-   "notes": "pay-audit missed 11건 중 지금 공고 4건: 457·910314 는 10%(추정과 같음), 558 은 머리 10%(별개)"
+   "notes": "pay-audit missed 11건 중 지금 공고 4건: 457·910314 는 10%(추정과 같음), 558 은 머리 10%(별개) · 12-12 08:2x: 아침 자동 고치기가 PARSER_VERSION 72·73 을 올려 PR 충돌 → origin/main 합치는 커밋 두 번, 판 번호 74, pytest 705 통과·judge 1070/1070, clean"
   },
   {
    "key": "manual:pay-presale-2026820015",
