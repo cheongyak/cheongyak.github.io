@@ -1,8 +1,8 @@
 {
  "date": "2026-12-11",
- "listings": 267,
+ "listings": 291,
  "profiles": 42,
- "checks": 208722,
+ "checks": 217156,
  "conflicts": 0,
  "severity": {
   "CRITICAL": 0,
@@ -11,12 +11,30 @@
  },
  "rules": {},
  "states": {
-  "UNKNOWN": 31,
-  "NORMAL": 147,
-  "WARNING": 89
+  "UNKNOWN": 34,
+  "NORMAL": 157,
+  "WARNING": 100
  },
  "examples": [],
  "unknown": [
+  {
+   "id": "2026000644-051.0000A",
+   "name": "시흥거모지구 A-10블록 공공분양주택(본청약)",
+   "duty": "UNKNOWN",
+   "priceCap": "CONFIRMED"
+  },
+  {
+   "id": "2026000644-059.0000A",
+   "name": "시흥거모지구 A-10블록 공공분양주택(본청약)",
+   "duty": "UNKNOWN",
+   "priceCap": "CONFIRMED"
+  },
+  {
+   "id": "2026000644-059.0000B",
+   "name": "시흥거모지구 A-10블록 공공분양주택(본청약)",
+   "duty": "UNKNOWN",
+   "priceCap": "CONFIRMED"
+  },
   {
    "id": "2026000621-059.0000A",
    "name": "의정부법조타운지구 S1블록 공공분양주택",
@@ -206,7 +224,7 @@
  ],
  "pageErrors": [],
  "_data": {
-  "listings": "9334fd934402",
-  "code": "f37177bc2cc1"
+  "listings": "f8a2e4c55266",
+  "code": "2336e2593aad"
  }
 }
