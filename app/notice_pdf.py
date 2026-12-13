@@ -284,6 +284,10 @@ _PAY_HEAD = re.compile(r"계약금\(?(?:계약시|계약 시)?(\d{1,2})%\)?(?:�
 # 계약금 칸의 '10%' 가 잔금 '30%' 뒤로 밀림. 잔금 뒤 두 % 중 뒤의 것이 계약금, 바로 뒤에 '1차(10%)' 같은 중도금 회차가 이어질 때만
 _PAY_HEAD_GARBLED = re.compile(r"계약금중도금\((\d{1,2})%\)잔금(\d{1,2})%(\d{1,2})%(?=차?\d차?\(\d{1,2}%\))")
 
+# LH 신혼희망타운 표 머리에서 중도금 % 가 융자금 칸 뒤 회차 칸에만 있는 꼴: '계약금 (10%) 중도금 잔금 융자금 (주택도시기금)1회차(10%) 2회차(10%)'
+# (2026820015 시흥 거모 아테라 '사전청약당첨자 외 당첨자(신규신청자)' 표, 2026-12-13 밤 자동 개선) — 중도금 = 회차 % 합, 잔금(융자금 포함) = 나머지. 금액 줄 대조는 그대로 거친다
+_PAY_HEAD_LOAN_ROUNDS = re.compile(r"계약금\((\d{1,2})%\)중도금잔금융자금\(주택도시기금\)((?:\d회차\(\d{1,2}%\)){2,})()()")
+
 
 class _PayHead:
     """분양대금 표 머리 하나 — 계약금 c · 중도금 합 mi · 잔금 b (%)"""
@@ -352,6 +356,7 @@ def pay_terms(text: str) -> tuple[dict | None, dict | None]:
     flat = re.sub(r"\s+", "", text)
     pos = _flat_pos(text)
     heads = sorted([_PayHead(m) for m in _PAY_HEAD.finditer(flat)] + [_PayHead(m, garbled=True) for m in _PAY_HEAD_GARBLED.finditer(flat)], key=lambda h: h.start())
+    heads = sorted(heads + [_PayHead(m) for m in _PAY_HEAD_LOAN_ROUNDS.finditer(flat)], key=lambda h: h.start())
     ok_ratios, first, fixed_all, whole_all, found = {}, None, [], 0, []
     for k, m in enumerate(heads):
         c, mi, b = m.c, m.mi, m.b
