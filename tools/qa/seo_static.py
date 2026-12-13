@@ -125,6 +125,14 @@ def run() -> dict:
             if slug in locs:
                 res["not_in_sitemap"].append(slug + " (noindex 인데 sitemap 에 있음)")
             continue
+        from tools import seo_pages as _sp
+        if _sp.feature("review_seo") and slug.startswith(("notice/", "analysis/")):   # 기능 review_seo: 공고·분석 페이지는 sitemap 에 없어야 한다
+            res["review_hidden"] = res.get("review_hidden", 0) + 1
+            if slug in locs:
+                res["not_in_sitemap"].append(slug + " (review_seo 인데 sitemap 에 있음)")
+            if slug.startswith("analysis/"):   # noindex 가 있었다면 위에서 이미 넘어갔다
+                res["not_in_sitemap"].append(slug + " (review_seo 인데 noindex 없음)")
+            continue
         if k == "analysis":   # 리포트는 그 공고 페이지와 같이 싣고 뺀다
             nslug = "notice/" + slug.split("/")[1] + "/"
             skip, skip_late = (skip | {slug}) if nslug in skip else skip, (skip_late | {slug}) if nslug in skip_late else skip_late

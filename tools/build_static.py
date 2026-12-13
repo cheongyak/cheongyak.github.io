@@ -370,10 +370,12 @@ def seo_main(pages: dict) -> None:
     """기능 seo_content 가 켜졌을 때의 전체 만들기: 기존 문서 페이지 + 법령 가이드 2쪽 + tools/seo_pages 의 새 페이지, sitemap 은 페이지마다 lastmod."""
     from tools import seo_pages
     out, guides = seo_pages.build_all()
-    for k, extra, more in (("guide/score/", seo_pages.SCORE_EXTRA, "score-calc"), ("guide/deposit/", seo_pages.DEPOSIT_EXTRA, "account-first-rank")):
+    # 관련 가이드 링크는 두 편씩 (2026-12-13: 이 두 글만 관련 글 링크가 한 편이었음)
+    for k, extra, more in (("guide/score/", seo_pages.SCORE_EXTRA, ("score-calc", "score-vs-lottery")), ("guide/deposit/", seo_pages.DEPOSIT_EXTRA, ("account-first-rank", "account-payment"))):
         if k in pages:
             t, d, b = pages[k]
-            pages[k] = (t, d, b + extra + (f'<p class="small">더 자세한 설명: {seo_pages.glink(more)}</p>' if seo_pages.glink(more) else ""))
+            ls = [seo_pages.glink(x) for x in more if seo_pages.glink(x)]
+            pages[k] = (t, d, b + extra + (f'<p class="small">더 자세한 설명: {" · ".join(ls)}</p>' if ls else ""))
     gidx = [(f"guide/{g['slug']}/", g["title"], g["desc"]) for g in guides] + [(k, t, d) for k, (t, d, _) in pages.items() if k.startswith("guide/")]
     if gidx:
         body = ("<h1>청약 가이드</h1>"
@@ -389,8 +391,9 @@ def seo_main(pages: dict) -> None:
         out_p.write_text(page(slug, t, d, body, "", crumbs), encoding="utf-8")
         lm[slug] = seo_pages.CONTENT_DATE if slug.startswith("guide") else TODAY
     urls = [("", TODAY, "daily", "1.0")] + [(s, lm[s], "weekly" if s.startswith("guide") else "monthly", "0.7" if s.startswith("guide") else "0.5") for s in pages]
+    review = seo_pages.feature("review_seo")   # 기능 review_seo: 자동 생성 공고·분석 페이지(/notice/*, /analysis/*)는 sitemap 에 싣지 않는다 (페이지·링크는 그대로)
     for s, m in out:
-        if s in seo_pages.SITEMAP_SKIP:
+        if s in seo_pages.SITEMAP_SKIP or (review and s.startswith(("notice/", "analysis/"))):
             continue
         pr = "0.8" if s.startswith("notice/") and s.count("/") == 2 else "0.6"
         urls.append((s, m, "daily" if s.startswith(("notice/", "rental/")) else "monthly", pr))

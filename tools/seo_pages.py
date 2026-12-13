@@ -32,7 +32,7 @@ KEEP_DAYS = 365   # 마감 공고 페이지 보관 (archive/past.json 의 1년 �
 SITEMAP_CLOSED_DAYS = 30   # 기능 sitemap_recent: 마감 공고는 마지막 일정(당첨자 발표·접수 마감) 뒤 이 날수까지만 sitemap 에
 NOINDEX = '<meta name="robots" content="noindex, follow">'   # 기능 rental_noindex
 SITEMAP_SKIP: set = set()   # build_all 이 채운다 — sitemap 에서 뺄 공고 페이지 경로
-CONTENT_DATE = "2026-11-05"   # 가이드·신뢰 페이지 글을 고친 날 (sitemap lastmod) — 글을 고치면 함께 바꾼다
+CONTENT_DATE = "2026-12-13"   # 가이드·신뢰 페이지 글을 고친 날 (sitemap lastmod) — 글을 고치면 함께 바꾼다
 MARK_A, MARK_B = "<!--seo:start-->", "<!--seo:end-->"
 
 APPLY_URL = "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo={0}&pblancNo={0}"
@@ -1693,6 +1693,9 @@ def build_all() -> list[tuple[str, str]]:
     ANALYSIS_IDS.update(nid for nid, r in recs.items() if analysis_ok(r, eng))
     for nid in sorted(ANALYSIS_IDS):
         t, d, b, h, c = analysis_page(nid, recs[nid], eng, min(upd, TODAY))
+        if feature("review_seo"):   # 기능 review_seo (2026-12-13 운영자: 광고 심사 동안 자동 생성 페이지를 검색 노출에서 뺌) — 페이지·링크는 그대로, 색인만 막는다
+            h += NOINDEX
+            SITEMAP_SKIP.add(f"analysis/{nid}/")
         out.append(write(f"analysis/{nid}/", t, d, b, h, c, min(upd, TODAY)))
         if f"notice/{nid}/" in SITEMAP_SKIP:   # 오래된 마감 공고는 공고 페이지와 같이 sitemap 에서 뺀다
             SITEMAP_SKIP.add(f"analysis/{nid}/")

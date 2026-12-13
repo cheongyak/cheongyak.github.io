@@ -39,7 +39,7 @@ def _setup(tmp_path, monkeypatch, recs, in_sitemap):
     urls = "".join(f"<url><loc>https://cheongyakpass.kr/notice/{n}/</loc><lastmod>2026-11-18</lastmod></url>" for n in in_sitemap)
     (tmp_path / "sitemap.xml").write_text(f"<urlset>{urls}</urlset>", encoding="utf-8")
     monkeypatch.setattr(seo_static, "DOCS", tmp_path)
-    monkeypatch.setattr(seo_pages, "feature", lambda k: True)
+    monkeypatch.setattr(seo_pages, "feature", lambda k: k != "review_seo")   # 2026-12-13: review_seo 가 켜지면 공고 페이지를 sitemap 에서 통째로 빼므로, 이 시험(sitemap_recent)은 그 기능이 꺼진 상태로 본다
     monkeypatch.setattr(seo_pages, "gather", lambda: (recs, {}))
 
 

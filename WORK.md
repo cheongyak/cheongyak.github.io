@@ -4,6 +4,18 @@
 2026-09-29 12:55 이전 항목은 규칙을 만들기 전 작업을 커밋 기록으로 정리한 것이라 백업 브랜치가 없어요.
 그 시점으로 되돌릴 때는 해당 커밋 번호로 `git revert` 를 써요.
 
+## 2026-12-13 10:27 · 광고 재심사용 검색 노출 조정 — sitemap 에서 공고·분석 페이지 빼기, 분석 페이지 noindex (`review_seo`)
+- 요청: 운영자 — 애드센스 4차 재심사를 위해 화면·링크는 그대로 두고 ① sitemap 에 가이드 32편·운영 페이지를 모두 싣고 /analysis/*·/notice/* 는 빼기 ② /analysis/* 에 noindex, follow ③ 가이드·스토리 내부 링크 확인. 광고 꺼짐("ads": false)·ads.txt 는 그대로
+- 확인한 것: 저장소의 sitemap 에는 가이드 32편(가이드 목록 포함 33줄)과 /, /guide/, /story/, /about/, /about/operator/, /about/sources/, /about/policy/, /terms/, /privacy/ 가 이미 모두 있었음(요청서의 '2편만 있음'은 지금 상태와 다름). 빠진 것 없음
+- 변경: 스위치 `review_seo`(켬) — ① tools/build_static.py: sitemap 에 notice/·analysis/ 로 시작하는 주소를 싣지 않음(공고 목록·지역·유형 목록 포함). 269 → 76개 주소(홈·가이드 33·운영 7·임대 35) ② tools/seo_pages.py: 분석 리포트 69쪽 head 에 `<meta name="robots" content="noindex, follow">` ③ 가이드 lastmod 날짜(CONTENT_DATE) 2026-11-05 → 2026-12-13 ④ 관련 가이드 링크가 한 편뿐이던 /guide/score/·/guide/deposit/ 에 한 편씩 더함 ⑤ tools/qa/seo_static.py: 스위치가 켜져 있으면 공고·분석 주소가 sitemap 에 있거나 분석 페이지에 noindex 가 없으면 실패
+- 그대로인 것: 화면·메뉴·공고 목록, /notice/·/analysis/ 페이지와 그 사이 링크(공고 페이지 → 분석 리포트 링크 69개 그대로), 공고 페이지의 색인 설정(noindex 아님 — 요청은 sitemap 제외만), 임대 페이지(rental_noindex 그대로, 임대 주소 35개는 sitemap 에 그대로), "ads": false, ads.txt
+- 내부 링크 확인: 가이드 32편 모두 깨진 링크 0, 다른 가이드로 가는 링크 2개 이상(고친 뒤). 홈(/)에 가이드 링크 13개·/story/ 링크 있음, /guide/ 목록에 32편 모두
+- 끄는 법: docs/config.json `review_seo` false → 다음 정적 페이지 갱신부터 공고·분석 페이지가 sitemap 에 다시 실리고 분석 페이지 noindex 가 빠짐
+- 파일: tools/build_static.py, tools/seo_pages.py, tools/qa/seo_static.py, docs/config.json, tests/test_review_seo_20261213.py, tests/test_seo_static_sitemap_stale_20261119.py, docs/sitemap.xml·docs/analysis/*·docs/guide/*·docs/about/index.html·tools/static_fragments.json(다시 만든 결과), FEATURES.md, HANDOFF.md, WORK.md
+- 확인: 로컬에서 정적 페이지를 다시 만들어 sitemap 76개(공고 0·분석 0·가이드 32·운영 9쪽 모두 있음), 분석 69쪽 모두 noindex, 정적 페이지 검사 통과(깨진 링크 0), pytest 702·judge_check 1070/1070·regress 오류 0. 올린 뒤 실제 사이트 sitemap.xml 과 분석 페이지 소스 확인
+- 기능: review_seo
+- 백업: backup/20261213-1027
+
 ## 2026-12-13 08:24 · 아침 자동 고치기 12-13 — 올린 것 없음
 - 요청: 아침 자동 고치기(예약 작업)
 - 변경: 코드 변경 없음(기록만). 예약 수집(05:30·06:50)이 07:18 까지 안 돌아(docs/daily-run.txt 12-12) 청약 수집 07:18 손 시작(07:49 성공). 임대 수집을 하나씩 손 실행: SH·GH·민간임대·지방 공사 성공, LH 임대는 두 번(07:49·07:56) 모두 '목록 ConnectTimeout'(공공데이터포털 연결 시간 초과)으로 실패 — LH 자료는 어제 20:28 값 그대로. 같은 시간대 청약 수집의 실거래가 조회도 연결 시간 초과(252건 지난 조회값 사용, 시세 없음 0건)
