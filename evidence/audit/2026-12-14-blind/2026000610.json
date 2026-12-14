@@ -1,0 +1,17 @@
+{"id": "2026000610", "name": "남한산성입구역 한신더휴 아르크엘", "fields": {
+"supply_class": {"value": "민영주택", "status": "stated", "quote": "본 주택은 수도권 투기과열지구 및 청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택으로", "note": "가로주택정비사업 일반분양분"},
+"supply_kind": {"value": "일반분양", "status": "stated", "quote": "총 236세대(조합원 95세대, 보류지 1세대 포함) 중 일반분양 140세대", "note": ""},
+"correction": {"value": null, "status": "not_stated", "quote": "", "note": "정정/변경공고 문구 없음"},
+"need_head": {"value": true, "status": "stated", "quote": "투기과열지구 및 청약과열지역에서 공급하는 경우 아래 조건을 만족해야 1순위 신청가능 - 세대주일 것", "note": "1순위만. 요약표 '세대주 요건 ... 1순위 필요, 2순위 -'. 2순위는 만19세 이상 누구나"},
+"price_cap": {"value": false, "status": "stated", "quote": "재당첨제한 전매제한 거주의무기간 분양가상한제 택지유형 10년 3년 (...) 없음 미적용 민간택지", "note": ""},
+"residence_duty": {"value": 0, "status": "stated", "quote": "거주의무기간 ... 없음", "note": "요약표"},
+"rewin_years": {"value": 10, "status": "stated", "quote": "재당첨제한 전매제한 ... 10년 3년", "note": "10년은 요약표에만 숫자로 있음. 본문은 '제54조에 따른 재당첨 제한을 적용받게 되며'로 기간 숫자 없음"},
+"resale": {"value": {"months": 36, "base": "최초 당첨자발표일(2026.12.31.)부터 소유권이전등기일까지, 3년 초과 시 3년"}, "status": "stated", "quote": "전매제한기간 소유권이전등기일까지(다만, 그 기간이 3년을 초과하는 경우 3년)", "note": "본 주택의 전매제한은 최초 당첨자발표일로부터 적용"},
+"account_months": {"value": 24, "status": "stated", "quote": "1순위 : 입주자저축에 가입하여 가입기간이 24개월이 경과하고 지역별·면적별 예치금액 이상 납입한 분", "note": "그 밖에 1순위: 2주택 이상 소유 세대 아님, 과거 5년 이내 당첨 세대 아님"},
+"deposit_count": {"value": null, "status": "not_stated", "quote": "", "note": "민영주택: 예치금 기준"},
+"residence": {"value": {"area": "경기도 성남시", "months": 24, "since": "2024-12-11", "others": ["경기도", "서울특별시", "인천광역시"], "equal": false}, "status": "stated", "quote": "해당 주택건설지역인 경기도 성남시 2년 이상 거주자가(2024.12.11. 이전부터 계속 거주) 우선합니다.", "note": "since는 거주 시작 기한(이 날 이전부터 계속 거주). 기타지역에 성남시 2년 미만 거주자 포함"},
+"score_ratio": {"value": [{"over_m2": 0, "upto_m2": 60, "score_pct": 40, "lottery_pct": 60}, {"over_m2": 60, "upto_m2": 85, "score_pct": 70, "lottery_pct": 30}, {"over_m2": 85, "upto_m2": null, "score_pct": 80, "lottery_pct": 20}], "status": "stated", "quote": "전용면적 60㎡ 이하 40% 60% / 전용면적 60㎡ 초과 85㎡ 이하 70% 30% / 전용면적 85㎡ 초과 80% 20%", "note": "주택형 15·59(60 이하), 75A·75B·84A·84B, 104(85 초과)"},
+"pay_ratio": {"value": {"contract_pct": 5, "mid_pct": 60, "balance_pct": 35}, "status": "stated", "quote": "분양가격 계약금(5%) 중도금(60%) 잔금(35%)", "note": "계약금 1차 1,000만원 + 2차(30일 이내)"},
+"mc_quota": {"value": [{"name": "성남시 2년 이상 거주자 및 경기도 거주자", "pct": 50}, {"name": "서울특별시, 인천광역시 거주자", "pct": 50}], "status": "stated", "quote": "①지역 : 성남시 2년 이상 계속 거주자 및 경기도 거주자 50% → 서울특별시 및 인천광역시 거주자 50%", "note": "주택형별 배정: 경기 8, 서울·인천 6 (합 14)"},
+"special_supply": {"value": {"types": {"기관추천": 12, "다자녀가구": 14, "신혼부부": 18, "노부모부양": 4, "생애최초": 8, "신생아": 12}, "special_total": 68, "general_total": 72, "total": 140}, "status": "stated", "quote": "일반분양 140세대 [특별공급 68세대(기관추천 12세대, 다자녀가구 14세대, 신혼부부 18세대, 노부모부양 4세대, 생애최초 8세대, 신생아 12세대) 포함]", "note": "공급표 일반공급 합계 72"}
+}}
