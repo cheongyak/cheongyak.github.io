@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-14 07:36",
+ "updated": "2026-12-14 18:40",
  "source": "LH 청약플러스 임대 공고 (공공데이터포털 한국토지주택공사 분양임대공고 조회)",
- "count": 20,
+ "count": 22,
  "notices": [
   {
    "id": "2015122300021145",
@@ -12,7 +12,7 @@
    "region": "서울특별시",
    "posted": "2026-11-30",
    "close": "2026-12-15",
-   "status": "공고중",
+   "status": "접수중",
    "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021145&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
    "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021145&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
    "schedule": [
@@ -1558,6 +1558,137 @@
     "SPL_INF_TP_CD": "061",
     "UPP_AIS_TP_CD": "06",
     "AIS_TP_CD": "08"
+   },
+   "read": {
+    "tools": [
+     "pypdf",
+     "pdfium",
+     "plumber"
+    ],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "2015122300021175",
+   "name": "전주평화1 영구임대주택 입주자격완화 예비입주자 모집 공고",
+   "type": "영구임대",
+   "type_code": "09",
+   "judge_type": true,
+   "region": "전북특별자치도",
+   "posted": "2026-12-14",
+   "close": "2026-12-22",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021175&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+   "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021175&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+   "schedule": [
+    {
+     "complex": null,
+     "apply_start": "2026-12-22",
+     "apply_end": "2026-12-22",
+     "apply_time": "2026.12.22 10:00 ~ 2026.12.22 16:10",
+     "docs_target": null,
+     "docs_start": "2026-12-23",
+     "docs_end": "2026-12-24",
+     "winner": "2027-03-17",
+     "contract_start": null,
+     "contract_end": null
+    }
+   ],
+   "complexes": [
+    {
+     "name": "전주평화주공1단지",
+     "address": "전북특별자치도 전주시 완산구 덕적골2길 25(평화동1가,주공아파트)",
+     "households": 1650,
+     "area": "26.37~40.32",
+     "move_in": "1991.10",
+     "heating": "중앙가스난방"
+    }
+   ],
+   "units": [
+    {
+     "complex": "전주평화주공1단지",
+     "type": "39.8800",
+     "area": 26.37,
+     "supply_area": 39.85,
+     "households": 1470,
+     "now_households": 450,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    }
+   ],
+   "files": [
+    {
+     "kind": "공고문(hwp)",
+     "name": "붙임1전주평화1영구임대주택입주자격2차완화예비입주자모집공고문(2026.12.14.).hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69847082"
+    },
+    {
+     "kind": "공고문(PDF)",
+     "name": "붙임1전주평화1영구임대주택입주자격2차완화예비입주자모집공고문(2026.12.14.).pdf",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69847087"
+    }
+   ],
+   "etc": "<예비입주자 선정 세부 절차>\n1. 신청 및 접수: 전북특별자치도 전주시 완산구 장승배기로 256  (평화1동주민센터, 2층 대회의실) \n2. 예비입주자 당첨자발표: 2027년 3월 17일(수) 14:00 (LH 청약플러스, 주택관리공단 홈페이지)\n3. 예비입주자 계약체결: 추후 전주평화1단지 관리사무소에서 예비입주자 순번에 따라 개별 통보",
+   "office": {
+    "place": "전북특별자치도 전주시 완산구 덕적골2길 25(평화동1가,주공아파트) 평화1단지 관리소",
+    "tel": "063-285-6946"
+   },
+   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69847087",
+   "notice_text": 55858,
+   "rents": [
+    {
+     "complex": null,
+     "type": "26.37",
+     "group": "가군",
+     "deposit": 2655000,
+     "rent": 52790
+    },
+    {
+     "complex": null,
+     "type": "26.37",
+     "group": "나군",
+     "deposit": 4519000,
+     "rent": 83910
+    }
+   ],
+   "terms": {
+    "relaxed": true,
+    "homeless_relaxed": false,
+    "homeless_max1": false,
+    "income_basis": "도시근로자 월평균소득",
+    "groups": [
+     {
+      "key": "일반",
+      "name": "일반",
+      "homeless": "household",
+      "income_pct": "excluded",
+      "asset_manwon": "excluded",
+      "car_manwon": 4542,
+      "age_min": null,
+      "age_max": null
+     }
+    ],
+    "quotes": {
+     "일반": {
+      "income": "소득·총자산 배제)하는 모집으로 입주자격 해당자만 신청접수 가능합니다. (3. 신청자격 확인) 구분 입주자격 완화 내용 주택요건 무주택 세대구성원 소득요건 소득요건 배제 총자산 요건 총자산 요건 배제 (단, 자동차가액 4,542만원 이하 요건 적용) ▪ 소득 및 총자산 완화모집으",
+      "asset": "입주자격 완화 내용 주택요건 무주택 세대구성원 소득요건 소득요건 배제 총자산 요건 총자산 요건 배제 (단, 자동차가액 4,542만원 이하 요건 적용) ▪ 소득 및 총자산 완화모집으로 입주한 경우 1회차 한하여 재계약이 가능하나 2회차부터는 소",
+      "car": "이 보유하고 있는 개별 자동차가액 (4,542)만원 이하 * 총자산 기준과"
+     }
+    },
+    "income_table_100": null,
+    "local": {
+     "name": "전주시",
+     "sido": "전북",
+     "sigun": "전주시",
+     "quote": "신청자격 입주자 모집공고일(2026.12.14.) 현재 전주시에 거주하는 성년자인 무주택세대구성원"
+    }
+   },
+   "api": {
+    "CCR_CNNT_SYS_DS_CD": "03",
+    "SPL_INF_TP_CD": "062",
+    "UPP_AIS_TP_CD": "06",
+    "AIS_TP_CD": "09"
    },
    "read": {
     "tools": [
@@ -4098,6 +4229,141 @@
      "sido": "전남",
      "sigun": "나주시",
      "quote": "신청자격 입주자 모집공고일(2026.11.30.) 현재 전남광주통합특별시 나주시에 거주하는 성년자인 무주택세대구성원"
+    }
+   },
+   "api": {
+    "CCR_CNNT_SYS_DS_CD": "03",
+    "SPL_INF_TP_CD": "062",
+    "UPP_AIS_TP_CD": "06",
+    "AIS_TP_CD": "09"
+   },
+   "read": {
+    "tools": [
+     "pypdf",
+     "pdfium",
+     "plumber"
+    ],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "2015122300021209",
+   "name": "괴산증평3 영구임대주택 예비입주자 모집 공고[2026.12.14]",
+   "type": "영구임대",
+   "type_code": "09",
+   "judge_type": true,
+   "region": "충청북도",
+   "posted": "2026-12-14",
+   "close": "2027-01-28",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021209&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+   "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021209&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+   "schedule": [
+    {
+     "complex": null,
+     "apply_start": "2026-12-28",
+     "apply_end": "2027-01-28",
+     "apply_time": "~",
+     "docs_target": null,
+     "docs_start": null,
+     "docs_end": null,
+     "winner": "2027-05-26",
+     "contract_start": null,
+     "contract_end": null
+    }
+   ],
+   "complexes": [
+    {
+     "name": "괴산증평3",
+     "address": "충청북도 증평군 증평읍 창신로 85(증평주공3단지아파트)",
+     "households": 358,
+     "area": "26.37~26.37",
+     "move_in": "1995.10",
+     "heating": "중앙가스난방"
+    }
+   ],
+   "units": [
+    {
+     "complex": "괴산증평3",
+     "type": "36.4000",
+     "area": 26.37,
+     "supply_area": 36.4,
+     "households": 358,
+     "now_households": 118,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    }
+   ],
+   "files": [
+    {
+     "kind": "공고문(hwp)",
+     "name": "261214_영구임대예비입주자표준모집공고문(괴산증평3).hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69910267"
+    },
+    {
+     "kind": "공고문(PDF)",
+     "name": "261214_영구임대예비입주자표준모집공고문(괴산증평3).pdf",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69910268"
+    }
+   ],
+   "etc": "* 공고문 미숙지에 따른 당첨 취소 또는 접수 거절 책임은 고객님께 있습니다.  \n   따라서 접수 전에 공고문을 다운로드 받아 필히 읽어보시기를 바랍니다.\n\n* ‘19.9.27일 이후 입주자모집 공고에 신청 시 동일유형 예비입주자 중복선정이 되지 않으며, 장기임대주택(국민임대, 영구임대, 행복주택) 입주 시 모든 장기임대주택(국민임대, 영구임대, 행복주택) 입주대기자 명부에서 제외 처리되오니 신청 시 유의하시기 바랍니다.\n   세부 사항은 공고문의 [공고문 숙지사항] 및 [당첨 발표 및 계약안내] 내용을 참조하시기 바랍니다.",
+   "office": {
+    "place": "충청북도 증평군 증평읍 창신로 85(증평주공3단지아파트) 주거행복지원센터",
+    "tel": "1600-1004"
+   },
+   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69910268",
+   "notice_text": 47730,
+   "rents": [
+    {
+     "complex": null,
+     "type": "36.40",
+     "group": "가군",
+     "deposit": 2520000,
+     "rent": 50160
+    },
+    {
+     "complex": null,
+     "type": "36.40",
+     "group": "나군",
+     "deposit": 8580000,
+     "rent": 129470
+    }
+   ],
+   "terms": {
+    "relaxed": false,
+    "homeless_relaxed": false,
+    "homeless_max1": false,
+    "income_basis": "도시근로자 월평균소득",
+    "groups": [
+     {
+      "key": "일반",
+      "name": "일반",
+      "homeless": "household",
+      "income_pct": {
+       "1": 70,
+       "2": 60,
+       "3+": 50
+      },
+      "asset_manwon": 24500,
+      "car_manwon": 4542,
+      "age_min": null,
+      "age_max": null
+     }
+    ],
+    "quotes": {
+     "일반": {
+      "income": "지시설퇴소자) - 월평균 소득 50%이하 : 차목(일반입주자) 2. 월평균 소득기준 우대비율 적용대상(적용비율 가산항목 적용대상) - 가구원수별 가산비율 : 1인 가구 20%p, 2인 가구 10%p - 출생자녀별 가산비율 : 1명 10%p, 2명 이상 20%p ※",
+      "asset": "위 장애인) 2. 총자산 기준 세대구성원 전원이 보유하고 있는 총 자산(부동산, 자동차, 금융자산(부채반영), 일반자산) 가액 합산 기준 ( 24,500 )만원 이하 3. 자동차 기준",
+      "car": "이 보유하고 있는 개별 자동차가액 ( 4,542 )만원 이하 * 총자산 기준과"
+     }
+    },
+    "income_table_100": null,
+    "local": {
+     "name": "증평군",
+     "sido": "충북",
+     "sigun": "증평군",
+     "quote": "신청자격 입주자 모집공고일(2026.12.14.) 현재 증평군에 거주하는 성년자인 무주택세대구성원"
     }
    },
    "api": {
