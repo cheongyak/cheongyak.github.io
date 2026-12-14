@@ -303,6 +303,10 @@ def _pay_heads_nomid(flat: str) -> list:
             out.append(_PayHead(m, nomid=sum(rounds)))
     return out
 
+# LH 신혼희망타운 표 머리에서 중도금 % 가 융자금 칸 뒤 회차 칸에만 있는 꼴: '계약금 (10%) 중도금 잔금 융자금 (주택도시기금)1회차(10%) 2회차(10%)'
+# (2026820015 시흥 거모 아테라 '사전청약당첨자 외 당첨자(신규신청자)' 표, 2026-12-13 밤 자동 개선) — 중도금 = 회차 % 합, 잔금(융자금 포함) = 나머지. 금액 줄 대조는 그대로 거친다
+_PAY_HEAD_LOAN_ROUNDS = re.compile(r"계약금\((\d{1,2})%\)중도금잔금융자금\(주택도시기금\)((?:\d회차\(\d{1,2}%\)){2,})()()")
+
 
 class _PayHead:
     """분양대금 표 머리 하나 — 계약금 c · 중도금 합 mi · 잔금 b (%)"""
@@ -373,6 +377,7 @@ def pay_terms(text: str) -> tuple[dict | None, dict | None]:
     flat = re.sub(r"\s+", "", text)
     pos = _flat_pos(text)
     heads = sorted([_PayHead(m) for m in _PAY_HEAD.finditer(flat)] + [_PayHead(m, garbled=True) for m in _PAY_HEAD_GARBLED.finditer(flat)] + _pay_heads_nomid(flat), key=lambda h: h.start())
+    heads = sorted(heads + [_PayHead(m) for m in _PAY_HEAD_LOAN_ROUNDS.finditer(flat)], key=lambda h: h.start())
     ok_ratios, first, fixed_all, whole_all, found = {}, None, [], 0, []
     for k, m in enumerate(heads):
         c, mi, b = m.c, m.mi, m.b
@@ -383,7 +388,9 @@ def pay_terms(text: str) -> tuple[dict | None, dict | None]:
             continue
         # 옵션·확장 표는 집값 크기(5천만 원 이상) 금액 줄이 없어 아래 표 줄 대조에서 걸러진다 — 여기서는 설치위치·제조사(가전·가구 표)·사전청약 당첨자 전용 표만 뺀다.
         # 제목 낱말(발코니확장·옵션)로는 거르지 않는다: 본 표 제목 '공급금액(발코니확장금액 별도)'(2026000437)·열 '발코니확장비용'(2026000041)도 그 낱말을 쓴다
-        if re.search(r"설치위치|제조사", pre[-70:]) or re.search(r"사전청약당첨자대상", pre[-80:]) and not re.search(r"사전청약당첨자외", pre):
+        # 사전청약 당첨자 표 제목은 '사전청약당첨자 대상 분양가격'(2026000409) 말고도 '▪ 사전청약당첨자 분양가격 및 납부조건'(2026820015 시흥 거모 아테라 신혼희망타운)·
+        # '■ 사전청약당첨자 주택가격 납부조건'(2026820013) 처럼 '대상' 없이 쓴다 — 이 표(계약금 5%)를 새로 신청하는 사람의 표(계약금 10%)로 읽던 것 (2026-12-13 밤 자동 개선)
+        if re.search(r"설치위치|제조사", pre[-70:]) or re.search(r"사전청약당첨자(?:대상|(?:분양|주택)가격)", pre[-80:]) and not re.search(r"사전청약당첨자외", pre):
             continue
         # 그 표의 금액 줄: 원문(t)에서 머리 위치부터 다음 머리 전까지(최대 3,000자)
         s0 = pos[m.start()] if m.start() < len(pos) else len(text)   # pos 는 공백 뺀 글 → 원문(text) 위치
