@@ -283,13 +283,34 @@ _PAY_HEAD = re.compile(r"계약금\(?(?:계약시|계약 시)?(\d{1,2})%\)?(?:�
 # PDF 글이 머리 칸 순서를 섞어 낸 꼴: '계약금 중도금(60%) 잔금 30% 10% 1차(10%) …'(2026000528 광교 자연앤 센트레빌, 2026-10-31) —
 # 계약금 칸의 '10%' 가 잔금 '30%' 뒤로 밀림. 잔금 뒤 두 % 중 뒤의 것이 계약금, 바로 뒤에 '1차(10%)' 같은 중도금 회차가 이어질 때만
 _PAY_HEAD_GARBLED = re.compile(r"계약금중도금\((\d{1,2})%\)잔금(\d{1,2})%(\d{1,2})%(?=차?\d차?\(\d{1,2}%\))")
+# 중도금 칸에 % 가 없고 바로 아래 회차 칸에만 % 가 있는 꼴: '계약금 (5%) 중도금 잔금(35%) / 대지비 건축비 계 1회 2회 1차(10%) 2차(10%) … 6차(10%)'
+# (2026000495·2026910316 연산 센텀 월드메르디앙, 2026-12-11 밤 자동 개선) — 중도금 = 100 − 계약금 − 잔금 이 머리 뒤 회차 칸 % 합과 같을 때만
+_PAY_HEAD_NOMID = re.compile(r"계약금\((\d{1,2})%\)중도금잔금\((\d{1,3})%\)")
+_PAY_MID_ROUNDS = re.compile(r"(\d)차\((\d{1,2})%\)")
+
+
+def _pay_heads_nomid(flat: str) -> list:
+    out = []
+    for m in _PAY_HEAD_NOMID.finditer(flat):
+        c, b = int(m.group(1)), int(m.group(2))
+        after = flat[m.end(): m.end() + 160]
+        rounds = []
+        for r in _PAY_MID_ROUNDS.finditer(after):
+            if int(r.group(1)) != len(rounds) + 1:   # 1차부터 차례대로 이어지는 회차만
+                break
+            rounds.append(int(r.group(2)))
+        if rounds and sum(rounds) == 100 - c - b:
+            out.append(_PayHead(m, nomid=sum(rounds)))
+    return out
 
 
 class _PayHead:
     """분양대금 표 머리 하나 — 계약금 c · 중도금 합 mi · 잔금 b (%)"""
-    def __init__(self, m, garbled: bool = False):
+    def __init__(self, m, garbled: bool = False, nomid: int = None):
         self.m = m
-        if garbled:
+        if nomid is not None:
+            self.c, self.mi, self.b = int(m.group(1)), nomid, int(m.group(2))
+        elif garbled:
             self.mi, b, self.c = int(m.group(1)), int(m.group(2)), int(m.group(3))
             self.b = b
         else:
@@ -351,7 +372,7 @@ def pay_terms(text: str) -> tuple[dict | None, dict | None]:
     - 받은 표들의 비율이 둘 이상이면(주택형마다 다름 등) 읽지 않음"""
     flat = re.sub(r"\s+", "", text)
     pos = _flat_pos(text)
-    heads = sorted([_PayHead(m) for m in _PAY_HEAD.finditer(flat)] + [_PayHead(m, garbled=True) for m in _PAY_HEAD_GARBLED.finditer(flat)], key=lambda h: h.start())
+    heads = sorted([_PayHead(m) for m in _PAY_HEAD.finditer(flat)] + [_PayHead(m, garbled=True) for m in _PAY_HEAD_GARBLED.finditer(flat)] + _pay_heads_nomid(flat), key=lambda h: h.start())
     ok_ratios, first, fixed_all, whole_all, found = {}, None, [], 0, []
     for k, m in enumerate(heads):
         c, mi, b = m.c, m.mi, m.b
