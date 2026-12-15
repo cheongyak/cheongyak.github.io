@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-14 18:43",
+ "updated": "2026-12-16 00:48",
  "source": "LH 청약플러스 주거복지(매입임대·든든전세)·신혼희망타운 행복주택 공고 (공공데이터포털 한국토지주택공사 분양임대공고 조회)",
- "count": 9,
+ "count": 15,
  "notices": [
   {
    "id": "2015122300021156",
@@ -1958,6 +1958,641 @@
    "house_list": {
     "name": "대전충남_3차_청년매입임대_주택목록.xlsx",
     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69858994"
+   }
+  },
+  {
+   "id": "2015122300021213",
+   "name": "장애인 자립특화형 주택 여기가 입주자 모집공고(경기도 김포시)",
+   "type": "매입임대",
+   "type_code": "26",
+   "judge_type": false,
+   "region": "전국",
+   "posted": "2026-12-15",
+   "close": "2026-12-28",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021213&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021213&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "schedule": [
+    {
+     "complex": null,
+     "apply_start": "2026-12-23",
+     "apply_end": "2026-12-28",
+     "apply_time": "~",
+     "docs_target": null,
+     "docs_start": null,
+     "docs_end": null,
+     "winner": null,
+     "contract_start": null,
+     "contract_end": null
+    }
+   ],
+   "complexes": [],
+   "units": [],
+   "files": [
+    {
+     "kind": "공고문(hwp)",
+     "name": "여기가_입주자모집공고문_6차_프리웰.hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69926739"
+    },
+    {
+     "kind": "공고문(PDF)",
+     "name": "여기가_입주자모집공고문_6차_프리웰.pdf",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69926742"
+    },
+    {
+     "kind": "공고문(hwp)",
+     "name": "여기가_입주자모집공고문_QA_프리웰.hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69926743"
+    },
+    {
+     "kind": "공고문(PDF)",
+     "name": "여기가_입주자모집공고문_QA_프리웰.pdf",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69926744"
+    }
+   ],
+   "etc": null,
+   "office": {
+    "place": null,
+    "tel": "02-2648-2252"
+   },
+   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69926742",
+   "notice_text": 69204,
+   "rents": [],
+   "terms": null,
+   "api": {
+    "CCR_CNNT_SYS_DS_CD": "03",
+    "SPL_INF_TP_CD": "135",
+    "UPP_AIS_TP_CD": "13",
+    "AIS_TP_CD": "26"
+   },
+   "type_api": "매입임대",
+   "upper": "주거복지",
+   "welfare": true
+  },
+  {
+   "id": "2015122300021200",
+   "name": "광주선운2 신혼희망타운 A-1블록 행복주택(주거약자용) 입주자격완화 예비입주자 모집",
+   "type": "행복주택(신혼희망)",
+   "type_code": "42",
+   "judge_type": false,
+   "region": "전남광주통합특별시",
+   "posted": "2026-12-15",
+   "close": "2026-12-29",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021200&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
+   "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021200&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
+   "schedule": [
+    {
+     "complex": null,
+     "apply_start": "2026-12-28",
+     "apply_end": "2026-12-29",
+     "apply_time": "2026.12.28 10:00 ~ 2026.12.29 16:10",
+     "docs_target": "2027-01-13",
+     "docs_start": "2027-01-14",
+     "docs_end": "2027-01-18",
+     "winner": "2027-04-30",
+     "contract_start": null,
+     "contract_end": null
+    }
+   ],
+   "complexes": [
+    {
+     "name": "광주선운2 신혼희망타운 행복주택 A-1",
+     "address": "전남광주통합특별시 광산구 선암1로 43(운수동)",
+     "households": 336,
+     "area": "55.57~55.97",
+     "move_in": "2025.04",
+     "heating": "개별난방"
+    }
+   ],
+   "units": [
+    {
+     "complex": "광주선운2 신혼희망타운 행복주택 A-1",
+     "type": "A-1(주거약자)",
+     "area": 55.83,
+     "supply_area": 79.7328,
+     "households": 8,
+     "now_households": 10,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    }
+   ],
+   "files": [
+    {
+     "kind": "공고문(hwp)",
+     "name": "광주선운2A-1BL신혼희망타운행복주택(주거약자용)입주자격완화예비입주자모집공고문('26.12.15.).hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69931262"
+    },
+    {
+     "kind": "공고문(PDF)",
+     "name": "광주선운2A-1BL신혼희망타운행복주택(주거약자용)입주자격완화예비입주자모집공고문('26.12.15.).pdf",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69931360"
+    }
+   ],
+   "etc": "* 이 주택은 [신혼희망타운-주거약자]대상으로 신혼부부·한부모가족 요건과 주거약자의 요건을 모두 갖춘 자만 신청 가능합니다.\n* 이 주택의 예비입주자 모집공고일은 2026. 12. 15.(화)이며, 이는 입주자격과 예비입주자 선정과정에서 경쟁이 있을 때 적용하는 순위 및 배점의 판단 기준일이 됩니다.\n* 본 모집공고문의 모집대상 주택에 대하여 1세대 1주택 신청을 원칙으로 하며, 중복 신청하는 경우 전부 무효처리 합니다.\n* 기타 자세한 사항은 반드시 공고문을 확인하시기 바라며, 청약자격 미숙지, 착오 신청 등에 대해서는 청약자 본인에게 책임이 있으니 불이익을 당하는 일이 없도록 유의하여 주시기 바랍니다.\n* 일정 및 절차 등이 달라질 수 있으며, 변경이 있을 경우 LH 청약플러스의 공지사항을 통해 알려드릴 예정입니다.",
+   "office": {
+    "place": "전남광주통합특별시 광산구 무진대로 246-7(우산동,광주우산 LH 1단지) 우산행복주주택 상가 3층 LH광주광산권주거복지지사 주택계약실",
+    "tel": "1600-1004"
+   },
+   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69931360",
+   "notice_text": 183786,
+   "rents": [
+    {
+     "complex": null,
+     "type": "55A-1",
+     "group": "신혼부부·한부모",
+     "deposit": 67400000,
+     "rent": 342610
+    }
+   ],
+   "terms": null,
+   "api": {
+    "CCR_CNNT_SYS_DS_CD": "03",
+    "SPL_INF_TP_CD": "063",
+    "UPP_AIS_TP_CD": "39",
+    "AIS_TP_CD": "42"
+   },
+   "type_api": "행복주택(신혼희망)",
+   "upper": "공공분양(신혼희망)",
+   "welfare": true
+  },
+  {
+   "id": "2015122300021220",
+   "name": "양산시 사송A1 및 사송A2 예비입주자 모집공고(2026.12.15.공고)",
+   "type": "행복주택(신혼희망)",
+   "type_code": "42",
+   "judge_type": false,
+   "region": "경상남도",
+   "posted": "2026-12-15",
+   "close": "2026-12-29",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021220&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
+   "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021220&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
+   "schedule": [
+    {
+     "complex": "양산사송 A-2블록(신혼희망타운,행복주택)",
+     "apply_start": "2026-12-28",
+     "apply_end": "2026-12-29",
+     "apply_time": "2026.12.28 10:00 ~ 2026.12.29 16:10",
+     "docs_target": "2027-01-04",
+     "docs_start": "2027-01-05",
+     "docs_end": "2027-01-08",
+     "winner": "2027-04-15",
+     "contract_start": null,
+     "contract_end": null
+    },
+    {
+     "complex": "양산 사송A-1BL(트루엘)",
+     "apply_start": "2026-12-28",
+     "apply_end": "2026-12-29",
+     "apply_time": "2026.12.28 10:00 ~ 2026.12.29 16:10",
+     "docs_target": "2027-01-04",
+     "docs_start": "2027-01-05",
+     "docs_end": "2027-01-08",
+     "winner": "2027-04-15",
+     "contract_start": null,
+     "contract_end": null
+    }
+   ],
+   "complexes": [
+    {
+     "name": "양산 사송A-1BL(트루엘)",
+     "address": "경상남도 양산시 동면 내송큰들로 84",
+     "households": 396,
+     "area": "55.81~55.96",
+     "move_in": "2022.10",
+     "heating": "지역난방"
+    },
+    {
+     "name": "양산사송 A-2블록(신혼희망타운,행복주택)",
+     "address": "경상남도 양산시 동면 외송로 49(사송 에비뉴원)",
+     "households": 159,
+     "area": "55.91~55.96",
+     "move_in": "2023.12",
+     "heating": "지역난방"
+    }
+   ],
+   "units": [
+    {
+     "complex": "양산 사송A-1BL(트루엘)",
+     "type": "55A 신혼부부(주거약자)",
+     "area": 55.81,
+     "supply_area": 77.3839,
+     "households": 12,
+     "now_households": 5,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "양산 사송A-1BL(트루엘)",
+     "type": "55B 신혼부부",
+     "area": 55.96,
+     "supply_area": 77.5919,
+     "households": 166,
+     "now_households": 30,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "양산 사송A-1BL(트루엘)",
+     "type": "55B 신혼부부(주거약자)",
+     "area": 55.96,
+     "supply_area": 77.5919,
+     "households": 8,
+     "now_households": 5,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "양산사송 A-2블록(신혼희망타운,행복주택)",
+     "type": "55A 신혼부부(주거약자)",
+     "area": 55.92,
+     "supply_area": 77.5508,
+     "households": 5,
+     "now_households": 10,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "양산사송 A-2블록(신혼희망타운,행복주택)",
+     "type": "55B 신혼부부",
+     "area": 55.91,
+     "supply_area": 77.537,
+     "households": 55,
+     "now_households": 5,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "양산사송 A-2블록(신혼희망타운,행복주택)",
+     "type": "55B 신혼부부(주거약자)",
+     "area": 55.96,
+     "supply_area": 77.6063,
+     "households": 3,
+     "now_households": 10,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    }
+   ],
+   "files": [
+    {
+     "kind": "공고문(hwp)",
+     "name": "(2026.12.15)양산사송A-1BL및A-2BL예비입주자모집공고문.hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69952704"
+    },
+    {
+     "kind": "공고문(PDF)",
+     "name": "(2026.12.15)양산사송A-1BL및A-2BL예비입주자모집공고문.pdf",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69952705"
+    },
+    {
+     "kind": "카탈로그",
+     "name": "(게시용)사송A-1BL행복주택팸플릿.pdf",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69947740"
+    },
+    {
+     "kind": "카탈로그",
+     "name": "(게시용)사송A-2블록행복주택팸플릿.pdf",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69947747"
+    }
+   ],
+   "etc": null,
+   "office": {
+    "place": "경상남도 양산시 물금읍 청운로 358 국민연금공단 양산지사 6층(양산권주거복지지사)",
+    "tel": "1600-1004"
+   },
+   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69952705",
+   "notice_text": 118346,
+   "rents": [
+    {
+     "complex": null,
+     "type": "55A-1",
+     "group": null,
+     "deposit": 60400000,
+     "rent": 305020
+    },
+    {
+     "complex": null,
+     "type": "55AH",
+     "group": null,
+     "deposit": 59200000,
+     "rent": 298960
+    }
+   ],
+   "terms": null,
+   "api": {
+    "CCR_CNNT_SYS_DS_CD": "03",
+    "SPL_INF_TP_CD": "063",
+    "UPP_AIS_TP_CD": "39",
+    "AIS_TP_CD": "42"
+   },
+   "type_api": "행복주택(신혼희망)",
+   "upper": "공공분양(신혼희망)",
+   "welfare": true
+  },
+  {
+   "id": "2015122300021202",
+   "name": "[충북지역본부]신혼·신생아 매입임대주택Ⅰ 예비입주자 모집공고(261215)",
+   "type": "매입임대",
+   "type_code": "26",
+   "judge_type": false,
+   "region": "충청북도",
+   "posted": "2026-12-15",
+   "close": "2026-12-30",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021202&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021202&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "schedule": [
+    {
+     "complex": null,
+     "apply_start": "2026-12-28",
+     "apply_end": "2026-12-30",
+     "apply_time": "~",
+     "docs_target": "2026-12-31",
+     "docs_start": "2027-01-04",
+     "docs_end": "2027-01-06",
+     "winner": "2027-03-25",
+     "contract_start": null,
+     "contract_end": null
+    }
+   ],
+   "complexes": [],
+   "units": [
+    {
+     "complex": null,
+     "type": null,
+     "area": null,
+     "supply_area": null,
+     "households": null,
+     "now_households": null,
+     "deposit": null,
+     "rent": null,
+     "money_note": null
+    },
+    {
+     "complex": null,
+     "type": null,
+     "area": null,
+     "supply_area": null,
+     "households": null,
+     "now_households": null,
+     "deposit": null,
+     "rent": null,
+     "money_note": null
+    },
+    {
+     "complex": null,
+     "type": null,
+     "area": null,
+     "supply_area": null,
+     "households": null,
+     "now_households": null,
+     "deposit": null,
+     "rent": null,
+     "money_note": null
+    },
+    {
+     "complex": null,
+     "type": null,
+     "area": null,
+     "supply_area": null,
+     "households": null,
+     "now_households": null,
+     "deposit": null,
+     "rent": null,
+     "money_note": null
+    },
+    {
+     "complex": null,
+     "type": null,
+     "area": null,
+     "supply_area": null,
+     "households": null,
+     "now_households": null,
+     "deposit": null,
+     "rent": null,
+     "money_note": null
+    }
+   ],
+   "files": [
+    {
+     "kind": "기타 첨부파일",
+     "name": "03_신혼？신생아매입임대Ⅰ_QnA.hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69930432"
+    },
+    {
+     "kind": "기타 첨부파일",
+     "name": "261215공고_신혼신생아매입임대주택Ⅰ공급대상주택목록(충북).xlsx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69930443"
+    },
+    {
+     "kind": "공고문(hwp)",
+     "name": "[충북지역본부]신혼.신생아매입임대주택Ⅰ예비입주자모집공고문_MyMy서비스_261215.hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69899843"
+    },
+    {
+     "kind": "공고문(PDF)",
+     "name": "[충북지역본부]신혼.신생아매입임대주택Ⅰ예비입주자모집공고문_MyMy서비스_261215.pdf",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69899846"
+    }
+   ],
+   "etc": null,
+   "office": {
+    "place": null,
+    "tel": null
+   },
+   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69899846",
+   "notice_text": 101463,
+   "rents": [],
+   "terms": null,
+   "api": {
+    "CCR_CNNT_SYS_DS_CD": "03",
+    "SPL_INF_TP_CD": "132",
+    "UPP_AIS_TP_CD": "13",
+    "AIS_TP_CD": "26"
+   },
+   "type_api": "매입임대",
+   "upper": "주거복지",
+   "welfare": true,
+   "house_list": {
+    "name": "261215공고_신혼신생아매입임대주택Ⅰ공급대상주택목록(충북).xlsx",
+    "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69930443"
+   }
+  },
+  {
+   "id": "2015122300021204",
+   "name": "[충북지역본부]신혼·신생아 매입임대주택Ⅱ(전세형) 예비입주자 모집공고(261215)",
+   "type": "매입임대",
+   "type_code": "26",
+   "judge_type": false,
+   "region": "충청북도",
+   "posted": "2026-12-15",
+   "close": "2026-12-30",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021204&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021204&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "schedule": [
+    {
+     "complex": null,
+     "apply_start": "2026-12-28",
+     "apply_end": "2026-12-30",
+     "apply_time": "~",
+     "docs_target": "2026-12-31",
+     "docs_start": "2027-01-04",
+     "docs_end": "2027-01-06",
+     "winner": "2027-03-25",
+     "contract_start": null,
+     "contract_end": null
+    }
+   ],
+   "complexes": [],
+   "units": [
+    {
+     "complex": null,
+     "type": null,
+     "area": null,
+     "supply_area": null,
+     "households": null,
+     "now_households": null,
+     "deposit": null,
+     "rent": null,
+     "money_note": null
+    },
+    {
+     "complex": null,
+     "type": null,
+     "area": null,
+     "supply_area": null,
+     "households": null,
+     "now_households": null,
+     "deposit": null,
+     "rent": null,
+     "money_note": null
+    }
+   ],
+   "files": [
+    {
+     "kind": "기타 첨부파일",
+     "name": "04_신혼？신생아매입임대Ⅱ(전세형)_QnA.hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69930684"
+    },
+    {
+     "kind": "기타 첨부파일",
+     "name": "261215공고_신혼.신생아매입임대주택Ⅱ(전세형)공급대상주택목록(충북).xlsx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69930709"
+    },
+    {
+     "kind": "공고문(hwp)",
+     "name": "[충북지역본부]신혼.신생아매입임대주택Ⅱ(전세형)예비입주자모집공고문_MyMy서비스_261215.hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69902400"
+    },
+    {
+     "kind": "공고문(PDF)",
+     "name": "[충북지역본부]신혼.신생아매입임대주택Ⅱ(전세형)예비입주자모집공고문_MyMy서비스_261215.pdf",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69902402"
+    }
+   ],
+   "etc": null,
+   "office": {
+    "place": null,
+    "tel": null
+   },
+   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69902402",
+   "notice_text": 99907,
+   "rents": [],
+   "terms": null,
+   "api": {
+    "CCR_CNNT_SYS_DS_CD": "03",
+    "SPL_INF_TP_CD": "132",
+    "UPP_AIS_TP_CD": "13",
+    "AIS_TP_CD": "26"
+   },
+   "type_api": "매입임대",
+   "upper": "주거복지",
+   "welfare": true,
+   "house_list": {
+    "name": "261215공고_신혼.신생아매입임대주택Ⅱ(전세형)공급대상주택목록(충북).xlsx",
+    "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69930709"
+   }
+  },
+  {
+   "id": "2015122300021212",
+   "name": "[충북지역본부]청년 매입임대주택 예비입주자 모집 공고(261215)",
+   "type": "매입임대",
+   "type_code": "26",
+   "judge_type": false,
+   "region": "충청북도",
+   "posted": "2026-12-15",
+   "close": "2026-12-30",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021212&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021212&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+   "schedule": [
+    {
+     "complex": null,
+     "apply_start": "2026-12-28",
+     "apply_end": "2026-12-30",
+     "apply_time": "~",
+     "docs_target": "2026-12-31",
+     "docs_start": "2027-01-04",
+     "docs_end": "2027-01-06",
+     "winner": "2027-03-25",
+     "contract_start": null,
+     "contract_end": null
+    }
+   ],
+   "complexes": [],
+   "units": [],
+   "files": [
+    {
+     "kind": "기타 첨부파일",
+     "name": "01_청년매입임대_QnA.hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69930257"
+    },
+    {
+     "kind": "기타 첨부파일",
+     "name": "261215공고_청년매입임대주택공급대상주택목록(충북).xlsx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69930002"
+    },
+    {
+     "kind": "공고문(hwp)",
+     "name": "[충북지역본부]청년매입임대주택예비입주자모집공고문_MyMy서비스_261215.hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69922272"
+    },
+    {
+     "kind": "공고문(PDF)",
+     "name": "[충북지역본부]청년매입임대주택예비입주자모집공고문_MyMy서비스_261215.pdf",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69922279"
+    }
+   ],
+   "etc": null,
+   "office": {
+    "place": null,
+    "tel": null
+   },
+   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69922279",
+   "notice_text": 102181,
+   "rents": [],
+   "terms": null,
+   "api": {
+    "CCR_CNNT_SYS_DS_CD": "03",
+    "SPL_INF_TP_CD": "131",
+    "UPP_AIS_TP_CD": "13",
+    "AIS_TP_CD": "26"
+   },
+   "type_api": "매입임대",
+   "upper": "주거복지",
+   "welfare": true,
+   "house_list": {
+    "name": "261215공고_청년매입임대주택공급대상주택목록(충북).xlsx",
+    "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69930002"
    }
   }
  ]
