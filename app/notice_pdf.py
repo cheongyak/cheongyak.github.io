@@ -330,11 +330,11 @@ def _pay_amount_only(text: str, flat: str, pos: list) -> tuple[dict | None, dict
             T, c1, c2, *mids, b = amts[-(n + 4):]
             if T < 50_000_000 or c1 <= 0 or c2 <= 0 or abs(c1 + c2 + sum(mids) + b - T) > 1000:
                 continue
-            rows.append((T, c1, c2, sum(mids), b))
+            rows.append((T, c1, c2, sum(mids), b, f"{T:,} = 계약금 {c1:,} + {c2:,} · 중도금 {sum(mids):,} · 잔금 {b:,}"))
         if len(rows) < 2:
             continue
         pcts = set()
-        for T, c1, c2, mi, b in rows:
+        for T, c1, c2, mi, b, _ in rows:
             p = tuple((c1 + c2, mi, b)[i] * 100 / T for i in range(3))
             r = tuple(round(x) for x in p)
             if any(abs(x - y) > 0.15 for x, y in zip(p, r)) or sum(r) != 100:
@@ -348,12 +348,12 @@ def _pay_amount_only(text: str, flat: str, pos: list) -> tuple[dict | None, dict
             continue
         firsts = {r[1] for r in rows}
         split = {"first_won": firsts.pop(), "rest_within": None, "rows": len(rows)} if len(firsts) == 1 else None
-        found.append(((c, mi, b), split, m, len(rows)))
+        found.append(((c, mi, b), split, m, len(rows), rows[0][5]))
     if len({f[0] for f in found}) != 1:
         return None, None
-    (c, mi, b), split, m, n_rows = found[0]
+    (c, mi, b), split, m, n_rows, _ = found[0]
     ratio = {"contract": c / 100, "mid": mi / 100, "balance": b / 100, "rows": n_rows,
-             "quote": _quote_at(text, pos, m.start(), m.end(), before=10, after=20)}
+             "quote": _quote_at(text, pos, m.start(), m.start() + 12, before=0, after=0) + " (표 머리에 % 없음 — 금액 줄로 계산: " + found[0][4] + ")"}
     return ratio, split
 
 
