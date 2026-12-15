@@ -308,6 +308,55 @@ def _pay_heads_nomid(flat: str) -> list:
 _PAY_HEAD_LOAN_ROUNDS = re.compile(r"계약금\((\d{1,2})%\)중도금잔금융자금\(주택도시기금\)((?:\d회차\(\d{1,2}%\)){2,})()()")
 
 
+# 표 머리에 % 가 하나도 없고 금액만 있는 꼴: '분양가격 계약금 중도금 잔금 / 대지비 건축비 부가세 총분양가 / 계약금 1차 계약금 2차 1차 2차 3차 4차 / 입주지정일'
+# (2026910320·2026000515 평택 고덕 우미 린 더 프리미어, 12-14 주간 원문 대조 P2, 2026-12-15 밤 자동 개선) — 비율은 금액 줄로만 알 수 있다:
+# 줄 끝 금액 '총분양가 · 계약금 1차 · 계약금 2차 · 중도금 N회 · 잔금' 에서 1차 + 2차 + 중도금 합 + 잔금 = 총분양가 인 줄만 세고,
+# 계약금·중도금·잔금이 모든 줄에서 같은 정수 % (±0.15%p 안 — 원문은 10만 원 단위로 끊어 5.003~5.018%)일 때만 읽는다. 다른 머리(% 가 있는 표)를 하나도 못 받았을 때만 쓴다.
+_PAY_HEAD_AMOUNT_ONLY = re.compile(r"(?:분양가격?|공급금액|총분양가)계약금중도금잔금[가-힣]{0,24}?계약금1차계약금2차((?:\d차){1,10})입주(?:지정일|예정일|시)")
+
+
+def _pay_amount_only(text: str, flat: str, pos: list) -> tuple[dict | None, dict | None]:
+    found = []
+    for m in _PAY_HEAD_AMOUNT_ONLY.finditer(flat):
+        n = len(re.findall(r"\d차", m.group(1)))
+        if [int(x) for x in re.findall(r"(\d)차", m.group(1))] != list(range(1, n + 1)):
+            continue
+        s0 = pos[m.start()] if m.start() < len(pos) else len(text)
+        rows = []
+        for line in text[s0: s0 + 12000].splitlines():
+            amts = [int(a.replace(",", "")) for a in re.findall(r"(?<![\d,])" + _AMT + r"(?![\d,])", _unglue_amounts(line))]
+            if len(amts) < n + 4:
+                continue
+            T, c1, c2, *mids, b = amts[-(n + 4):]
+            if T < 50_000_000 or c1 <= 0 or c2 <= 0 or abs(c1 + c2 + sum(mids) + b - T) > 1000:
+                continue
+            rows.append((T, c1, c2, sum(mids), b))
+        if len(rows) < 2:
+            continue
+        pcts = set()
+        for T, c1, c2, mi, b in rows:
+            p = tuple((c1 + c2, mi, b)[i] * 100 / T for i in range(3))
+            r = tuple(round(x) for x in p)
+            if any(abs(x - y) > 0.15 for x, y in zip(p, r)) or sum(r) != 100:
+                pcts.add(None)
+            else:
+                pcts.add(r)
+        if len(pcts) != 1 or None in pcts:
+            continue   # 줄마다 비율이 다르거나 정수 % 로 떨어지지 않음 → 읽지 않음
+        c, mi, b = pcts.pop()
+        if not 0 < c <= 30:
+            continue
+        firsts = {r[1] for r in rows}
+        split = {"first_won": firsts.pop(), "rest_within": None, "rows": len(rows)} if len(firsts) == 1 else None
+        found.append(((c, mi, b), split, m, len(rows)))
+    if len({f[0] for f in found}) != 1:
+        return None, None
+    (c, mi, b), split, m, n_rows = found[0]
+    ratio = {"contract": c / 100, "mid": mi / 100, "balance": b / 100, "rows": n_rows,
+             "quote": _quote_at(text, pos, m.start(), m.end(), before=10, after=20)}
+    return ratio, split
+
+
 class _PayHead:
     """분양대금 표 머리 하나 — 계약금 c · 중도금 합 mi · 잔금 b (%)"""
     def __init__(self, m, garbled: bool = False, nomid: int = None):
@@ -438,6 +487,8 @@ def pay_terms(text: str) -> tuple[dict | None, dict | None]:
             first = next((h[0], h[1]) for h in keep if h[1] == pick[0])
             fixed_all = [x for h in keep if h[1] == pick[0] for x in h[3]]
             whole_all = sum(h[2] for h in keep if h[1] == pick[0])
+    if not ok_ratios and not found:
+        return _pay_amount_only(text, flat, pos)   # % 머리가 하나도 맞지 않을 때만 — 금액만 있는 표
     if len(ok_ratios) != 1:
         return None, None
     m, (c, mi, b) = first
