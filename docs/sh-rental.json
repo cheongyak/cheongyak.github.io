@@ -1,8 +1,75 @@
 {
- "updated": "2026-12-15 06:24",
+ "updated": "2026-12-16 00:47",
  "source": "SH 인터넷청약시스템 공고 및 공지 > 주택임대 (서울주택도시개발공사)",
- "count": 18,
+ "count": 19,
  "notices": [
+  {
+   "id": "SH-314905",
+   "org": "SH",
+   "name": "[청년형] 특화형 매입임대주택 입주자 모집 공고(운영기관 : 백암복지재단)",
+   "type": "청년 매입임대",
+   "youth": true,
+   "judge_type": true,
+   "region": "서울특별시",
+   "posted": "2026-12-15",
+   "close": null,
+   "status": null,
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?multi_itm_seq=2&seq=314905",
+   "url_mobile": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=314905",
+   "schedule": [],
+   "complexes": [],
+   "units": [],
+   "rents": [],
+   "terms": {
+    "sh": true,
+    "income_basis": "도시근로자 월평균소득",
+    "birth_bonus": "none",
+    "relaxed": false,
+    "homeless_relaxed": false,
+    "groups": [
+     {
+      "key": "청년",
+      "name": "청년(미혼)",
+      "age_min": 19,
+      "age_max": 39,
+      "homeless": "self",
+      "income_household": true,
+      "hh_home_scan": true,
+      "income_pct": {
+       "1": 120,
+       "2": 110,
+       "3+": 100
+      },
+      "asset_manwon": 34500,
+      "car_manwon": 4542
+     }
+    ],
+    "issues": []
+   },
+   "files": [
+    {
+     "kind": "PDF 공고문",
+     "name": "[백암복지재단]SH특화형 매입임대주택(청년) 입주자 모집 공고문_20261215.pdf",
+     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=314905&fileSeq=1&fileTp=A"
+    },
+    {
+     "kind": "첨부",
+     "name": "[붙임1] 백암복지재단 장학관(특화형 매입임대주택) 소개.pdf",
+     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=314905&fileSeq=2&fileTp=A"
+    },
+    {
+     "kind": "첨부",
+     "name": "[붙임2] 백암복지재단 주거지원장학생 신청 서류.pdf",
+     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=314905&fileSeq=3&fileTp=A"
+    }
+   ],
+   "notice_pdf": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=314905&fileSeq=1&fileTp=A",
+   "notice_text": 23794,
+   "office": {
+    "place": null,
+    "tel": null
+   }
+  },
   {
    "id": "SH-314821",
    "org": "SH",
@@ -157,49 +224,6 @@
    "office": {
     "place": null,
     "tel": null
-   },
-   "notice_ai": {
-    "groups": [
-     {
-      "name": "도시근로자",
-      "items": [
-       {
-        "k": "homeless",
-        "label": "무주택",
-        "text": "세대원 전원 무주택(무주택세대구성원)",
-        "quote": "서울시에서 학업 및 취업 등의 목적으로 거주하고 있는 무주택 세대 구성원 (서울시에 주소지를 둔 서울시민)"
-       },
-       {
-        "k": "income_pct",
-        "label": "소득",
-        "text": "70% 이하",
-        "quote": "당시 도시근로자 월평균 소득 70% 이하 기준을 충족하는 자"
-       }
-      ]
-     },
-     {
-      "name": "신혼부부",
-      "items": [
-       {
-        "k": "homeless",
-        "label": "무주택",
-        "text": "세대원 전원 무주택(무주택세대구성원)",
-        "quote": "서울시에서 학업 및 취업 등의 목적으로 거주하고 있는 무주택 세대 구성원 (서울시에 주소지를 둔 서울시민)"
-       },
-       {
-        "k": "income_pct",
-        "label": "소득",
-        "text": "120% 이하",
-        "quote": "당시 신혼부부로 도시근로자 월평균 소득 120% 이하 기준을 충족하는 세대"
-       }
-      ]
-     }
-    ],
-    "need": [
-     "자격"
-    ],
-    "model": "claude-session",
-    "at": "2026-12-10 07:56"
    }
   },
   {
