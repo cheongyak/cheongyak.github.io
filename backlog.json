@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-17",
  "items": [
   {
    "key": "issues:판정 검증 실패",
@@ -203,7 +203,7 @@
    "effort": "S",
    "status": "open",
    "first_seen": "2026-11-04",
-   "last_seen": "2026-12-16",
+   "last_seen": "2026-12-17",
    "tries": 0,
    "pr": null,
    "success_check": null,
@@ -1060,7 +1060,7 @@
    "effort": "S",
    "status": "merged",
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-16",
+   "last_seen": "2026-12-17",
    "tries": 1,
    "pr": 219,
    "success_check": {
@@ -1082,7 +1082,7 @@
    "effort": "S",
    "status": "merged",
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-16",
+   "last_seen": "2026-12-17",
    "tries": 0,
    "pr": 214,
    "success_check": null,
@@ -1099,16 +1099,16 @@
    "reach": 1,
    "confidence": 3,
    "effort": "S",
-   "status": "in_pr",
+   "status": "merged",
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-16",
+   "last_seen": "2026-12-17",
    "tries": 0,
    "pr": 221,
    "success_check": {
     "how": "docs/listings.json 2026910320 pay_ratio (목록에 있으면) · evidence/qa/pay-audit.json flags.missed",
     "expect": "pay_ratio.contract 0.05 · missed 에 2026000515 없음 · '표 줄과 안 맞음' 0"
    },
-   "notes": "표에 % 없이 금액만 — 금액 검산으로 비율을 정하는 읽기. 다음 후보(P2) · 12-15 PR #221: % 없는 금액만 표를 금액 줄 검산으로 읽음(515 본 공고도), 판 77",
+   "notes": "표에 % 없이 금액만 — 금액 검산으로 비율을 정하는 읽기. 다음 후보(P2) · 12-15 PR #221: % 없는 금액만 표를 금액 줄 검산으로 읽음(515 본 공고도), 판 77 · 12-16 21:20Z 운영자 합침(PR #221), 기록은 손 세션 v1.98.9(release 브랜치 있음). 효과 확인은 12-19 21:20Z 이후",
    "owner": null
   }
  ]
