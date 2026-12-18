@@ -1,8 +1,8 @@
 {
  "date": "2026-12-18",
- "listings": 239,
+ "listings": 256,
  "profiles": 42,
- "checks": 215270,
+ "checks": 221857,
  "conflicts": 0,
  "severity": {
   "CRITICAL": 0,
@@ -11,12 +11,30 @@
  },
  "rules": {},
  "states": {
-  "WARNING": 75,
-  "NORMAL": 138,
-  "UNKNOWN": 26
+  "UNKNOWN": 27,
+  "NORMAL": 151,
+  "WARNING": 78
  },
  "examples": [],
  "unknown": [
+  {
+   "id": "2026000648-059.0000A",
+   "name": "수원당수지구 B-3블록 공공분양주택",
+   "duty": "UNKNOWN",
+   "priceCap": "CONFIRMED"
+  },
+  {
+   "id": "2026000648-074.0000A",
+   "name": "수원당수지구 B-3블록 공공분양주택",
+   "duty": "UNKNOWN",
+   "priceCap": "CONFIRMED"
+  },
+  {
+   "id": "2026000648-084.0000A",
+   "name": "수원당수지구 B-3블록 공공분양주택",
+   "duty": "UNKNOWN",
+   "priceCap": "CONFIRMED"
+  },
   {
    "id": "2026000644-051.0000A",
    "name": "시흥거모지구 A-10블록 공공분양주택(본청약)",
@@ -80,18 +98,6 @@
   {
    "id": "2026000617-081.0000B",
    "name": "의정부법조타운지구 S3블록 공공분양주택",
-   "duty": "UNKNOWN",
-   "priceCap": "CONFIRMED"
-  },
-  {
-   "id": "2026820013-055.0000A",
-   "name": "안산신길2 A-6블록 신혼희망타운(공공분양)(본청약)",
-   "duty": "UNKNOWN",
-   "priceCap": "CONFIRMED"
-  },
-  {
-   "id": "2026820013-055.0000B",
-   "name": "안산신길2 A-6블록 신혼희망타운(공공분양)(본청약)",
    "duty": "UNKNOWN",
    "priceCap": "CONFIRMED"
   },
@@ -176,7 +182,7 @@
  ],
  "pageErrors": [],
  "_data": {
-  "listings": "a30403b23dc8",
-  "code": "12e9dffbca5b"
+  "listings": "d4de6d6c3920",
+  "code": "ca9bebb048fb"
  }
 }
