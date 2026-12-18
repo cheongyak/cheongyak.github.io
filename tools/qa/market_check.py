@@ -116,8 +116,15 @@ def expect(name: str, area: float, trades: list[dict], presales: list[dict], yea
     band = lambda r: r["area"] is not None and area is not None and abs(r["area"] - area) <= BAND
     n = flat(name)
     dg = addr_dong(address)
-    same = lambda r: bool(flat(r["apt"])) and bool(n) and (flat(r["apt"]) in n or n in flat(r["apt"])) \
-        and not (dg and r.get("umd") and r["umd"].split()[0] != dg)   # 같은 이름이라도 법정동이 다르면 다른 단지 (2026-10-15)
+    def same(r):   # 같은 이름이라도 법정동이 다르면 다른 단지 (2026-10-15)
+        f = flat(r["apt"])
+        if not f or not n or (dg and r.get("umd") and r["umd"].split()[0] != dg):
+            return False
+        # 2026-12-19: 이름이 같거나 앞머리가 같아야 한다. 긴 이름 가운데에 들어간 짧은 이름('거모아테라' 속 '모아')은 법정동을 둘 다 알고 5자 이상일 때만
+        lo, hi = sorted((f, n), key=len)
+        if hi[:len(lo)] == lo:
+            return len(lo) >= 3 or lo == hi
+        return lo in hi and len(lo) >= 5 and bool(dg and r.get("umd"))
     own = [r for r in presales + trades if live(r) and band(r) and same(r)]
     pool, basis = (own, "same_complex") if own else ([r for r in trades if live(r) and band(r) and r["build"] and r["build"] >= year - NEW_YEARS], "district_newbuild")
     if basis == "district_newbuild" and len(pool) < 3:

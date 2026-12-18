@@ -49,7 +49,13 @@ def same_complex(apt: str, name: str, umd: str = "", dong: str = "") -> bool:
         return False
     if dong and umd and umd.split()[0] != dong:
         return False
-    return a in n or n in a
+    # 2026-12-19: 포함만 보면 짧은 이름이 긴 이름 한가운데 우연히 들어간 것도 같은 단지가 된다 — '시흥 거모 아테라'(거모지구, 2029 입주)에
+    #   정왕동 '모아' 매매 3건이 '같은 단지'로 붙어 59형 시세가 2.48억(분양가 4.64억)으로 나옴('거[모 아]테라').
+    #   같은 이름이거나 한쪽이 다른 쪽의 앞머리일 때만 같은 단지. 가운데에 들어간 이름은 두 쪽 법정동을 모두 알고(위에서 같음을 확인) 5자 이상일 때만.
+    short, long_ = (a, n) if len(a) <= len(n) else (n, a)
+    if long_.startswith(short):
+        return len(short) >= 3 or short == long_
+    return short in long_ and len(short) >= 5 and bool(dong and umd)
 
 
 def _in_band(area: Optional[float], target: Optional[float]) -> bool:

@@ -1919,7 +1919,12 @@ function compRow(c, L){
     <span class="sub">${sub.join(' · ')}${c.direct ? ' <span class="tag warn">직거래</span>' : ''}</span>
     <span class="sub"><a class="src" href="${c.apt ? landSearch(c.apt, c.umd || (L.district || '').split(' ').pop()) : landSearch(complexName(L.name), dongOf(L))}" target="_blank" rel="noopener" data-ev="naver-land">네이버 부동산 단지 매물${ARROW}</a><a class="src" href="${naverSearch((c.apt || L.name) + ' ' + Math.round((c.area || 0) * 1.33 / 3.3058) + '평 실거래가')}" target="_blank" rel="noopener">네이버 검색${ARROW}</a></span></div>`;
 }
-function basisTag(L){
+/* 기능 mkt_wide_tag (2026-12-19): 비교 거래 값이 크게 갈린 시세(기준 시세가 낮게 본 시세의 1.5배 이상)에 꼬리표를 붙인다 — 값·마진 계산은 그대로
+   (중앙하이츠 구성 플랫폼시티 84: 근거 7건이 14.5~15.9억 4건과 6.6~8.6억 3건으로 갈려 기준 14.48억·낮게 7.85억) */
+const mktWide = L => on('mkt_wide_tag') && L.mktLow > 0 && L.mktBase > 0 && L.mktBase / L.mktLow >= 1.5;
+const mktWideNote = L => mktWide(L) ? ' · 비교한 거래 값이 크게 갈려요(보수 시세 ' + fmt(L.mktLow) + ', 기준 시세 ' + fmt(L.mktBase) + '). 기준 시세는 참고만 하고 보수 시세로 보세요.' : '';
+function basisTag(L){ return basisTag0(L) + (mktWide(L) ? '<span class="tag warn">거래 값 차이 큼</span>' : ''); }
+function basisTag0(L){
   if (L.mktBasis === 'same_complex') return '<span class="tag">같은 단지 거래</span>';
   if (L.mktBasis === 'district_newbuild') return '<span class="tag">' + esc(mktScope(L)) + ' 신축 비교</span>';
   if (L.mktBasis === 'district_area_ppa') return '<span class="tag">비슷한 면적 ㎡당 추정</span>';   // 기능 mkt_area_fallback (수집 쪽 스위치)
@@ -3718,7 +3723,7 @@ function priceCompare(L, m){
     <div class="pc-row"><span>시세 <span class="small muted">보수 ~ 기준</span></span><b>${unknown ? '확인 필요' : fmt(L.mktLow) + ' ~ ' + fmt(L.mktBase)}</b></div>
     <div class="pc-row"><span>실매입가 <span class="small muted">분양가 ${fmt(L.price)}${L.ext ? ' + 확장 ' + fmt(L.ext) : ''} + 취득세 등 ${fmt(m.tax)}</span></span><b>${fmt(m.cost)}</b></div>
     <div class="pc-diff"><span class="medal g-${m.g}">${gLabel(L, m)}</span><div class="pc-dl"><span class="small">시세 − 실매입가 · ${diffLbl}</span>${unknown ? '<b class="pc-big">—</b>' : `<b class="pc-big">${sgn(Math.min(m.lo, m.hi))} ~ ${sgn(Math.max(m.lo, m.hi))}</b><span class="small">보수 시세 기준 ${m.rate >= 0 ? '+' : ''}${Math.round(m.rate * 100)}%</span>`}</div></div>
-    <div class="pc-why"><span class="pc-lbl">왜 이 시세</span><span class="small">${unknown ? esc(L.mktNote || '주변 거래가 부족해요') : `${esc(L.mktNote || '')}${L.mktCount && !/\d+건/.test(L.mktNote || '') ? ' · 근거 거래 ' + L.mktCount + '건' : ''}${last ? ' · 최근 ' + last.slice(2).replace(/-/g, '.') : ''} · ${mktHow(L, true)}`}</span></div>
+    <div class="pc-why"><span class="pc-lbl">왜 이 시세</span><span class="small">${unknown ? esc(L.mktNote || '주변 거래가 부족해요') : `${esc(L.mktNote || '')}${L.mktCount && !/\d+건/.test(L.mktNote || '') ? ' · 근거 거래 ' + L.mktCount + '건' : ''}${last ? ' · 최근 ' + last.slice(2).replace(/-/g, '.') : ''} · ${mktHow(L, true)}${mktWideNote(L)}`}</span></div>
     ${on('detail_tidy') ? typeRank(L, S.profile, true) + (() => { const bc = L.mktBase ? Math.min(100, m.cost / L.mktBase * 100) : 0, bl = L.mktBase ? Math.max(0, Math.min(100 - bc, m.lo / L.mktBase * 100)) : 0;
       return `<details class="pc-more" id="sec-margin"><summary>마진 계산 자세히</summary>${marginV2(L, m, bc, bl, true)}</details>`; })() : ''}
     <div class="small muted">분양가 ${priceSrc} · 시세 ${L.sample ? src(null, ['샘플 값', null]) : src('rtms')}${on('detail_tidy') ? '' : ' <button class="linkbtn small" data-sec="margin">마진 계산 자세히</button>'}</div>

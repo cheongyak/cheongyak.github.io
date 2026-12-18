@@ -152,3 +152,19 @@ def test_area_name_uses_queried_code_area():
     assert scope_word(LC.area_name("서울특별시 종로구 종로1가 1", cache)) == "같은 구"
     assert scope_word(LC.area_name("경기도 남양주시 진접읍 1", cache)) == "같은 시"
     assert LC.area_name("충청남도 논산시 내동3지구 1", cache) is None
+
+
+def test_name_inside_other_name_is_not_same_complex():
+    """'시흥 거모 아테라'(거모지구, 2029 입주 예정)에 정왕동 '모아' 매매 3건이 '같은 단지'로 붙어 59형 시세가 2.48억(분양가 4.64억)으로 나오던 문제
+    (2026-12-19 운영자 요청 점검) — 띄어쓰기를 뺀 '거모아테라' 한가운데에 '모아'가 들어 있었다. 공고 주소에 동이 없어 동 비교로도 못 걸렀다."""
+    name, addr = "시흥 거모 아테라(시흥거모 A-6BL) 신혼희망타운(공공분양)(본청약)", "경기도 시흥시 거모지구 내 A-6블록"
+    x = xml([dict(row("모아", 59.9, 23000 + i * 1700, f"2026-0{8 + i}-11", build=1996), umdNm="정왕동") for i in range(3)])
+    a = market.estimate_market(name, 59.0, rtms.parse_items(x), [], 2026, dong=market.dong_of(addr))
+    r = MC.expect(name, 59.0, MC.rows_of(x), [], 2026, address=addr)
+    assert a["mkt_basis"] != "same_complex" and r["basis"] != "same_complex"
+    S = market.same_complex
+    assert not S("모아", name) and not S("아이린", "이도이동 아이린8차")                       # 가운데에 들어간 짧은 이름
+    assert S("시흥 은계 에피트", "시흥 은계 에피트(조합원 취소분)(2회차)") and S("청량리롯데캐슬하이루체", "청량리 롯데캐슬 하이루체")   # 같은 이름·앞머리
+    assert S("e편한세상구성역플랫폼시티1단지", "e편한세상 구성역 플랫폼시티")                    # 거래 쪽 이름이 더 긴 앞머리
+    assert S("은계에피트", "시흥 은계 에피트", "은행동", "은행동") and not S("은계에피트", "시흥 은계 에피트")   # 가운데 이름은 법정동을 둘 다 알 때만
+    assert not S("자이", "자이 더 스타")                                                         # 두 글자 앞머리는 같은 단지로 보지 않는다
