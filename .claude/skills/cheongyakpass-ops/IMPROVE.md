@@ -55,7 +55,7 @@ git worktree add -B improve-state "$PWD/../improve-state" origin/auto-improve/st
 
 ## 2. 신호 모으기 → 할 일 목록 갱신
 
-- 신호: `/tmp/signals.json` 의 `signals`(검증 현황·수집 기록·주간 원문 대조 '앱 오류'·믿을 수 있는 열린 이슈 묶음·꺼 둔 기능), `handoff`(진행 중인 일 — 운영자가 맡긴 일·미뤄 둔 일), 상태 브랜치 `ideas.md`.
+- 신호: `/tmp/signals.json` 의 `signals`(검증 현황·수집 기록·주간 원문 대조 '앱 오류'·믿을 수 있는 열린 이슈 묶음·꺼 둔 기능·계약금 점검이 못 읽은 접수 안 끝난 공고 `pay-missed:`), `handoff`(진행 중인 일 — 운영자가 맡긴 일·미뤄 둔 일), 상태 브랜치 `ideas.md`.
 - backlog.json 항목: `{key, title, area, source, evidence, severity, reach, confidence, effort, status, first_seen, last_seen, tries, pr, success_check, notes}`.
   신호 key 와 같은 항목은 `last_seen`·`evidence` 갱신, 새 key 는 `open` 으로 추가. 14일 넘게 신호가 안 보인 `open` 은 `gone`(지우지 않음) —
   단 신호 도구가 만들지 않는 항목(key 가 `idea:`·`manual:` 로 시작 — ideas.md·직접 확인한 문제)은 `gone` 처리하지 않는다.
