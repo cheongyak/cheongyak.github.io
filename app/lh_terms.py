@@ -49,6 +49,8 @@ def is_relaxed(t: str, name: str = "") -> bool:
 
 def _base_section(t: str) -> str:
     m = re.search(r"■\s?소득\s?및\s?자산\s?보유\s?기준", t) or re.search(r"소득\s?및\s?자산\s?보유\s?기준\s?■\s?구분", t)
+    # 제목에 '(총자산가액, 자동차가액)'이 낀 꼴 '■ 소득 및 자산보유(총자산가액, 자동차가액) 기준 – 적용배제' (충주시 국민(매입)임대 자격완화 2015122300021229, 2026-12-19 아침 자동 고치기)
+    m = m or re.search(r"■\s?소득\s?및\s?자산\s?보유\s?\(\s?총자산가액\s?,\s?자동차가액\s?\)\s?기준", t)
     return t[m.start(): m.start() + 2600] if m else ""
 
 
@@ -86,7 +88,12 @@ def _general_terms(t: str, kind: str) -> tuple[dict, dict]:
          or re.search(r"소득\s?및\s?자산\s?금번\s?공고에서는\s?별도의\s?소득\s?및\s?자산\s?기준을\s?적용하지\s?아니함", sec)
          or _base_excluded(sec))
     if m:
-        income, q["income"] = "excluded", _q(both, m) if m.re.pattern.find("→") < 0 else _q(rel, m)
+        # 새 제목 꼴(2015122300021229)은 근거 문장을 찾은 글(sec)에서 자른다 — both(rel + sec)에서 sec 위치로 자르면 rel 길이만큼 어긋나 계약 일정 표가 근거로 잡힘
+        # (2026-12-19 아침 자동 고치기). 다른 공고도 같은 어긋남이 있을 수 있으나 근거 문장이 바뀌므로 운영자 확인 뒤 넓힌다
+        if re.match(r"■\s?소득\s?및\s?자산\s?보유\s?\(", sec) and m.string is sec:
+            income, q["income"] = "excluded", _q(sec, m)
+        else:
+            income, q["income"] = "excluded", _q(both, m) if m.re.pattern.find("→") < 0 else _q(rel, m)
     else:
         m = (re.search(r"(?:월평균\s?소득의?|월평균)\s?150%\s?이하", both) or re.search(r"소득완화\s?조건[^.]{0,120}?150%", both)
              or re.search(r"월평균소득\s?70%\s?이하\s?☞\s?전년도\s?월평균소득의\s?150%\s?이하", both))
@@ -115,7 +122,8 @@ def _general_terms(t: str, kind: str) -> tuple[dict, dict]:
          # '총자산가액 기존 … 합산기준 ( 345 )백만원 이하 완화 자산기준 적용 배제' — 기존·완화 두 열 (2015122300021018, 2026-11-12)
          or re.search(r"총\s?자산가액\s?기존[^.]{0,80}?만원\s?이하\s?완화\s?자산\s?기준\s?적용\s?배제", sec)
          # '자산 총자산가액 적용 배제 자동차가액 세대구성원 전원이 …' — 총자산 칸이 통째로 '적용 배제' (증평 송산5 2015122300021078, 2026-11-16)
-         or re.search(r"자산\s?총\s?자산가액\s?적용\s?배제\s?자동차가액", sec)
+         # '자 산 총자산가액 적용 배제 자동차가액' — 표 왼쪽 칸 '자산'이 글자마다 줄바꿈된 꼴 (2015122300021229, 2026-12-19 아침 자동 고치기)
+         or re.search(r"자\s?산\s?총\s?자산가액\s?적용\s?배제\s?자동차가액", sec)
          # '총자산 자산요건 제한 없음 자동차 세대구성원 전원이 …' (통영안정 2015122300021063, 2026-11-16)
          or re.search(r"총자산\s?자산\s?요건\s?제한\s?없음\s?자동차", sec)
          # '총자산가액 총자산가액 배제 자동차가액 …' (2015122300021075, 2026-11-16)
