@@ -116,3 +116,32 @@ def test_audit_real_reports_keep_keys(tmp_path):
         (t / "evidence" / "audit" / name).mkdir(parents=True)
         shutil.copy(src, t / "evidence" / "audit" / name / "README.md")
         assert {s["key"] for s in from_blind_audit(t)} == keys, name
+
+
+def test_pay_audit_missed_only_open_listings(tmp_path):
+    """계약금 점검 'missed' 는 지금 목록에 있고 접수가 안 끝난 공고만 신호 (12-11·16·17 밤 손으로 찾던 것)."""
+    root = _repo(tmp_path)
+    q = root / "evidence" / "qa"
+    q.mkdir(parents=True)
+    q.joinpath("pay-audit.json").write_text(json.dumps({
+        "flags": {"misread": ["2026000009"], "dominant": [], "missed": ["2026910001", "2026910002", "2026910003", "2026910004"]},
+        "items": [{"id": "2026910001", "rows": {"5": 6}, "flag": "missed"}],
+    }), encoding="utf-8")
+    (root / "docs" / "listings.json").write_text(json.dumps([
+        {"id": "2026910001-084.0000A", "name": "접수 전 단지", "apply": "2026-12-20", "apply_end": "2026-12-20", "contract_rate": 0.1},
+        {"id": "2026910001-059.0000A", "name": "접수 전 단지", "apply": "2026-12-20", "apply_end": "2026-12-20", "contract_rate": 0.1},
+        {"id": "2026910002-084.0000A", "name": "접수 끝난 단지", "apply": "2026-12-15", "apply_end": "2026-12-15", "contract_rate": 0.1},
+        {"id": "2026910003-084.0000A", "name": "오늘 마감", "apply": "2026-12-18", "apply_end": "2026-12-18"},
+        {"id": "2026000009-084.0000A", "name": "misread 는 verify-status 몫", "apply_end": "2026-12-30"},
+    ]), encoding="utf-8")   # 2026910004 는 목록에 없음
+    sig = {s["key"]: s for s in collect(root, today="2026-12-18")["signals"] if s["key"].startswith("pay-missed:")}
+    assert set(sig) == {"pay-missed:2026910001", "pay-missed:2026910003"}       # 한 공고 여러 주택형은 하나, 끝난 접수·목록 밖·misread 는 뺌
+    s = sig["pay-missed:2026910001"]
+    assert s["area"] == "parse" and s["severity"] == "P2" and s["owner"] is None
+    assert "10%" in s["detail"] and '"5": 6' in s["detail"] and "2026910001.txt" in s["detail"]
+    assert "없음" in sig["pay-missed:2026910003"]["detail"]                  # 계약금 값이 없으면 '없음'
+    assert not [k for k in (x["key"] for x in collect(root, today="2026-12-21")["signals"]) if k.startswith("pay-missed:")]
+
+
+def test_pay_audit_absent_is_quiet(tmp_path):
+    assert not [s for s in collect(_repo(tmp_path), today="2026-12-18")["signals"] if s["key"].startswith("pay-missed:")]
