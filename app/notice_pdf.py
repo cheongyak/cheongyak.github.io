@@ -1277,7 +1277,7 @@ def _region_quota(t: str, area: dict, three: bool) -> Optional[dict]:
     name = area.get("sigungu") or area.get("name") or ""
     found = []
     for m in re.finditer(r"① ?해당 ?주택건설지역 ?\(([^)]+)\) ?(\d{1,3}) ?%([^※]{0,700})", t):
-        head = t[max(0, m.start() - 150):m.start()]
+        head = re.split(r"<표", t[max(0, m.start() - 150):m.start()])[-1]   # 바로 앞 표 제목
         if "다자녀" in head and "일반공급" not in head:
             continue
         rest = m.group(3)
@@ -1285,12 +1285,19 @@ def _region_quota(t: str, area: dict, three: bool) -> Optional[dict]:
         o = re.search(r"[②③] ?기타지역 ?(?:\([^)]*\))? ?(\d{1,3}) ?%", rest)
         found.append((m.group(1), m.group(2), g and g.group(1), o and o.group(1)))
     paren = r" ?(?:거주자 ?)?\(([^)%]+)\) ?(?:거주자 ?)?(\d{1,3}) ?%"
-    multi = r"(?:(?! ?[①②③④] ?지역 ?:)[^■]){0,40}■? ?② ?배점"   # 다자녀 선정방법: 지역 다음이 배점
+
+    def multi(m) -> bool:
+        """다자녀 선정방법 줄: '①지역' 다음 단계가 '②배점' (일반·노부모는 '②가점'·'②순위' 등). 사이에 긴 ※ 설명이 끼기도 한다."""
+        if not m.group(0).startswith("①"):
+            return False
+        nxt = re.search(r"② ?(배점|가점|순위|무주택|추첨|소득|저축|납입)|[①②③④] ?지역 ?:", t[m.end():m.end() + 1500])
+        return bool(nxt and nxt.group(1) == "배점")
+
     for m in re.finditer(r"[①②③④] ?지역 ?: ?(?:입주자모집공고일 현재 )?해당지역 ?(?:거주자 ?)?\([^)%]+\) ?(?:거주자 ?)?→[^■]{0,120}", t):   # 비율 없이 순서만 적은 줄
-        if not re.match(multi, t[m.end():]):
+        if not multi(m):
             return None
     for m in re.finditer(r"[①②③④] ?지역 ?: ?(?:입주자모집공고일 현재 )?해당지역" + paren + r"(?: 우선공급)? ?→ ?(?:기타경기" + paren + r" ?→ ?)?기타지역" + paren, t):
-        if re.match(multi, t[m.end():]):
+        if multi(m):
             continue
         found.append((m.group(1), m.group(2), m.group(4), m.group(6)))
     out = set()
