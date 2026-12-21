@@ -1047,7 +1047,7 @@ function regionScore(L, p){
   const short = { local:'해당지역(먼저)', gyeonggi:'경기 몫(해당지역 다음)', other:'기타지역(해당지역 다음)', equal:'지역 순서 없음', unknown:'', out:'' }[tier];
   const order = { local:'해당지역이라 먼저 뽑는 그룹이에요. 그 안에서 가점이 높은 순으로 뽑아요.',
     gyeonggi:'해당지역 신청자 다음으로 경기도 거주자 몫에서 가점 순으로 뽑아요.',
-    other:'해당지역 신청자를 먼저 뽑고, 남은 물량에서 기타지역 신청자를 가점 순으로 뽑아요.',
+    other: quota && quota['기타'] > 0 ? '기타지역 몫(' + quota['기타'] + '%)에서 해당지역에서 떨어진 신청자와 함께 가점 순으로 뽑아요.' : '해당지역 신청자를 먼저 뽑고, 남은 물량에서 기타지역 신청자를 가점 순으로 뽑아요.',
     equal:'이 공고는 지역별 우선 순서가 없어요.',
     unknown:'일반공급은 지역 순서(해당지역 → 기타지역)를 먼저 보고, 같은 순서 안에서 가점을 비교해요. 사는 곳을 넣으면 내 순서를 알려드려요.', out:'' }[tier];
   const warn = tier === 'other' || tier === 'gyeonggi' ? (quota
@@ -1212,7 +1212,7 @@ function residenceItem(L, p){
     if (!since) return { k, s:'warn', v:'경기 거주 · 전입일 입력 필요', fk:'sidoOwnSince', note: short + '경기도 ' + g.months + '개월 이상 거주자(' + shortDate(g.since) + ' 이전부터)는 경기 몫으로 먼저 뽑아요.' + quota };
     if (since <= g.since) return { k, s:'ok', v:'기타경기 (경기 ' + g.months + '개월 이상)', note: short + '해당지역 다음으로 경기도 거주자 몫에서 뽑아요.' + quota };
   }
-  if (inOther || inA) return { k, s:'ok', v:'기타지역 (해당지역 다음)', note: short + '같은 순위에서 해당지역 거주자가 먼저예요. 경쟁이 있으면 기회가 적어요. 기타지역: ' + otherTxt + '.' + quota };
+  if (inOther || inA) return { k, s:'ok', v:'기타지역 (해당지역 다음)', note: short + (R.quota && R.quota['기타'] > 0 ? '기타지역 몫(' + R.quota['기타'] + '%)이 따로 있어요. 먼저 뽑는 지역에서 떨어진 신청자도 이 몫에서 함께 겨뤄요. 기타지역: ' : '같은 순위에서 해당지역 거주자가 먼저예요. 경쟁이 있으면 기회가 적어요. 기타지역: ') + otherTxt + '.' + quota };
   return { k, s:'fail', v:'신청 불가', note:(otherTxt ? '해당지역(' + areaName + ')과 기타지역(' + otherTxt + ')' : areaName) + ' 거주자만 신청할 수 있어요 (지금 ' + homeLabel(p) + ')' };
 }
 function pendingChecks(L, p){ // 아직 판정하지 않는 항목 (기능이 늘면 줄어든다)

@@ -1681,7 +1681,7 @@ def main() -> None:
     # 정답 tests/golden/notices.json residence(원문 직접 확인). 규칙(2026000640 <표1>): '① 해당 주택건설지역(평택시) 30% 공고일 현재 평택시 1년 이상 계속 거주자(25.12.17. 이전부터)
     #  ② 경기도 20% 공고일 현재 경기도 6개월 이상 계속 거주자(26.06.17. 이전부터) ③ 기타지역(전국) 50% 경기도(6개월 미만 거주자 포함), 전국' ·
     #  '평택시 1년 이상 거주자가 30% 우선공급에서 낙첨될 경우, 20% 물량의 경기도 6개월 이상 거주자와 다시 경쟁하며, 그래도 낙첨될 경우 나머지 50% 물량…' → 노릴 수 있는 몫: 해당 100 · 경기 20+50 · 기타 50.
-    # 공고 원자료는 docs/listings.json 의 그 주택형(2026-12-21 수집)을 떠 둔 것(판정에 안 쓰는 칸은 뺌)에 정답 거주 요건만 넣은 것. 두 공고 다 나머지 몫은 어디에 살든 낙첨자와 다시 겨룬다.
+    # 공고 원자료는 docs/listings.json 의 그 주택형(2026-12-21 수집)을 떠 둔 것(판정에 안 쓰는 칸은 뺌)에 정답 거주 요건만 넣은 것. few: 몫이 따로 있으므로 '경쟁이 있으면 기회가 적어요'라고 하지 않는다.
     RF = ROOT / "tests/judge/region_listings.json"
     rraw = {x["id"].split("-")[0]: x for x in json.loads(RF.read_text(encoding="utf-8"))}
     ri = 0
@@ -1700,7 +1700,7 @@ def main() -> None:
         ri += 1
         add(id=f"region-{ri:02d}", fn="region", listing=None, raw=raw,
             profile={"homeSido": sido, "homeSigun": gun, "areaSince": asince, "sidoOwnSince": ssince, "sidoSince": ssince},
-            expect={"s": "ok", "v": v, "pct": pct}, basis=f"{GN[nid]['verified_from']} — {why}")
+            expect={"s": "ok", "v": v, "pct": pct, "few": False}, basis=f"{GN[nid]['verified_from']} — {why}")
 
     # ---------- 18) SH 임대 자격 (기능 sh_judge, 2026-10-06 SH 2단계) ----------
     # 공고 조건은 tests/judge/sh_notices.json — 정답 데이터(tests/golden/sh_rental.json terms, 공고문 원문을 직접 읽은 값)에서 만든 것(파서 결과 아님).

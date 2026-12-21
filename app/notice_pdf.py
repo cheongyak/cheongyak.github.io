@@ -1271,21 +1271,31 @@ def _region_quota(t: str, area: dict, three: bool) -> Optional[dict]:
     ① 공공분양 <표1> 지역우선 공급기준: "① 해당 주택건설지역(평택시) 30% … ② 경기도 20% … ③ 기타지역(전국) 50%" (2026000640·645·646)
     ② 민영 당첨자 선정방법: "①지역 : 해당지역 거주자(인천광역시 거주자) 50% → 기타지역 거주자(서울특별시 및 경기도 거주자) 50%" (2026000628),
        "해당지역 거주자(평택시 1년 이상 계속 거주자) 30% → 기타경기 거주자(…) 20% → 기타지역 거주자(…) 50%" (2026000515)
-    다자녀 배정('해당 시·도 거주자 50%', '시흥시 및 경기도 거주자 50%')은 다른 비율이라 읽지 않는다. 지역 이름이 1쪽 표와 같고, 몫의 합이 100 이고,
-    1쪽 표의 '기타경기' 칸 유무(three)와 단계 수가 맞고, 여러 자리의 값이 모두 같을 때만 읽는다 (아니면 None — 추측하지 않음)."""
+    다자녀 배정(제목이 다자녀인 표, 바로 뒤가 '②배점'인 줄, '시흥시 및 경기도 거주자 50%'처럼 묶은 괄호)은 다른 비율이라 읽지 않는다. 지역 이름이 1쪽 표와 같고,
+    몫의 합이 100 이고, 1쪽 표의 '기타경기' 칸 유무(three)와 단계 수가 맞고, 여러 자리의 값이 모두 같고, 비율 없는 지역 줄이 섞여 있지 않을 때만 읽는다
+    (아니면 None — 추측하지 않음). 기타지역 0%(해당지역 100%)도 싣지 않는다 — 화면이 '노릴 수 있는 몫 0세대'로 보여 신청할 수 없는 것처럼 읽힌다."""
     name = area.get("sigungu") or area.get("name") or ""
     found = []
     for m in re.finditer(r"① ?해당 ?주택건설지역 ?\(([^)]+)\) ?(\d{1,3}) ?%([^※]{0,700})", t):
+        head = t[max(0, m.start() - 150):m.start()]
+        if "다자녀" in head and "일반공급" not in head:
+            continue
         rest = m.group(3)
         g = re.search(r"② ?경기도 ?(\d{1,3}) ?%", rest)
         o = re.search(r"[②③] ?기타지역 ?(?:\([^)]*\))? ?(\d{1,3}) ?%", rest)
         found.append((m.group(1), m.group(2), g and g.group(1), o and o.group(1)))
     paren = r" ?(?:거주자 ?)?\(([^)%]+)\) ?(?:거주자 ?)?(\d{1,3}) ?%"
+    multi = r"(?:(?! ?[①②③④] ?지역 ?:)[^■]){0,40}■? ?② ?배점"   # 다자녀 선정방법: 지역 다음이 배점
+    for m in re.finditer(r"[①②③④] ?지역 ?: ?(?:입주자모집공고일 현재 )?해당지역 ?(?:거주자 ?)?\([^)%]+\) ?(?:거주자 ?)?→[^■]{0,120}", t):   # 비율 없이 순서만 적은 줄
+        if not re.match(multi, t[m.end():]):
+            return None
     for m in re.finditer(r"[①②③④] ?지역 ?: ?(?:입주자모집공고일 현재 )?해당지역" + paren + r"(?: 우선공급)? ?→ ?(?:기타경기" + paren + r" ?→ ?)?기타지역" + paren, t):
+        if re.match(multi, t[m.end():]):
+            continue
         found.append((m.group(1), m.group(2), m.group(4), m.group(6)))
     out = set()
     for where, a, g, o in found:
-        if not name or name not in where or " 및 " in where or o is None or (g is not None) != three:
+        if not name or name not in where or re.search(r"[,·ㆍ/]| 및 | 외 ", where) or o is None or (g is not None) != three:
             return None
         if int(a) + int(g or 0) + int(o) != 100:
             return None
@@ -1293,6 +1303,8 @@ def _region_quota(t: str, area: dict, three: bool) -> Optional[dict]:
     if len(out) != 1:
         return None
     a, g, o = out.pop()
+    if not o:
+        return None
     return {"해당": a, **({"경기": g} if g is not None else {}), "기타": o}
 
 
