@@ -1,0 +1,133 @@
+{
+ "id": "2026000634",
+ "name": "영등 해모로 에클라임",
+ "fields": {
+  "supply_class": {
+   "value": "민영주택",
+   "status": "stated",
+   "quote": "민간택지에서 공급하는 분양가상한제 미적용 민영주택으로",
+   "note": ""
+  },
+  "supply_kind": {
+   "value": "일반분양",
+   "status": "stated",
+   "quote": "총 607세대(조합원 212세대, 보류지2세대, 일반분양 393세대) 중 일반분양세대 393세대",
+   "note": "정비사업 단지의 일반분양분"
+  },
+  "correction": {
+   "value": null,
+   "status": "not_stated",
+   "quote": "",
+   "note": "정정공고·변경공고 문구를 찾지 못함"
+  },
+  "need_head": {
+   "value": false,
+   "status": "stated",
+   "quote": "현재 익산시에 거주하거나 전북특별자치도에 거주하는 만19세 이상인 분 또는 세대주인 미성년자(자녀양육, 형제자매부양)",
+   "note": "일반공급은 만19세 이상 또는 세대주인 미성년자. 세대주 요건은 노부모부양 특별공급에만 있음"
+  },
+  "price_cap": {
+   "value": false,
+   "status": "stated",
+   "quote": "민간택지에서 공급하는 분양가상한제 미적용 민영주택으로",
+   "note": ""
+  },
+  "residence_duty": {
+   "value": 0,
+   "status": "stated",
+   "quote": "재당첨제한 전매제한 거주의무기간 분양가상한제 택지유형 / 없음 없음 없음 미적용 민간택지",
+   "note": ""
+  },
+  "rewin_years": {
+   "value": 0,
+   "status": "stated",
+   "quote": "당첨자로 선정되더라도 「주택공급에 관한 규칙」 제54조에 따른 재당첨 제한을 적용 받지 않으며",
+   "note": ""
+  },
+  "resale": {
+   "value": "없음",
+   "status": "stated",
+   "quote": "전매제한기간 없음 없음 / 입주자 선정일 이후 계약자에 한하여 분양권 전매가 가능합니다.",
+   "note": ""
+  },
+  "account_months": {
+   "value": 6,
+   "status": "stated",
+   "quote": "주택청약종합저축에 가입하여 6개월이 경과하고, 지역별·면적별 예치금액 이상인 분",
+   "note": ""
+  },
+  "deposit_count": {
+   "value": null,
+   "status": "not_stated",
+   "quote": "",
+   "note": "민영주택 공고. 월 납입 횟수 요건 언급 없음(가입기간+지역별·면적별 예치금액 요건만 있음)"
+  },
+  "residence": {
+   "value": {
+    "area": "전북특별자치도 익산시",
+    "months": 0,
+    "since": null,
+    "others": [
+     "전북특별자치도"
+    ],
+    "equal": false
+   },
+   "status": "stated",
+   "quote": "입주자 모집공고일 현재 익산시 거주자 (모집공고일 2026.12.16.) 익산시를 제외한 전북특별자치도 거주자 비규제지역",
+   "note": "since: 해당지역 거주기간 요건이 없어 역산일 없음. 거주 여부 판단기준일은 최초 입주자모집공고일 2026-12-16"
+  },
+  "score_ratio": {
+   "value": [
+    {
+     "over_m2": 0,
+     "upto_m2": 60,
+     "score_pct": 40,
+     "lottery_pct": 60
+    },
+    {
+     "over_m2": 60,
+     "upto_m2": 85,
+     "score_pct": 40,
+     "lottery_pct": 60
+    }
+   ],
+   "status": "stated",
+   "quote": "전용면적 60㎡ 이하 40% 60% / 전용면적 60㎡ 초과 85㎡ 이하 40% 60%",
+   "note": ""
+  },
+  "pay_ratio": {
+   "value": {
+    "contract_pct": 5,
+    "mid_pct": 60,
+    "balance_pct": 35
+   },
+   "status": "stated",
+   "quote": "계약금(5%) 중도금(60%) 잔금(35%)",
+   "note": ""
+  },
+  "mc_quota": {
+   "value": [],
+   "status": "not_stated",
+   "quote": "①거주지역 : 해당지역 거주자(익산시 거주자) ▶ 기타지역 거주자(전북특별자치도 거주자)",
+   "note": "다자녀 특별공급에 지역별 배정 비율(%) 기재 없음. 해당지역 우선 후 기타지역: 익산시 → 전북특별자치도"
+  },
+  "special_supply": {
+   "value": {
+    "types": {
+     "기관추천": 37,
+     "다자녀가구": 38,
+     "신혼부부": 58,
+     "노부모부양": 11,
+     "생애최초": 27,
+     "신생아": 39
+    },
+    "special_total": 210,
+    "general_total": 183,
+    "supply_total": 393
+   },
+   "status": "stated",
+   "quote": "특별공급 210세대(기관추천 37세대, 다자녀가구 38세대, 신혼부부 58세대, 노부모부양 11세대, 생애최초 27세대, 신생아 39세대 포함) / 합 계 607 37 38 58 11 27 39 210 183 214 32",
+   "note": "일반공급 183은 공급대상 표 합계. 총 607세대에는 조합원·보류지 214세대 포함"
+  }
+ }
+}

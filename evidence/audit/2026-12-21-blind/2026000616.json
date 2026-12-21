@@ -1,0 +1,140 @@
+{
+ "id": "2026000616",
+ "name": "검단 서해그랑블 라비에",
+ "fields": {
+  "supply_class": {
+   "value": "민영주택",
+   "status": "stated",
+   "quote": "민간택지에서 공급하는 분양가상한제 미적용 민영주택으로",
+   "note": ""
+  },
+  "supply_kind": {
+   "value": "일반분양",
+   "status": "stated",
+   "quote": "아파트 지하 층 지상 층 개동 총 세대 중 일반분양 세대3 , 36 6 620 620",
+   "note": "총 620세대 전부 일반분양. 숫자가 줄 끝으로 밀려 추출됨"
+  },
+  "correction": {
+   "value": null,
+   "status": "not_stated",
+   "quote": "",
+   "note": "정정공고·변경공고 문구를 찾지 못함"
+  },
+  "need_head": {
+   "value": false,
+   "status": "stated",
+   "quote": "입주자모집공고일 현재 인천광역시에 거주하거나 서울특별시 및 경기도에 거주하는 만 세 이상인 분 또는 세대주인 미성년자",
+   "note": "일반공급은 만19세 이상 또는 세대주인 미성년자. 세대주 요건은 노부모부양 특별공급에만 있음. '19'는 줄 뒤로 밀려 추출됨"
+  },
+  "price_cap": {
+   "value": false,
+   "status": "stated",
+   "quote": "본 아파트는 분양가상한제 미적용 민영주택으로",
+   "note": ""
+  },
+  "residence_duty": {
+   "value": 0,
+   "status": "stated",
+   "quote": "재당첨제한 전매제한 거주의무기간 분양가상한제 택지유형 / 없음 개월 6 없음 미적용 민간택지",
+   "note": ""
+  },
+  "rewin_years": {
+   "value": 0,
+   "status": "stated",
+   "quote": "당첨자로 선정되더라도 주택공급에 관한 규칙 제 조에 따른 재당첨 제한 / 을 적용받지 않으며",
+   "note": ""
+  },
+  "resale": {
+   "value": {
+    "months": 6,
+    "base": "최초 당첨자발표일(2027-01-07)"
+   },
+   "status": "stated",
+   "quote": "본 주택의 전매제한은 최초 당첨자발표일로부터 적용되며 기간은 아래와 같습니다 / 전매제한기간 개월6",
+   "note": ""
+  },
+  "account_months": {
+   "value": 12,
+   "status": "stated",
+   "quote": "주택청약종합저축에 가입하여   : ③ 개월12 이 경과하고 지역별면적별 예치금액 이상인 분",
+   "note": ""
+  },
+  "deposit_count": {
+   "value": null,
+   "status": "not_stated",
+   "quote": "",
+   "note": "민영주택 공고. 월 납입 횟수 요건 언급 없음(가입기간+지역별·면적별 예치금액 요건만 있음)"
+  },
+  "residence": {
+   "value": {
+    "area": "인천광역시",
+    "months": 0,
+    "since": null,
+    "others": [
+     "서울특별시",
+     "경기도"
+    ],
+    "equal": false
+   },
+   "status": "stated",
+   "quote": "민영 인천광역시 거주자 서울특별시 및 경기도 거주자 비규제지역 / 해당 주택건설지역인 인천광역시 거주자가 우선합니다",
+   "note": "since: 해당지역 거주기간 요건이 없어 역산일 없음. 거주 여부 판단기준일은 최초 입주자모집공고일 2026-12-18. 일반공급은 비율 배정 없이 인천 우선(50% 배정은 다자녀 특별공급만)"
+  },
+  "score_ratio": {
+   "value": [
+    {
+     "over_m2": 60,
+     "upto_m2": 85,
+     "score_pct": 40,
+     "lottery_pct": 60
+    }
+   ],
+   "status": "stated",
+   "quote": "전용면적 초과 이하60 85㎡ ㎡ 40% 60%",
+   "note": ""
+  },
+  "pay_ratio": {
+   "value": {
+    "contract_pct": 5,
+    "mid_pct": 60,
+    "balance_pct": 35
+   },
+   "status": "stated",
+   "quote": "공급금액 계약금(5%) 중도금(60%) 잔금(35%)",
+   "note": ""
+  },
+  "mc_quota": {
+   "value": [
+    {
+     "name": "인천광역시",
+     "pct": 50
+    },
+    {
+     "name": "서울특별시·경기도",
+     "pct": 50
+    }
+   ],
+   "status": "stated",
+   "quote": "다자녀가구 특별공급 인천광역시 거주자 50% 11 11 8 30 서울특별시 경기도 거주자 , 50% 11 11 8 30",
+   "note": ""
+  },
+  "special_supply": {
+   "value": {
+    "types": {
+     "기관추천": 60,
+     "다자녀가구": 60,
+     "신혼부부": 92,
+     "노부모부양": 17,
+     "생애최초": 42,
+     "신생아": 60
+    },
+    "special_total": 331,
+    "general_total": 289,
+    "supply_total": 620
+   },
+   "status": "stated",
+   "quote": "특별공급 세대 기관추천 세대 다자녀가구 세대 신혼부부 세대 노부모부양 세대 생애최초 세대 신생아 세대 포함 및 부대복리시설   [ 331 { 60 , 60 , 92 , 17 , 42 , 60 }] / 합 계 620 60 60 92 17 42 60 331 289 22",
+   "note": ""
+  }
+ }
+}

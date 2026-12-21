@@ -1,0 +1,134 @@
+{
+ "id": "2026000569",
+ "name": "에르노 클래식 청주",
+ "fields": {
+  "supply_class": {
+   "value": "민영주택",
+   "status": "stated",
+   "quote": "민간택지에서 공급하는 분양가상한제 미적용 민영주택으로",
+   "note": ""
+  },
+  "supply_kind": {
+   "value": "일반분양",
+   "status": "stated",
+   "quote": "공동주택(아파트) 및 업무시설(오피스텔), 근린생활시설 中 아파트 3개동 총 612세대",
+   "note": "특별공급·일반공급 1·2순위를 접수하는 최초 분양 공고"
+  },
+  "correction": {
+   "value": null,
+   "status": "not_stated",
+   "quote": "",
+   "note": "정정공고·변경공고 문구를 찾지 못함"
+  },
+  "need_head": {
+   "value": false,
+   "status": "stated",
+   "quote": "최초 입주자모집공고일 현재 청주시에 거주하거나 전국에 거주하는 만19세 이상인 분 또는 세대주인 미성년자(자녀양육, 형제자매부양)",
+   "note": "일반공급은 만19세 이상 또는 세대주인 미성년자. 세대주 요건은 노부모부양 특별공급에만 있음"
+  },
+  "price_cap": {
+   "value": false,
+   "status": "stated",
+   "quote": "민간택지에서 공급하는 분양가상한제 미적용 민영주택으로",
+   "note": ""
+  },
+  "residence_duty": {
+   "value": 0,
+   "status": "stated",
+   "quote": "재당첨 제한 전매제한 거주의무기간 분양가상한제 택지유형 / 없음 없음 없음 미적용 민간택지",
+   "note": ""
+  },
+  "rewin_years": {
+   "value": 0,
+   "status": "stated",
+   "quote": "일반 공급 및 특별공급 당첨자 없음 / 이전기관종사자 특별공급 주택(제1항제2호) 과밀억제권역 외 지역 85㎡ 이하 3년 85㎡ 초과 1년",
+   "note": "일반공급 기준 0. 이전기관(산업단지) 종사자 특별공급 당첨자만 85㎡ 이하 3년, 85㎡ 초과 1년"
+  },
+  "resale": {
+   "value": "없음",
+   "status": "stated",
+   "quote": "본 주택의 전매제한은 최초 당첨자발표일로부터 적용되며 기간은 아래와 같습니다. / 전매제한기간 없음",
+   "note": ""
+  },
+  "account_months": {
+   "value": 6,
+   "status": "stated",
+   "quote": "주택청약종합저축에 가입하여 6개월이 경과하고, 지역별·면적별 예치금액 이상인 분",
+   "note": ""
+  },
+  "deposit_count": {
+   "value": null,
+   "status": "not_stated",
+   "quote": "",
+   "note": "민영주택 공고. 월 납입 횟수 요건 언급 없음(가입기간+지역별·면적별 예치금액 요건만 있음)"
+  },
+  "residence": {
+   "value": {
+    "area": "충청북도 청주시",
+    "months": 0,
+    "since": null,
+    "others": [
+     "전국"
+    ],
+    "equal": false
+   },
+   "status": "stated",
+   "quote": "민영 충청북도 청주시 거주자 전국 거주자 비규제지역 / ① 지역 : 해당지역 거주자(청주시 거주자) → 기타지역 거주자(전국 거주자)",
+   "note": "since: 해당지역 거주기간 요건이 없어 역산일 없음. 거주 여부 판단기준일은 최초 입주자모집공고일 2026-12-18"
+  },
+  "score_ratio": {
+   "value": [
+    {
+     "over_m2": 60,
+     "upto_m2": 85,
+     "score_pct": 40,
+     "lottery_pct": 60
+    },
+    {
+     "over_m2": 85,
+     "upto_m2": null,
+     "score_pct": 0,
+     "lottery_pct": 100
+    }
+   ],
+   "status": "stated",
+   "quote": "전용면적 60㎡ 초과 85㎡ 이하 84A, 84B, 84C 40% 60% / 전용면적 85㎡ 초과 96A, 96B - 100%",
+   "note": ""
+  },
+  "pay_ratio": {
+   "value": {
+    "contract_pct": 5,
+    "mid_pct": 60,
+    "balance_pct": 35
+   },
+   "status": "stated",
+   "quote": "공 급 금 액 계약금(5%) 중도금 (60%) / 잔금(35%)",
+   "note": ""
+  },
+  "mc_quota": {
+   "value": [],
+   "status": "not_stated",
+   "quote": "해당지역(청주시)거주자에게 우선공급하며, 경쟁이 있는 경우",
+   "note": "다자녀 특별공급에 지역별 배정 비율(%) 기재 없음. 해당지역 우선 후 기타지역: 청주시 → 전국"
+  },
+  "special_supply": {
+   "value": {
+    "types": {
+     "기관추천": 43,
+     "다자녀가구": 59,
+     "신혼부부": 65,
+     "노부모부양": 16,
+     "생애최초": 29,
+     "신생아": 43,
+     "이전기관(산업단지) 종사자": 120
+    },
+    "special_total": 375,
+    "general_total": 237,
+    "supply_total": 612
+   },
+   "status": "stated",
+   "quote": "특별공급 375세대(기관추천 43세대, 다자녀가구 59세대, 신혼부부 65세대, 노부모부양 16세대, 생애최초 29세대, 신생아 43세대, 이전기관(산업단지) 종사자 120세대) / 일반공급 237세대",
+   "note": ""
+  }
+ }
+}
