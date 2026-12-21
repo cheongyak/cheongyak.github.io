@@ -1266,6 +1266,36 @@ def _ymd(y, m, d) -> str:
     return _date(y + 2000 if y < 100 else y, m, d)
 
 
+def _region_quota(t: str, area: dict, three: bool) -> Optional[dict]:
+    """1쪽 요약 표에는 없는 지역별 배정 비율 {'해당':%,'경기':%,'기타':%} — 같은 공고문 본문의 두 자리에서 읽는다 (2026-12-21 주간 원문 대조 P1).
+    ① 공공분양 <표1> 지역우선 공급기준: "① 해당 주택건설지역(평택시) 30% … ② 경기도 20% … ③ 기타지역(전국) 50%" (2026000640·645·646)
+    ② 민영 당첨자 선정방법: "①지역 : 해당지역 거주자(인천광역시 거주자) 50% → 기타지역 거주자(서울특별시 및 경기도 거주자) 50%" (2026000628),
+       "해당지역 거주자(평택시 1년 이상 계속 거주자) 30% → 기타경기 거주자(…) 20% → 기타지역 거주자(…) 50%" (2026000515)
+    다자녀 배정('해당 시·도 거주자 50%', '시흥시 및 경기도 거주자 50%')은 다른 비율이라 읽지 않는다. 지역 이름이 1쪽 표와 같고, 몫의 합이 100 이고,
+    1쪽 표의 '기타경기' 칸 유무(three)와 단계 수가 맞고, 여러 자리의 값이 모두 같을 때만 읽는다 (아니면 None — 추측하지 않음)."""
+    name = area.get("sigungu") or area.get("name") or ""
+    found = []
+    for m in re.finditer(r"① ?해당 ?주택건설지역 ?\(([^)]+)\) ?(\d{1,3}) ?%([^※]{0,700})", t):
+        rest = m.group(3)
+        g = re.search(r"② ?경기도 ?(\d{1,3}) ?%", rest)
+        o = re.search(r"[②③] ?기타지역 ?(?:\([^)]*\))? ?(\d{1,3}) ?%", rest)
+        found.append((m.group(1), m.group(2), g and g.group(1), o and o.group(1)))
+    paren = r" ?(?:거주자 ?)?\(([^)%]+)\) ?(?:거주자 ?)?(\d{1,3}) ?%"
+    for m in re.finditer(r"[①②③④] ?지역 ?: ?(?:입주자모집공고일 현재 )?해당지역" + paren + r"(?: 우선공급)? ?→ ?(?:기타경기" + paren + r" ?→ ?)?기타지역" + paren, t):
+        found.append((m.group(1), m.group(2), m.group(4), m.group(6)))
+    out = set()
+    for where, a, g, o in found:
+        if not name or name not in where or " 및 " in where or o is None or (g is not None) != three:
+            return None
+        if int(a) + int(g or 0) + int(o) != 100:
+            return None
+        out.add((int(a), int(g) if g is not None else None, int(o)))
+    if len(out) != 1:
+        return None
+    a, g, o = out.pop()
+    return {"해당": a, **({"경기": g} if g is not None else {}), "기타": o}
+
+
 def _parse_residence(text: str) -> Optional[dict]:
     """공고문의 거주 지역 요건. 못 읽으면 None (추측하지 않음).
     {'area': {'name','sido','sigungu'}, 'months': 해당지역 거주기간(0=기간 없음), 'since': 'YYYY-MM-DD'(이날 이전부터 계속 거주),
@@ -1303,11 +1333,15 @@ def _parse_residence(text: str) -> Optional[dict]:
         sd = re.search(r"\((?:[^()\d]{0,30}\d?[^()\d]{0,10},\s*)?(\d{4})\.(\d{1,2})\.(\d{1,2})\.?\s*\)?(?:\s*이전부터)?", hpart[pre.end():])
         out = {"area": area, "months": months, "since": _ymd(*sd.groups()) if (sd and months) else None}
         if m.group(1):   # 기타경기 칸
-            g = re.search(r"경기도 (\d+)개월 이상 거주자 ?\((\d{4})\.(\d{1,2})\.(\d{1,2})", rest)
+            # '경기도 6개월 이상 계속 거주자(2026.06.17. 이전부터 계속 거주)' — '계속'이 낀 꼴 (2026000640·645·646 힐스테이트 고덕엘리스트, 2026-12-21 주간 원문 대조 P1)
+            g = re.search(r"경기도 (\d+)개월 이상 (?:계속 )?거주자 ?\((\d{4})\.(\d{1,2})\.(\d{1,2})", rest)
             if g:
                 out["gyeonggi"] = {"months": int(g.group(1)), "since": _ymd(*g.groups()[1:])}
                 rest = rest[g.end():]
         out["others"] = _regions(rest)
+        quota = _region_quota(t, area, bool(m.group(1)))
+        if quota and ("경기" in quota) == ("gyeonggi" in out):   # 경기 몫 비율과 경기 거주기간 기준은 둘 다 읽었을 때만 (한쪽만 있으면 경기 거주자 안내가 어긋남)
+            out["quota"] = quota
         return _rq(out, t, m)
     # 2) LH 지역우선 공급기준 표
     m = re.search(r"① ?해당 ?주택건설지역 ?\(([^)]+)\) ?(\d{1,3}) ?% ?․? ?(.{0,200})", t)
