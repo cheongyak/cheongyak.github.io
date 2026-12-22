@@ -143,6 +143,37 @@ def from_config(root: Path) -> list[dict]:
                  "운영자가 켜지 않은 기능(켤지·지울지 판단 자료): " + ", ".join(off), "P3")]
 
 
+def from_pay_audit(root: Path, today: str) -> list[dict]:
+    """계약금 독립 점검(evidence/qa/pay-audit.json)의 'missed'(공고문 읽기가 계약금 비율을 못 읽어 화면이 '추정'인데, 금액 줄은 한 가지 % 를 보여 줌) 중
+    지금 목록(docs/listings.json)에 있고 접수(특별공급 포함)가 아직 안 끝난 공고만. (12-11·12-16·12-17 밤에 손으로 찾던 것 — PR #214 가 여기서 나옴)
+    misread·dominant 는 verify-status qa.pay_audit_bad 로 이미 실패가 되므로 여기서 다시 내지 않는다.
+    금액 줄의 % 는 '1차 계약금'일 수 있어(2026910314: 줄 5%, 원문 계약금 10% = 1회 5% + 2회 5%) 원문을 열어 확인하는 후보일 뿐이다."""
+    a = _json(root / "evidence" / "qa" / "pay-audit.json") or {}
+    missed = set((a.get("flags") or {}).get("missed") or [])
+    if not missed:
+        return []
+    rows = {it.get("id"): it.get("rows") for it in a.get("items") or [] if isinstance(it, dict)}
+    seen: dict[str, dict] = {}
+    for L in _json(root / "docs" / "listings.json") or []:
+        if not isinstance(L, dict):
+            continue
+        nid = str(L.get("id") or "").split("-")[0]
+        if nid not in missed:
+            continue
+        last = max((str(L.get(k) or "") for k in ("apply_end", "apply", "special_apply_end", "special_apply")), default="")
+        if last >= today:
+            seen.setdefault(nid, L)
+    out = []
+    for nid, L in sorted(seen.items()):
+        rate = L.get("contract_rate")
+        detail = (f"{L.get('name', '')} · 접수 마감 {L.get('apply_end') or L.get('apply')} · 화면 계약금 "
+                  f"{'%g%%' % round(rate * 100, 1) if isinstance(rate, (int, float)) else '없음'}(공고문에서 못 읽음) · "
+                  f"금액 줄 % 별 줄 수 {json.dumps(rows.get(nid) or {}, ensure_ascii=False)} — 원문 evidence/notices/{nid}.txt 확인")
+        out.append(_sig(f"pay-missed:{nid}", "parse", "evidence/qa/pay-audit.json flags.missed",
+                        f"{nid} {str(L.get('name', ''))[:30]} · 계약금 비율 못 읽음(접수 안 끝남)", detail, "P2"))
+    return out
+
+
 def from_handoff(root: Path) -> dict:
     t = _read(root / "HANDOFF.md")
     i = t.find("## 진행 중인 일")
@@ -198,8 +229,14 @@ def loop_prs(prs: list[dict]) -> list[dict]:
     return out
 
 
-def collect(root: Path, use_gh: bool = False) -> dict:
-    sigs = from_verify_status(root) + from_run_log(root) + from_blind_audit(root) + from_config(root)
+def _today_kst() -> str:
+    from datetime import datetime, timedelta, timezone
+    return datetime.now(timezone(timedelta(hours=9))).date().isoformat()
+
+
+def collect(root: Path, use_gh: bool = False, today: str | None = None) -> dict:
+    sigs = (from_verify_status(root) + from_run_log(root) + from_blind_audit(root) + from_config(root)
+            + from_pay_audit(root, today or _today_kst()))
     res = {"signals": sigs, "handoff": from_handoff(root), "loop_prs": [], "gh": use_gh, "gh_ok": None}
     if use_gh:
         issues, ok = [], True
