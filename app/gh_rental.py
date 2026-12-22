@@ -121,7 +121,7 @@ def alt_text(c, files: list[dict], no: str, msg: str, tp: Path) -> tuple[Optiona
     한글 파일이 여럿인 공고(GH-65449 단지별 공고문 4개)는 첫 파일만 읽고 그 사실을 기록에 적는다. (글, 기록용 문장, 글자 인식본 글자 수, 게시글 본문)"""
     from app.hwpx_text import hwpx_to_text
     from app.notice_alt import hwp_to_text, ocr_pdf
-    for ext, fn in ((".hwpx", hwpx_to_text), (".hwp", hwp_to_text)):
+    for ext, fn in ((".hwpx", hwpx_to_text), (".hwp", lambda d: hwp_to_text(d, feature_on("hwp_dist")))):   # 기능 hwp_dist: 배포용 문서도 풀어 읽음
         docs = [f for f in files if str(f.get("name", "")).lower().endswith(ext) and re.search(r"공고", f["name"]) and not re.search(r"명단|서식|양식|신청서", f["name"])][:6]
         got, bad = [], []
         for h in docs:     # 단지별 공고문이 여럿이면(GH-65449 4개) 모두 읽어 '═══ 파일 이름 ═══' 줄로 나눠 한 글로 둔다

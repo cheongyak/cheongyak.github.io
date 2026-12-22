@@ -135,8 +135,40 @@ def _section_text(sec: bytes) -> str:
     return "\n".join(lines)
 
 
-def hwp_to_text(data: bytes) -> tuple[Optional[str], str]:
-    """옛 .hwp(HWP 5.0) 바이트 → (글, 기록용 문장). 글자가 500자 미만이면 못 읽은 것으로 본다(PDF·HWPX 와 같은 기준)."""
+def _dist_plain(raw: bytes) -> bytes:
+    """배포용 문서 구역 풀기 (2026-12-23 운영자 '1234전부진행' — ② 배포용 HWP 를 풀어 읽기. GH-65449 장기전세 공고문 4개).
+    구역 맨 앞 레코드(태그 28, 256바이트)가 열쇠 자료: 앞 4바이트가 씨앗, 나머지는 MSVC rand() 로 만든 값과 XOR 되어 있다.
+    푼 자료의 4 + (씨앗 & 15) 자리부터 16바이트가 AES-128(ECB) 열쇠이고, 레코드 뒤 나머지가 암호문이다 (공개된 hwp 읽기 도구들과 같은 방식)."""
+    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+    h = struct.unpack_from("<I", raw, 0)[0]
+    if (h & 0x3FF) != 28 or ((h >> 20) & 0xFFF) != 256 or len(raw) < 260:
+        raise ValueError("배포용 열쇠 자료 없음")
+    d = bytearray(raw[4:260])
+    seed = struct.unpack_from("<I", d, 0)[0]
+    st = seed
+
+    def rnd() -> int:
+        nonlocal st
+        st = (st * 214013 + 2531011) & 0xFFFFFFFF
+        return (st >> 16) & 0x7FFF
+    n = key = 0
+    for i in range(256):
+        if n == 0:
+            key = rnd() & 0xFF
+            n = (rnd() & 0xF) + 1
+        if i >= 4:
+            d[i] ^= key
+        n -= 1
+    off = 4 + (seed & 0xF)
+    body = raw[260:]
+    body = body[: len(body) // 16 * 16]
+    dec = Cipher(algorithms.AES(bytes(d[off:off + 16])), modes.ECB()).decryptor()
+    return dec.update(body) + dec.finalize()
+
+
+def hwp_to_text(data: bytes, allow_dist: bool = True) -> tuple[Optional[str], str]:
+    """옛 .hwp(HWP 5.0) 바이트 → (글, 기록용 문장). 글자가 500자 미만이면 못 읽은 것으로 본다(PDF·HWPX 와 같은 기준).
+    배포용 문서는 allow_dist(기능 hwp_dist) 일 때만 풀어 읽는다."""
     if not data:
         return None, "HWP 빈 파일"
     if data[:2] == b"PK":
@@ -151,21 +183,25 @@ def hwp_to_text(data: bytes) -> tuple[Optional[str], str]:
         flags = struct.unpack_from("<I", head, 36)[0]
         if flags & 2:
             return None, "암호가 걸린 HWP"
-        if flags & 4:
+        dist = bool(flags & 4)       # 배포용 문서: 본문이 ViewText/Section* 에 암호화되어 있다
+        if dist and not allow_dist:
             return None, "배포용 HWP(본문이 암호화되어 있음)"
-        secs = sorted((p for p in cfb.paths if p.startswith("BodyText/Section")), key=lambda p: int(p[len("BodyText/Section"):] or 0))
+        base = "ViewText/Section" if dist else "BodyText/Section"
+        secs = sorted((p for p in cfb.paths if p.startswith(base)), key=lambda p: int(p[len(base):] or 0))
         if not secs:
-            return None, "HWP 본문(BodyText/Section*) 없음"
+            return None, f"HWP 본문({base}*) 없음"
         parts = []
         for p in secs:
             raw = cfb.read(p) or b""
-            parts.append(_section_text(zlib.decompress(raw, -15) if flags & 1 else raw))
+            if dist:
+                raw = _dist_plain(raw)
+            parts.append(_section_text(zlib.decompressobj(-15).decompress(raw) if flags & 1 else raw))
         t = "\n".join(x for x in parts if x)
     except Exception as e:
         return None, f"HWP 해석 실패 {e.__class__.__name__}"
     if len(t) < 500:
         return None, f"글자를 못 읽는 HWP({len(t)}자)"
-    return t, f"HWP 읽음 {len(t)}자"
+    return t, f"HWP 읽음 {len(t)}자" + ("(배포용 문서)" if dist else "")
 
 
 def ocr_pdf(data: bytes, max_pages: int = 40, lang: str = "kor+eng") -> tuple[Optional[str], str]:

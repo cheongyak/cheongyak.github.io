@@ -28,11 +28,17 @@ def cfb(streams: dict) -> bytes:
     """시험용 복합 문서: 512바이트 구역, 작은 스트림 없이(cutoff 0) FileHeader 와 BodyText/Section* 를 담는다."""
     names = list(streams)
     secs = [n for n in names if n.startswith("BodyText/")]
+    views = [n for n in names if n.startswith("ViewText/")]
     ents = [("Root Entry", 5, FREE, FREE, 1, b"")]
     ents.append(("FileHeader", 2, FREE, 2, FREE, streams["FileHeader"]))
-    ents.append(("BodyText", 1, FREE, FREE, 3 if secs else FREE, b""))
+    vdir = 3 + len(secs)
+    ents.append(("BodyText", 1, FREE, vdir if views else FREE, 3 if secs else FREE, b""))
     for i, n in enumerate(secs):
         ents.append((n.split("/")[1], 2, FREE, 4 + i if i + 1 < len(secs) else FREE, FREE, streams[n]))
+    if views:
+        ents.append(("ViewText", 1, FREE, FREE, vdir + 1, b""))
+        for i, n in enumerate(views):
+            ents.append((n.split("/")[1], 2, FREE, vdir + 2 + i if i + 1 < len(views) else FREE, FREE, streams[n]))
     dir_secs = (len(ents) * 128 + 511) // 512
     fat, blobs, starts = [], [], []
     nxt = 1 + dir_secs                       # 0 = FAT, 1.. = 디렉터리
@@ -97,7 +103,7 @@ def test_hwp_text_uncompressed_two_sections_and_long_record():
 
 @pytest.mark.parametrize("flags,word", [(3, "암호"), (5, "배포용")])
 def test_hwp_text_locked_says_why(flags, word):
-    t, m = notice_alt.hwp_to_text(hwp([LINE] * 12, flags=flags))
+    t, m = notice_alt.hwp_to_text(hwp([LINE] * 12, flags=flags), allow_dist=False)
     assert t is None and word in m
 
 
@@ -202,3 +208,38 @@ def test_screen_shows_notice_miss_behind_switch():
     f = json.loads((ROOT / "docs/config.json").read_text(encoding="utf-8"))["features"]
     assert f.get("notice_alt") is True
 
+
+
+def dist_hwp(paras: list, seed: int = 0x1234ABCD, broken: bool = False) -> bytes:
+    """시험용 배포용 문서: ViewText/Section0 = 열쇠 레코드(태그 28, 256바이트) + AES-128(ECB) 암호문(압축한 본문)."""
+    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+    plain = bytearray(struct.pack("<I", seed) + bytes((i * 7 + 3) & 0xFF for i in range(252)))
+    off = 4 + (seed & 0xF)
+    key = bytes(plain[off:off + 16])
+    st, n, k, enc = seed, 0, 0, bytearray(plain)
+    for i in range(256):
+        if n == 0:
+            st = (st * 214013 + 2531011) & 0xFFFFFFFF
+            k = (st >> 16) & 0xFF
+            st = (st * 214013 + 2531011) & 0xFFFFFFFF
+            n = ((st >> 16) & 0xF) + 1
+        if i >= 4:
+            enc[i] ^= k
+        n -= 1
+    co = zlib.compressobj(9, zlib.DEFLATED, -15)
+    body = co.compress(b"".join(para(p) for p in paras)) + co.flush()
+    body += b"\0" * (-len(body) % 16)
+    e = Cipher(algorithms.AES(key), modes.ECB()).encryptor()
+    sec = (b"\0" * 4 if broken else struct.pack("<I", 28 | (256 << 20))) + bytes(enc) + e.update(body) + e.finalize()
+    fh = b"HWP Document File".ljust(32, b"\0") + struct.pack("<II", 0x05010000, 5) + b"\0" * 216
+    return cfb({"FileHeader": fh, "BodyText/Section0": b"\0" * 16, "ViewText/Section0": sec})
+
+
+def test_hwp_distribution_doc_is_read_only_with_switch():
+    """기능 hwp_dist (2026-12-23 운영자 '1234전부진행' ②): 배포용 문서(GH-65449 장기전세 공고문)는 스위치가 켜져 있을 때만 풀어 읽는다"""
+    d = dist_hwp(["신청접수 2026.12.28(월) ~ 2026.12.30(수)"] + [LINE] * 12)
+    assert notice_alt.hwp_to_text(d, allow_dist=False) == (None, "배포용 HWP(본문이 암호화되어 있음)")
+    t, m = notice_alt.hwp_to_text(d)
+    assert t and m.endswith("(배포용 문서)") and "신청접수 2026.12.28(월) ~ 2026.12.30(수)" in t and t.count("무주택세대구성원") == 12
+    t, m = notice_alt.hwp_to_text(dist_hwp([LINE] * 12, broken=True))
+    assert t is None and "해석 실패" in m                       # 열쇠 자료가 없으면 추측하지 않는다

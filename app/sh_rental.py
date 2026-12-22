@@ -114,7 +114,7 @@ def alt_text(c, files: list[dict], pdf: Optional[dict], seq: str, msg: str) -> t
     if (h := pick_hwp(files)):
         try:
             p = get(h)
-            t, m = hwp_to_text(p.content) if p.status_code == 200 else (None, f"HWP 받기 HTTP {p.status_code}")
+            t, m = hwp_to_text(p.content, feature_on("hwp_dist")) if p.status_code == 200 else (None, f"HWP 받기 HTTP {p.status_code}")
         except Exception as e:
             t, m = None, f"HWP 받기 실패 {e.__class__.__name__}"
         if t:
