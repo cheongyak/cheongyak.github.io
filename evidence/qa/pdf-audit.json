@@ -1,22 +1,71 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-22",
  "page_cap": 300,
- "notices": 63,
+ "notices": 65,
  "with_problem": 0,
  "kinds": {},
- "errors": [
-  {
-   "notice": "2026000592",
-   "name": "경북도청 푸르지오 퍼스티온",
-   "error": "RemoteProtocolError: Server disconnected without sending a response."
-  },
-  {
-   "notice": "2026000590",
-   "name": "두산위브 시그니처 광양",
-   "error": "RemoteProtocolError: Server disconnected without sending a response."
-  }
- ],
+ "errors": [],
  "results": [
+  {
+   "notice": "2026000613",
+   "name": "장안 솔렌시아 아파트",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000613&pblancNo=2026000613",
+   "attachments": 1,
+   "pdfs": 1,
+   "attachment_list": [
+    {
+     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000613&pblancNo=2026000613&atchmnflSeqNo=2037012&atchmnflSn=9",
+     "bytes": 1004294,
+     "pages": 44,
+     "chars": 87483,
+     "head": "- 1 - ※ 단지 주요정보 (분양문의) 02-2245-5600 주택유형 해당지역 기타지역 규제지역여부 민영 서울특별시 2년 이상 계속 거주자 "
+    }
+   ],
+   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000613&pblancNo=2026000613&atchmnflSeqNo=2037012&atchmnflSn=9",
+   "pages": 44,
+   "pages_read": 44,
+   "chars_read": 87526,
+   "empty_pages": [],
+   "chars_per_page_min": 277,
+   "fields": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 10,
+    "account_months": 24,
+    "residence": {
+     "area": "서울특별시",
+     "months": 24,
+     "since": "2024-12-21"
+    }
+   },
+   "fields_merged": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 10,
+    "account_months": 24,
+    "residence": {
+     "area": "서울특별시",
+     "months": 24,
+     "since": "2024-12-21"
+    }
+   },
+   "fields_pdfium": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 10,
+    "account_months": 24,
+    "residence": {
+     "area": "서울특별시",
+     "months": 24,
+     "since": "2024-12-21"
+    }
+   },
+   "pdfium_chars": 87168,
+   "problem": []
+  },
   {
    "notice": "2026000648",
    "name": "수원당수지구 B-3블록 공공분양주택",
@@ -25,18 +74,18 @@
    "pdfs": 1,
    "attachment_list": [
     {
-     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70032000",
-     "bytes": 1467054,
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70098414",
+     "bytes": 1455438,
      "pages": 46,
-     "chars": 179351,
+     "chars": 179397,
      "head": "- 1 - 수원당수지구 수원당수지구 수원당수지구 수원당수지구 수원당수지구 수원당수지구 수원당수지구 수원당수지구 수원당수지구 수원당수지구 수원당수",
      "via": "LH청약플러스"
     }
    ],
-   "chosen": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70032000",
+   "chosen": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70098414",
    "pages": 46,
    "pages_read": 46,
-   "chars_read": 179396,
+   "chars_read": 179442,
    "empty_pages": [],
    "chars_per_page_min": 998,
    "fields": {
@@ -111,7 +160,7 @@
      ]
     }
    },
-   "pdfium_chars": 177592,
+   "pdfium_chars": 177618,
    "problem": []
   },
   {
@@ -1816,7 +1865,65 @@
   {
    "notice": "2026000592",
    "name": "경북도청 푸르지오 퍼스티온",
-   "error": "RemoteProtocolError: Server disconnected without sending a response."
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000592&pblancNo=2026000592",
+   "attachments": 1,
+   "pdfs": 1,
+   "attachment_list": [
+    {
+     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000592&pblancNo=2026000592&atchmnflSeqNo=2024049&atchmnflSn=7",
+     "bytes": 1181529,
+     "pages": 76,
+     "chars": 164260,
+     "head": "- 1 - 1 공통 유의사항 ■ 한국부동산원 청약홈 콜센터는 청약홈 홈페이지(www.applyhome.co.kr) 이용안내 및 기본적인 청약자격"
+    }
+   ],
+   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000592&pblancNo=2026000592&atchmnflSeqNo=2024049&atchmnflSn=7",
+   "pages": 76,
+   "pages_read": 76,
+   "chars_read": 164335,
+   "empty_pages": [],
+   "chars_per_page_min": 337,
+   "fields": {
+    "need_head": false,
+    "price_cap": true,
+    "residence_duty": 0,
+    "rewin_years": 10,
+    "account_months": 6,
+    "ext": 0.0793,
+    "residence": {
+     "area": "경상북도 예천군",
+     "months": 0,
+     "since": null
+    }
+   },
+   "fields_merged": {
+    "need_head": false,
+    "price_cap": true,
+    "residence_duty": 0,
+    "rewin_years": 10,
+    "account_months": 6,
+    "ext": 0.0793,
+    "residence": {
+     "area": "경상북도 예천군",
+     "months": 0,
+     "since": null
+    }
+   },
+   "fields_pdfium": {
+    "need_head": false,
+    "price_cap": true,
+    "residence_duty": 0,
+    "rewin_years": 10,
+    "account_months": 6,
+    "ext": 0.0793,
+    "residence": {
+     "area": "경상북도 예천군",
+     "months": 0,
+     "since": null
+    }
+   },
+   "pdfium_chars": 161835,
+   "problem": []
   },
   {
    "notice": "2026000589",
@@ -2643,7 +2750,62 @@
   {
    "notice": "2026000590",
    "name": "두산위브 시그니처 광양",
-   "error": "RemoteProtocolError: Server disconnected without sending a response."
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000590&pblancNo=2026000590",
+   "attachments": 1,
+   "pdfs": 1,
+   "attachment_list": [
+    {
+     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000590&pblancNo=2026000590&atchmnflSeqNo=2016073&atchmnflSn=3",
+     "bytes": 1698944,
+     "pages": 64,
+     "chars": 164673,
+     "head": "- 1 - ※ 전남광주통합특별시의 광양시에서 공급되는 주택은 기존 전라남도 광양시와 동일한 주택건설지역 기준 및 예치금 기준이 적용됨을 알려드립"
+    }
+   ],
+   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000590&pblancNo=2026000590&atchmnflSeqNo=2016073&atchmnflSn=3",
+   "pages": 64,
+   "pages_read": 64,
+   "chars_read": 164736,
+   "empty_pages": [],
+   "chars_per_page_min": 415,
+   "fields": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "account_months": 6,
+    "residence": {
+     "area": "전라남도 광양시",
+     "months": 6,
+     "since": "2026-05-20"
+    }
+   },
+   "fields_merged": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "account_months": 6,
+    "residence": {
+     "area": "전라남도 광양시",
+     "months": 6,
+     "since": "2026-05-20"
+    }
+   },
+   "fields_pdfium": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "account_months": 6,
+    "residence": {
+     "area": "전라남도 광양시",
+     "months": 6,
+     "since": "2026-05-20"
+    }
+   },
+   "pdfium_chars": 163613,
+   "problem": []
   },
   {
    "notice": "2026000510",
@@ -2805,7 +2967,8 @@
      "area": "남양주시",
      "months": 12,
      "since": "2025-11-19"
-    }
+    },
+    "pub_limits_kind": null
    },
    "fields_merged": {
     "need_head": false,
@@ -2957,6 +3120,120 @@
     "pub_limits_kind": "town"
    },
    "pdfium_chars": 135042,
+   "problem": []
+  },
+  {
+   "notice": "2026910330",
+   "name": "호반써밋 초량",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910330&pblancNo=2026910330",
+   "attachments": 1,
+   "pdfs": 1,
+   "attachment_list": [
+    {
+     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910330&pblancNo=2026910330&atchmnflSeqNo=2066038&atchmnflSn=1",
+     "bytes": 315720,
+     "pages": 12,
+     "chars": 22749,
+     "head": "- 1 - 호반써밋 초량 무순위(사후) 입주자모집공고 구 글 플 레 이 스 토 어애플앱스토어 청약Home 앱 설치 바로가기 ※ 단지 주요정보 ("
+    }
+   ],
+   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910330&pblancNo=2026910330&atchmnflSeqNo=2066038&atchmnflSn=1",
+   "pages": 12,
+   "pages_read": 12,
+   "chars_read": 22760,
+   "empty_pages": [],
+   "chars_per_page_min": 645,
+   "fields": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "residence": {
+     "area": null,
+     "months": 0,
+     "since": null
+    }
+   },
+   "fields_merged": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "residence": {
+     "area": null,
+     "months": 0,
+     "since": null
+    }
+   },
+   "fields_pdfium": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "residence": {
+     "area": null,
+     "months": 0,
+     "since": null
+    }
+   },
+   "pdfium_chars": 22336,
+   "problem": []
+  },
+  {
+   "notice": "2026910326",
+   "name": "아르뮤제자이",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910326&pblancNo=2026910326",
+   "attachments": 1,
+   "pdfs": 1,
+   "attachment_list": [
+    {
+     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910326&pblancNo=2026910326&atchmnflSeqNo=2068000&atchmnflSn=2",
+     "bytes": 336873,
+     "pages": 10,
+     "chars": 21222,
+     "head": "- 1 - ※ 단지 주요정보 (분양문의) 1833-3367 주택유형 규제지역여부 무순위(사후) 자격요건 민영 비규제지역 무순위(사후) 입주자모집"
+    }
+   ],
+   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910326&pblancNo=2026910326&atchmnflSeqNo=2068000&atchmnflSn=2",
+   "pages": 10,
+   "pages_read": 10,
+   "chars_read": 21231,
+   "empty_pages": [],
+   "chars_per_page_min": 258,
+   "fields": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "residence": {
+     "area": null,
+     "months": 0,
+     "since": null
+    }
+   },
+   "fields_merged": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "residence": {
+     "area": null,
+     "months": 0,
+     "since": null
+    }
+   },
+   "fields_pdfium": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "residence": {
+     "area": null,
+     "months": 0,
+     "since": null
+    }
+   },
+   "pdfium_chars": 21169,
    "problem": []
   },
   {
@@ -3815,63 +4092,6 @@
     }
    },
    "pdfium_chars": 23295,
-   "problem": []
-  },
-  {
-   "notice": "2026930047",
-   "name": "청량리 롯데캐슬 하이루체",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930047&pblancNo=2026930047",
-   "attachments": 1,
-   "pdfs": 1,
-   "attachment_list": [
-    {
-     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026930047&pblancNo=2026930047&atchmnflSeqNo=2027014&atchmnflSn=3",
-     "bytes": 256318,
-     "pages": 11,
-     "chars": 20272,
-     "head": "- 1 - ※ 단지 주요정보 (분양문의) 02-3295-5769 주택유형 규제지역여부 거주요건 재당첨제한 민영 투기과열지구/청약과열지역 서울특별"
-    }
-   ],
-   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026930047&pblancNo=2026930047&atchmnflSeqNo=2027014&atchmnflSn=3",
-   "pages": 11,
-   "pages_read": 11,
-   "chars_read": 20282,
-   "empty_pages": [],
-   "chars_per_page_min": 1271,
-   "fields": {
-    "need_head": true,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "residence": {
-     "area": "서울특별시",
-     "months": 0,
-     "since": null
-    }
-   },
-   "fields_merged": {
-    "need_head": true,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "residence": {
-     "area": "서울특별시",
-     "months": 0,
-     "since": null
-    }
-   },
-   "fields_pdfium": {
-    "need_head": true,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "residence": {
-     "area": "서울특별시",
-     "months": 0,
-     "since": null
-    }
-   },
-   "pdfium_chars": 20391,
    "problem": []
   }
  ]
