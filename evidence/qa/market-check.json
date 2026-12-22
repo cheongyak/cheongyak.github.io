@@ -1,10 +1,182 @@
 {
  "date": "2026-12-23",
- "checked": 0,
- "fails": 0,
- "comps_checked": 0,
- "items": [],
- "unchecked": "원자료를 받지 못함",
+ "checked": 8,
+ "fails": 5,
+ "comps_checked": 64,
+ "items": [
+  {
+   "id": "2026910313-158.9937D",
+   "name": "아크메르 동탄 99",
+   "lawd": "41597",
+   "app": {
+    "mkt_basis": "district_large_ppa",
+    "mkt_base": 15.37,
+    "mkt_low": 12.45,
+    "mkt_count": 37
+   },
+   "raw": {
+    "basis": "district_large_ppa",
+    "base": 15.37,
+    "low": 12.45,
+    "count": 37
+   },
+   "comps": 8,
+   "bad": []
+  },
+  {
+   "id": "2026910313-162.9999C",
+   "name": "아크메르 동탄 99",
+   "lawd": "41597",
+   "app": {
+    "mkt_basis": "district_large_ppa",
+    "mkt_base": 15.76,
+    "mkt_low": 12.77,
+    "mkt_count": 37
+   },
+   "raw": {
+    "basis": "district_large_ppa",
+    "base": 15.76,
+    "low": 12.77,
+    "count": 37
+   },
+   "comps": 8,
+   "bad": []
+  },
+  {
+   "id": "2026910314-084.5396A",
+   "name": "천왕역 모아엘가 트레뷰(12차)",
+   "lawd": "11530",
+   "app": {
+    "mkt_basis": "district_newbuild",
+    "mkt_base": 8.4,
+    "mkt_low": 7.9,
+    "mkt_count": 33
+   },
+   "raw": {
+    "basis": "district_newbuild",
+    "base": 8.4,
+    "low": 7.9,
+    "count": 34
+   },
+   "comps": 8,
+   "bad": [
+    "거래 수 33 ≠ 원자료 34"
+   ]
+  },
+  {
+   "id": "2026910314-084.8949B",
+   "name": "천왕역 모아엘가 트레뷰(12차)",
+   "lawd": "11530",
+   "app": {
+    "mkt_basis": "district_newbuild",
+    "mkt_base": 8.4,
+    "mkt_low": 7.9,
+    "mkt_count": 33
+   },
+   "raw": {
+    "basis": "district_newbuild",
+    "base": 8.4,
+    "low": 7.9,
+    "count": 34
+   },
+   "comps": 8,
+   "bad": [
+    "거래 수 33 ≠ 원자료 34"
+   ]
+  },
+  {
+   "id": "2026910315-059.9670A",
+   "name": "중앙하이츠 구성 플랫폼시티",
+   "lawd": "41463",
+   "app": {
+    "mkt_basis": "district_newbuild",
+    "mkt_base": 6.5,
+    "mkt_low": 4.45,
+    "mkt_count": 64
+   },
+   "raw": {
+    "basis": "near_newbuild",
+    "base": 8.3,
+    "low": 8.1,
+    "count": 7
+   },
+   "comps": 8,
+   "bad": [
+    "근거 종류 district_newbuild ≠ 원자료 near_newbuild",
+    "mkt_base 6.5 ≠ 원자료 8.3",
+    "mkt_low 4.45 ≠ 원자료 8.1",
+    "거래 수 64 ≠ 원자료 7",
+    "근거 거래 7건이 원자료(해제·직거래 뺀 같은 조건)에 없음: 용인기흥 우방아이유쉘 2026-12-12 4.95억, 신흥덕롯데캐슬레이시티 2026-12-11 6.95억, 영통로효성해링턴플레이스1차 2026-12-09 7.9억"
+   ]
+  },
+  {
+   "id": "2026910315-074.9857 ",
+   "name": "중앙하이츠 구성 플랫폼시티",
+   "lawd": "41463",
+   "app": {
+    "mkt_basis": "district_newbuild",
+    "mkt_base": 7.22,
+    "mkt_low": 6.39,
+    "mkt_count": 72
+   },
+   "raw": {
+    "basis": "district_newbuild",
+    "base": 7.2,
+    "low": 6.4,
+    "count": 73
+   },
+   "comps": 8,
+   "bad": [
+    "mkt_base 7.22 ≠ 원자료 7.2",
+    "mkt_low 6.39 ≠ 원자료 6.4",
+    "거래 수 72 ≠ 원자료 73"
+   ]
+  },
+  {
+   "id": "2026910315-079.9780 ",
+   "name": "중앙하이츠 구성 플랫폼시티",
+   "lawd": "41463",
+   "app": {
+    "mkt_basis": "district_newbuild",
+    "mkt_base": 7.75,
+    "mkt_low": 7.25,
+    "mkt_count": 9
+   },
+   "raw": {
+    "basis": "district_newbuild",
+    "base": 7.75,
+    "low": 7.25,
+    "count": 9
+   },
+   "comps": 8,
+   "bad": []
+  },
+  {
+   "id": "2026910315-084.9932 ",
+   "name": "중앙하이츠 구성 플랫폼시티",
+   "lawd": "41463",
+   "app": {
+    "mkt_basis": "district_newbuild",
+    "mkt_base": 9.49,
+    "mkt_low": 7.42,
+    "mkt_count": 113
+   },
+   "raw": {
+    "basis": "dong_newbuild",
+    "base": 14.48,
+    "low": 7.85,
+    "count": 7
+   },
+   "comps": 8,
+   "bad": [
+    "근거 종류 district_newbuild ≠ 원자료 dong_newbuild",
+    "mkt_base 9.49 ≠ 원자료 14.48",
+    "mkt_low 7.42 ≠ 원자료 7.85",
+    "거래 수 113 ≠ 원자료 7",
+    "근거 거래 7건이 원자료(해제·직거래 뺀 같은 조건)에 없음: 기흥역더샵 2026-12-16 11.4억, 기흥푸르지오포레피스 2026-12-13 7.2억, 기흥푸르지오포레피스 2026-12-12 7.37억"
+   ]
+  }
+ ],
  "_data": {
   "listings": "ee072f023444"
  }
