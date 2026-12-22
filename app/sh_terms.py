@@ -181,7 +181,8 @@ def parse_jeonse(text: str) -> dict | None:
         issues.append("서울 거주·무주택세대구성원 문장 못 찾음")
     extra = re.search(r"([가-힣]+지구)는 ([가-힣]+시) 거주자 포함", t)
     small = re.search(r"60㎡ 이하 \(건설형 3·4순위, 매입형\)(.{0,600}?)60㎡ 초과", t)
-    big = re.search(r"60㎡ 초과 가구원수별(.{0,700}?)(?:★|➜)", t)
+    # 제52차(SH-315155, 2026-12-21 공고): '60㎡ 초과 - 우선공급 포함 가구원수별 …' — 제목에 '- 우선공급 포함' 이 붙음
+    big = re.search(r"60㎡ 초과 (?:- ?우선공급 포함 )?가구원수별(.{0,700}?)(?:★|➜)", t)
     pcts = {}
     for name, seg in (("small", small), ("big", big)):
         if not seg:

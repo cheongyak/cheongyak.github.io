@@ -149,3 +149,14 @@ def test_youth_safe_rules():
     assert [g for g in r["groups"] if g["key"] == "지원대상한부모"][0]["exempt"] is False
     old = (ROOT / "evidence/qa/sh-archive/298207.txt").read_text(encoding="utf-8", errors="replace")   # 2025년 3차: 지난해 소득표
     assert [g for g in parse_youth_safe(old)["groups"] if g["key"] == "청년"][0]["income_pct"] is None
+
+
+def test_jeonse_52_big_table_title():
+    """제52차 장기전세(SH-315155, 2026-12-21 공고): 60㎡ 초과 소득표 제목이 '60㎡ 초과 - 우선공급 포함 가구원수별 …' 로 바뀌어 소득 기준을 못 읽던 것 (2026-12-22).
+    원문을 세션이 직접 읽음 — evidence/sh/315155.txt: '60㎡ 이하 (건설형 3·4순위, 매입형) - 우선공급 포함 … 기준 105% … 맞벌이인 경우 140%',
+    '60㎡ 초과 - 우선공급 포함 … 기준 150% … 맞벌이인 경우 200%', '총자산 66,200만원 이하 자동차 4,542만원 이하'."""
+    from app.sh_terms import parse_jeonse
+    r = parse_jeonse(_text("315155"))
+    assert r["issues"] == []
+    assert [(g["key"], g["income_pct"]["3+"], g["dual_add"], g["asset_manwon"], g["car_manwon"]) for g in r["groups"]] == \
+        [("일반·60이하", 105, 35, 66200, 4542), ("일반·60초과", 150, 50, 66200, 4542)]
