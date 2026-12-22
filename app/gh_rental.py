@@ -106,6 +106,62 @@ def pick_pdf(files: list[dict]) -> Optional[dict]:
     return pdfs[0] if pdfs else None
 
 
+APPLY = "https://apply.gh.or.kr"
+APPLY_LIST = APPLY + "/sb/sr/sr7150/selectPbancRentHouseList.do"      # GH주택청약센터 > 청약공고 > 임대주택
+APPLY_DETAIL = APPLY + "/sb/sr/sr7150/selectPbancDetailView.do"
+
+
+def _title_key(s: str) -> str:
+    """제목 견주기용: 괄호·대괄호 말머리, '공고', 띄어쓰기·기호를 뺀 글"""
+    return re.sub(r"공고|[^0-9A-Za-z가-힣]", "", re.sub(r"\[[^\]]*\]", "", s or ""))
+
+
+def apply_rows(page: str) -> list[dict]:
+    """GH주택청약센터 청약공고 목록 한 쪽 → [{'pbancNo','kind','type','title','posted','close'}] (구조 확인 evidence/qa/gh-apply/, 2026-12-23)"""
+    out = []
+    for m in re.finditer(r"<a\b[^>]*class=\"text_cut\"[^>]*data-previewYn=\"([^\"]*)\"[^>]*data-pbancNo=\"(\d+)\"[^>]*data-pbancKndCd=\"([^\"]*)\"[^>]*data-bizTyNm=\"([^\"]*)\"[^>]*>(.*?)</a>(.*?)</tr>", page, re.S):
+        ds = re.findall(r"(20\d\d-\d\d-\d\d)", m.group(6))
+        out.append({"previewYn": m.group(1), "pbancNo": m.group(2), "kind": m.group(3), "type": html.unescape(m.group(4)),
+                    "title": re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", m.group(5)))).strip(),
+                    "posted": ds[0] if ds else None, "close": ds[1] if len(ds) > 1 else None})
+    return out
+
+
+def apply_files(page: str) -> list[dict]:
+    """GH주택청약센터 공고 상세 → 공고문 파일 [{'name','url'}] ('공고문' 칸의 selectFileDown.do 링크와 '이름 (N Byte)')"""
+    out, seen = [], set()
+    for m in re.finditer(r"<a href=\"(https://apply(?:-cdn)?\.gh\.or\.kr/sr/sr\d+/selectFileDown\.do\?[^\"]+)\"\s*>\s*([^<]+?)\s*\(\d+ ?Byte\)", page):
+        url, name = html.unescape(m.group(1)), html.unescape(m.group(2)).strip()
+        if url not in seen:
+            seen.add(url)
+            out.append({"name": name, "url": url})
+    return out
+
+
+def apply_center(c, row: dict) -> tuple[list[dict], str, Optional[dict]]:
+    """게시글에 첨부가 없는 GH 공고의 공고문을 GH주택청약센터에서 찾는다 (기능 gh_apply, 2026-12-23 운영자 '1234전부진행' ① — GH-65394 안양냉천).
+    목록 첫 쪽에서 제목이 같고(말머리·'공고'·띄어쓰기 무시) 공고일이 같은 공고가 **하나뿐**일 때만 그 상세의 공고문 파일을 돌려준다. 아니면 빈 목록과 이유.
+    요청은 목록 1번 + 상세 1번 (robots.txt: 모두 허용). (파일 목록, 기록용 문장, 찾은 공고)"""
+    try:
+        rows = apply_rows(c.get(APPLY_LIST).text)
+    except Exception as e:
+        return [], f"GH주택청약센터 목록 받기 실패 {e.__class__.__name__}", None
+    k = _title_key(row.get("title", ""))
+    hit = [r for r in rows if len(k) >= 6 and (lambda t: t == k or (len(t) >= 6 and (t in k or k in t)))(_title_key(r["title"]))
+           and (not row.get("date") or not r["posted"] or r["posted"] == row["date"])]
+    if len(hit) != 1:
+        return [], f"GH주택청약센터 목록 {len(rows)}건에서 같은 공고를 {'못 찾음' if not hit else str(len(hit)) + '건 찾아 고르지 않음'}", None
+    h = hit[0]
+    try:
+        d = c.post(APPLY_DETAIL, data={"previewYn": h["previewYn"] or "N", "pbancNo": h["pbancNo"], "pbancKndCd": h["kind"], "bizTyNm": h["type"]})
+        files = apply_files(d.text) if d.status_code == 200 else []
+        if _title_key(h["title"]) not in _title_key(re.sub(r"<[^>]+>", " ", d.text)):
+            return [], f"GH주택청약센터 상세(공고 {h['pbancNo']}) 제목이 목록과 달라 쓰지 않음", None
+    except Exception as e:
+        return [], f"GH주택청약센터 상세 받기 실패 {e.__class__.__name__}", None
+    return files, f"GH주택청약센터 공고 {h['pbancNo']} '{h['title'][:30]}' 공고문 {len(files)}개", h
+
+
 def body_text(page: str, title: str) -> Optional[str]:
     """게시글 본문 글 — 제목 다음 '조회수 : N' 뒤부터 '이전글 :' 앞까지 (GH-65394 안양냉천: 첨부 없이 'GH주택청약센터를 참고' 한 문장뿐)."""
     t = re.sub(r"<script.*?</script>|<style.*?</style>|<!--.*?-->", " ", page, flags=re.S)
@@ -222,6 +278,12 @@ def main() -> int:
                     if not files:
                         (ROOT / "evidence/qa/gh").mkdir(parents=True, exist_ok=True)
                         (ROOT / "evidence/qa/gh" / f"view-{x['no']}.html").write_text(v.text[:300_000], encoding="utf-8")   # 원인 확인용
+                center = None
+                if not files and feature_on("gh_apply") and not tp.exists():   # 기능 gh_apply: 게시글에 첨부가 없으면 GH주택청약센터에서 같은 공고의 공고문을 찾는다
+                    files, cmsg, center = apply_center(c, x)
+                    log.append(f"[공고문] {nid} {cmsg}")
+                elif not files and feature_on("gh_apply") and (prev.get(nid) or {}).get("apply_center"):
+                    center, files = prev[nid]["apply_center"], [{"name": f["name"], "url": f["url"]} for f in prev[nid].get("files") or []]
                 text, msg = None, "공고문 PDF 없음"
                 if tp.exists():
                     text, msg = tp.read_text(encoding="utf-8"), "이전 글"
@@ -249,6 +311,8 @@ def main() -> int:
                 if not text and feature_on("notice_alt"):   # 기능 notice_alt (2026-12-22): HWPX → 옛 .hwp → 그림 PDF 글자 인식(참고용) → 첨부가 없으면 게시글 본문
                     text, msg, ocr_n, body = alt_text(c, files, x["no"], msg, tp)
                 rec = notice_record(x, files, text)
+                if center:
+                    rec["apply_center"] = {k: center.get(k) for k in ("pbancNo", "title", "posted", "close", "kind", "type", "previewYn")}   # 공고문 출처: GH주택청약센터
                 if not text and feature_on("notice_alt"):
                     rec["notice_miss"] = msg      # 화면 '공고문 미수집' 사유
                     if ocr_n:

@@ -4,6 +4,16 @@
 2026-09-29 12:55 이전 항목은 규칙을 만들기 전 작업을 커밋 기록으로 정리한 것이라 백업 브랜치가 없어요.
 그 시점으로 되돌릴 때는 해당 커밋 번호로 `git revert` 를 써요.
 
+## 2026-12-23 08:11 · 게시글에 첨부가 없는 GH 공고는 GH주택청약센터에서 공고문을 찾음 v1.103.0 (기능 gh_apply)
+- 요청: 운영자 '1234전부진행' (① GH주택청약센터(apply.gh.or.kr)를 수집 원천으로 더하기)
+- 확인(구조, evidence/qa/gh-apply/): robots.txt `User-agent: * / Allow: /*`. 첫 화면은 /co/coa/selectMainView.do 로 넘어감. 청약공고 > 임대주택 목록 = /sb/sr/sr7150/selectPbancRentHouseList.do (한 쪽 10건, 줄마다 data-pbancNo·공고일·마감일), 상세 = 같은 경로 selectPbancDetailView.do 에 pbancNo·pbancKndCd·bizTyNm·previewYn 을 POST, '공고문' 칸에 파일 링크(apply-cdn.gh.or.kr/sr/sr7150/selectFileDown.do, HWP·PDF 둘 다). 목록에 '안양냉천 경기행복주택 입주자 모집 공고'(공고 844, 2026-11-25 공고, 12-09 마감)가 있음
+- 변경: app/gh_rental.py — 게시글·상세에 첨부가 하나도 없는 GH 공고만 GH주택청약센터 목록 첫 쪽에서 제목(말머리·'공고'·띄어쓰기 무시)과 공고일이 같은 공고가 **하나뿐**일 때 그 상세의 공고문 파일을 받아 평소처럼 읽음(PDF 먼저). 여럿이거나 못 찾거나 받은 상세의 제목이 다르면 쓰지 않고 `[공고문]` 에 이유. 공고에 apply_center(공고 번호·제목·공고일·마감일)를 남김. 요청은 그런 공고 한 건에 목록 1번 + 상세 1번 + 파일 1번. 전체 목록을 새 공고 원천으로 훑지는 않음(공고 목록은 지금처럼 gh.or.kr 게시판)
+- 파일: app/gh_rental.py, docs/config.json, tests/test_gh_apply_20261223.py, tests/fixtures/gh_apply/(list.html·detail.html — 12-23 받은 화면 그대로), tools/gh_apply_probe.py(앞 커밋), docs/changelog.json, VERSIONS.md, FEATURES.md, HANDOFF.md, .claude/skills/cheongyakpass-ops/SKILL.md, WORK.md
+- 확인: pytest(받은 화면으로 목록 10건·안양냉천 줄·상세 파일 2개, 제목·공고일이 다르거나 여럿이면 쓰지 않음), judge_check, regress. 올린 뒤 GH 수집 결과는 다음 항목
+- 기능: gh_apply
+- 버전: v1.103.0
+- 백업: backup/20261223-0811
+
 ## 2026-12-23 08:10 · GH주택청약센터(apply.gh.or.kr) 구조 확인 도구
 - 요청: 운영자 '1234전부진행' (① GH주택청약센터를 수집 원천으로 더하기 — 먼저 자동 수집 허용 여부·구조 확인)
 - 변경: tools/gh_apply_probe.py — robots.txt, 첫 화면, 공고·모집 낱말이 있는 안쪽 화면 몇 개, 스크립트 주소 꼴을 요청 12번 이내(사이 1초)로 받아 evidence/qa/gh-apply/ 에 남김. '근거 자료 모으기'(probe.yml)에 단계 추가(실패해도 계속). 화면·수집 값은 바꾸지 않음. robots.txt 는 이 세션에서 열어 확인: `User-agent: * / Allow: /*`(전체 허용)
