@@ -1,0 +1,38 @@
+{
+ "at": "2026-12-23 08:05",
+ "base": "https://apply.gh.or.kr",
+ "requests": [
+  {
+   "url": "https://apply.gh.or.kr/robots.txt",
+   "final": "https://apply.gh.or.kr/robots.txt",
+   "status": 200,
+   "type": "text/plain",
+   "bytes": 24,
+   "saved": "robots.txt"
+  },
+  {
+   "url": "https://apply.gh.or.kr/",
+   "final": "https://apply.gh.or.kr/",
+   "status": 200,
+   "type": "text/html; charset=utf-8",
+   "bytes": 411,
+   "saved": "home.html"
+  },
+  {
+   "url": "https://apply.gh.or.kr/netfunnel/netfunnel.js",
+   "final": "https://apply.gh.or.kr/netfunnel/netfunnel.js",
+   "status": 200,
+   "type": "application/x-javascript",
+   "bytes": 86896,
+   "saved": "script1.js"
+  }
+ ],
+ "robots": "User-agent: *\r\nAllow: /*",
+ "home_title": "",
+ "home_text": " ",
+ "links": {},
+ "scripts": [
+  "https://apply.gh.or.kr/netfunnel/netfunnel.js"
+ ],
+ "script_paths": []
+}
