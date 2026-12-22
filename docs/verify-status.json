@@ -1,14 +1,9 @@
 {
- "at": "2026-12-22 18:48",
- "ok": false,
+ "at": "2026-12-22 19:20",
+ "ok": true,
  "collect_run": "2026-12-22 · 공고 240건",
  "banner": null,
- "flagged": {
-  "SH-315155": [
-   "자동 검증(임대 공고문 못 읽음): 일반·60이하 소득 기준을 공고문에서 읽지 못함 — 공고문 확인",
-   "자동 검증(임대 공고문 못 읽음): 일반·60초과 소득 기준을 공고문에서 읽지 못함 — 공고문 확인"
-  ]
- },
+ "flagged": {},
  "pending": [
   "임대 기관 거르기 화면",
   "경고 범위 화면",
@@ -21,38 +16,38 @@
  "freshness": [
   {
    "name": "분양",
-   "updated": "2026-12-22 18:31",
+   "updated": "2026-12-22 19:05",
    "hours": 0.3,
    "stale": false
   },
   {
    "name": "LH 임대",
    "updated": "2026-12-22 11:51",
-   "hours": 7.0,
+   "hours": 7.5,
    "stale": false
   },
   {
    "name": "SH 임대",
-   "updated": "2026-12-22 11:53",
-   "hours": 6.9,
+   "updated": "2026-12-22 18:36",
+   "hours": 0.7,
    "stale": false
   },
   {
    "name": "GH 임대",
    "updated": "2026-12-22 11:55",
-   "hours": 6.9,
+   "hours": 7.4,
    "stale": false
   },
   {
    "name": "공공지원 민간임대",
    "updated": "2026-12-22 12:00",
-   "hours": 6.8,
+   "hours": 7.3,
    "stale": false
   },
   {
    "name": "LH 주거복지·신혼희망",
    "updated": "2026-12-22 11:55",
-   "hours": 6.9,
+   "hours": 7.4,
    "stale": false
   }
  ],
@@ -93,7 +88,7 @@
   "lh_invariant_violations": 0,
   "lh_judge_qa_fails": null,
   "lh_screen_fails": null,
-  "lh_unread": 2,
+  "lh_unread": 0,
   "lh_pdf_merged_wrong": 0,
   "pay_audit_bad": 0,
   "parse_moved_changes": 0,
