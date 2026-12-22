@@ -70,6 +70,7 @@ jobs:
           # 새벽 5시 전 손 실행은 그날 매일 수집을 대신하지 않는다(2026-10-08 01:23 손 실행 뒤 05:30·06:50·08:50 예약이 모두 건너뛰어 하루 갱신이 빠짐) —
           # 알림은 05:30 매일 수집이 보내므로 여기서는 보내지 않는다 (같은 날 두 번 가지 않게)
           if [ "${{ github.event_name }}" != "schedule" ] && [ "$(TZ=Asia/Seoul date +%H)" -lt 5 ]; then export PUSH_SEND_TOKEN=""; echo "새벽 5시 전 손 실행 — 웹 푸시는 보내지 않음"; fi
+          if [ "$(cat docs/daily-pushed.txt 2>/dev/null)" = "$(TZ=Asia/Seoul date +%F)" ] && [ "${{ github.event_name }}" = "schedule" ]; then export PUSH_SEND_TOKEN=""; echo "오늘 알림은 앞 실행이 이미 보냄(실거래만 다시 받는 실행) — 웹 푸시는 보내지 않음"; fi
           python -m app.pipeline
       - name: 저장
         run: |
@@ -78,7 +79,14 @@ jobs:
           date +"%Y-%m-%d %H:%M" > docs/updated.txt
           # 매일 수집(예약·손 실행)이 돈 날짜 — 예비 예약 실행이 보고 건너뛴다. 코드 변경(push)으로 돈 실행은 적지 않는다(그날 새벽 수집을 대신하지 않음)
           # 새벽 5시 전 손 실행도 적지 않는다 — 적으면 그날 05:30 예약 수집이 건너뛰어 아침 갱신이 빠진다(2026-10-08)
-          if [ "${{ github.event_name }}" = "schedule" ] || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$(TZ=Asia/Seoul date +%H)" -ge 5 ]; }; then TZ=Asia/Seoul date +%F > docs/daily-run.txt; fi
+          # 기능 collect_retry (2026-12-22): 청약홈이 0건으로 답했거나 실거래 조회가 전부 실패한 실행은 '오늘 수집함'으로 적지 않는다 —
+          # 그래야 06:50·08:50 예비 예약 실행이 건너뛰지 않고 다시 받는다 (12/21·12/22 아침 0건, 12/18·12/21 실거래 성공 0건. 예약을 새로 늘리지 않음)
+          bad=$(python -c "import json;d=json.load(open('data/collect-state.json'));print('1' if d.get('applyhome_zero') or d.get('rtms_all_failed') else '')" 2>/dev/null || true)
+          if [ -n "$bad" ]; then echo "청약홈 0건 또는 실거래 전부 실패 — 오늘 수집 완료로 적지 않음(예비 실행이 다시 받음)"
+            # 공고는 받았고 실거래만 실패한 실행은 알림을 이미 보냈다 — 날짜를 적어 두어 같은 날 다시 도는 실행이 알림을 또 보내지 않게 한다
+            python -c "import json;d=json.load(open('data/collect-state.json'));exit(0 if not d.get('applyhome_zero') else 1)" 2>/dev/null && TZ=Asia/Seoul date +%F > docs/daily-pushed.txt
+            rm -f data/collect-state.json
+          elif [ "${{ github.event_name }}" = "schedule" ] || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$(TZ=Asia/Seoul date +%H)" -ge 5 ]; }; then TZ=Asia/Seoul date +%F > docs/daily-run.txt; fi
           # 지도 표시용 Client ID (사이트 주소가 등록된 키라 페이지에 들어가도 다른 곳에서는 쓸 수 없다. Secret 은 내보내지 않는다)
           if [ -n "$NCP_MAPS_CLIENT_ID" ]; then printf '{"naver_map_key":"%s"}\n' "$NCP_MAPS_CLIENT_ID" > docs/map.json; fi
           git config user.name "cheongyak-bot"

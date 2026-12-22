@@ -73,6 +73,7 @@ def target_of(name: str) -> Optional[str]:
 
 
 MARKET_CACHE = ROOT / "docs" / "market-cache.json"
+RETRY_WAITS = (60, 120, 180)   # 기능 collect_retry: 청약홈 0건·실거래 연결 실패 때 다시 해 보기 전 기다리는 초 (모두 6분)
 MARKET_FAIL_NOTE = "실거래가 조회에 실패해 시세를 계산하지 못했어요."
 MARKET_KEYS = ("mkt_low", "mkt_base", "mkt_note", "mkt_basis", "mkt_count", "mkt_direct_excluded", "mkt_comps",
                "jeonse", "jeonse_note", "jeonse_comps", "jeonse_weak")
@@ -845,6 +846,20 @@ def run(dry_run: bool = False, today: Optional[date] = None, read_notices: bool 
     import time
     t0 = time.monotonic()
     raws = list(iter_open_listings(ah, today.isoformat(), since))
+    state = {"applyhome_zero": False, "rtms_all_failed": False}   # 기능 collect_retry — 예비 예약 실행이 다시 돌지 정하는 값 (data/collect-state.json)
+    if not raws and feature_on("collect_retry") and not dry_run:
+        # 2026-12-22 (운영자 '12/21·12/22 아침 청약홈 0건 — 원인을 찾아 고쳐 줘'): 청약홈 API 가 HTTP 200 에 totalCount=0 으로 답한 것 — 잠깐이면 넘어가게 기다렸다 다시 받는다
+        for i, wait_s in enumerate(RETRY_WAITS, 1):
+            time.sleep(wait_s)
+            try:
+                raws = list(iter_open_listings(ah, today.isoformat(), since))
+            except Exception as e:
+                log.append(f"[재시도] 청약홈 {i}번째 다시 받기 실패 {e.__class__.__name__}")
+                continue
+            log.append(f"[재시도] 청약홈 0건 → {wait_s}초 뒤 {i}번째 다시 받기: {len(raws)}건")
+            if raws:
+                break
+    state["applyhome_zero"] = not raws
     t1 = time.monotonic()
     months = months_back(today, R.MARKET_MONTHS)
     lawd_cache = LC.load()
@@ -855,11 +870,26 @@ def run(dry_run: bool = False, today: Optional[date] = None, read_notices: bool 
         pr = rt.probe(k0[1], max(k[2] for k in keys))
         if len(pr) > 1 or "실패" in pr[0]:
             log.extend(f"[실거래 오류·진단] {x}" for x in pr)
+        if all("실패" in x for x in pr) and feature_on("collect_retry") and not dry_run:
+            # 2026-12-22 (12/18·12/21 아침 '성공 0건'): 세 크기 모두 연결 시간 초과(ConnectTimeout) — 국토부 API 가 잠깐 안 받은 것. 기다렸다 다시 찔러 본다
+            for i, wait_s in enumerate(RETRY_WAITS, 1):
+                time.sleep(wait_s)
+                pr = rt.probe(k0[1], max(k[2] for k in keys))
+                log.append(f"[재시도] 실거래 {wait_s}초 뒤 {i}번째 다시 확인: {pr[-1]}")
+                if not all("실패" in x for x in pr):
+                    break
     pf = rt.prefetch(keys, budget_sec=MARKET_BUDGET_SEC)
     log.append(f"[시간] 공고 {len(raws)}건 {t1 - t0:.0f}초 · 실거래 요청 {pf['total']}건 {pf['seconds']:.0f}초 "
                f"(성공 {pf['done']}, 실패 {pf['failed']}, 시간 초과로 생략 {pf['skipped']})")
     for msg, n in pf.get("errors", []):
         log.append(f"[실거래 오류] {n}건: {msg}")
+    state["rtms_all_failed"] = bool(pf["total"]) and pf["done"] == 0
+    if not dry_run and feature_on("collect_retry"):
+        try:
+            DATA.parent.mkdir(parents=True, exist_ok=True)
+            (DATA.parent / "collect-state.json").write_text(json.dumps(state), encoding="utf-8")
+        except Exception:
+            pass
     if getattr(rt, "err_sample", None):
         log.append(f"[실거래 오류·응답] {rt.err_sample}")
     if rt.all_empty():   # 2026-11-28: 응답은 왔는데 전 지역 매매·분양권·전월세가 모두 0건 — 조회 실패로 보고 보관 시세를 쓴다 (market_fallback)
