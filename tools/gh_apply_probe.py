@@ -47,7 +47,8 @@ def main() -> int:
         if star and re.search(r"^\s*Disallow:\s*/\s*$", star.group(1), re.M | re.I):
             rep["stop"] = "robots.txt 가 전체 금지 — 수집하지 않음"
         else:
-            home = get(c, BASE + "/", "home.html")
+            get(c, BASE + "/", "home.html")          # 첫 화면은 스크립트로 /co/coa/selectMainView.do 로 넘긴다 (2026-12-23 첫 확인)
+            home = get(c, BASE + "/co/coa/selectMainView.do", "main.html")
             links: dict[str, str] = {}
             scripts: list[str] = []
             if home is not None and home.status_code == 200:
@@ -59,10 +60,15 @@ def main() -> int:
                 scripts = [urljoin(str(home.url), s) for s in re.findall(r"<script\b[^>]*src=[\"']([^\"']+)[\"']", h, re.I)]
                 rep["home_title"] = (re.search(r"<title>(.*?)</title>", h, re.S | re.I) or [None, ""])[1].strip()[:120]
                 rep["home_text"] = re.sub(r"\s+", " ", re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", h, flags=re.S))[:1500]
+                # 메뉴가 onclick·스크립트로 움직이는 화면: 글 안의 .do 주소를 모두 모은다
+                rep["do_urls"] = sorted(set(re.findall(r"[\"'(]((?:/[A-Za-z0-9_\-]+)+\.do(?:\?[^\"')\s]*)?)", h)))[:120]
+                rep["onclick"] = sorted(set(x[:160] for x in re.findall(r"onclick=\"([^\"]{5,200})\"", h)))[:80]
+                for u in rep["do_urls"]:
+                    links.setdefault(urljoin(BASE, u), "(.do)")
             rep["links"] = links
             rep["scripts"] = scripts[:40]
             # 공고·모집·임대 낱말이 있는 안쪽 화면 몇 개만 더
-            pick = [u for u, t in links.items() if re.search(r"공고|모집|임대|분양|청약", t) or re.search(r"notice|gonggo|pblanc|rcrit|rent|list", u, re.I)]
+            pick = [u for u, t in links.items() if re.search(r"공고|모집", t) or re.search(r"notice|gonggo|pblanc|pbanc|rcrit|sply.*list|list", u, re.I)]
             for i, u in enumerate(pick[:5]):
                 r = get(c, u, f"page{i + 1}.html")
                 if r is not None and r.status_code == 200:
