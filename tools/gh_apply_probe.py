@@ -67,25 +67,42 @@ def main() -> int:
                     links.setdefault(urljoin(BASE, u), "(.do)")
             rep["links"] = links
             rep["scripts"] = scripts[:40]
-            # 공고·모집·임대 낱말이 있는 안쪽 화면 몇 개만 더
-            pick = [u for u, t in links.items() if re.search(r"공고|모집", t) or re.search(r"notice|gonggo|pblanc|pbanc|rcrit|sply.*list|list", u, re.I)]
-            for i, u in enumerate(pick[:5]):
-                r = get(c, u, f"page{i + 1}.html")
-                if r is not None and r.status_code == 200:
+            # 임대주택 청약공고 목록 → 안양냉천(없으면 첫 공고) 상세 한 건 (2026-12-23 둘째 확인: 메뉴가 $net.href('/sb/sr/sr7150/selectPbancRentHouseList.do'),
+            # 상세는 숨은 폼 bbsSearchFrm 에 previewYn·pbancNo·pbancKndCd·bizTyNm 을 담아 selectPbancDetailView.do 로 보냄)
+            LIST, DETAIL = BASE + "/sb/sr/sr7150/selectPbancRentHouseList.do", BASE + "/sb/sr/sr7150/selectPbancDetailView.do"
+            lst = get(c, LIST, "list.html")
+            rows = []
+            if lst is not None and lst.status_code == 200:
+                t = lst.text
+                for m in re.finditer(r"<(?:a|tr|li|div|button)\b[^>]*data-pbancNo=[^>]*>", t, re.I):
+                    tag = m.group(0)
+                    at = {k.lower(): v for k, v in re.findall(r"data-([A-Za-z]+)=\"([^\"]*)\"", tag)}
+                    at["text"] = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t[m.end():m.end() + 700])).strip()[:200]
+                    rows.append(at)
+                rep["list"] = {"rows": len(rows), "sample": rows[:12], "has_anyang": "안양냉천" in t,
+                               "forms": re.findall(r"<form[^>]*>", t)[:6],
+                               "inputs": sorted(set(re.findall(r"<(?:input|select)[^>]*name=\"([^\"]+)\"", t)))[:40],
+                               "ajax": sorted(set(re.findall(r"[\"'](/[A-Za-z0-9_/\-.]+\.do[^\"']*)[\"']", t)))[:60],
+                               "paging": sorted(set(re.findall(r"(?:fn_?[A-Za-z]*[Pp]age[A-Za-z]*|goPage|linkPage)\([^)]{0,40}\)", t)))[:10],
+                               "text": re.sub(r"\s+", " ", re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", t, flags=re.S))[2500:5500]}
+            one = next((r for r in rows if "안양냉천" in r.get("text", "")), rows[0] if rows else None)
+            if one:
+                data = {"previewYn": one.get("previewyn", "N"), "pbancNo": one.get("pbancno", ""), "pbancKndCd": one.get("pbanckndcd", ""), "bizTyNm": one.get("biztynm", "")}
+                time.sleep(1)
+                try:
+                    r = c.post(DETAIL, data=data)
+                    (OUT / "detail.html").write_bytes(r.content[:600_000])
                     t = r.text
-                    rep.setdefault("pages", []).append({
-                        "url": u, "label": links[u],
-                        "has_anyang": "안양냉천" in t, "rows": len(re.findall(r"<tr\b", t, re.I)),
-                        "files": sorted(set(re.findall(r"[\"']([^\"']*(?:download|fileDown|atchFile|\.pdf|\.hwp)[^\"']*)[\"']", t, re.I)))[:15],
-                        "ajax": sorted(set(re.findall(r"[\"'](/[A-Za-z0-9_/\-.]+\.(?:do|json|ajax)[^\"']*)[\"']", t)))[:25],
-                        "text": re.sub(r"\s+", " ", re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", t, flags=re.S))[:1200]})
-            # 첫 화면이 스크립트로 그려지면(SPA) 스크립트 안의 주소 꼴을 본다 — 앞 2개만
-            for i, u in enumerate([s for s in scripts if urlparse(s).netloc == urlparse(BASE).netloc][:2]):
-                r = get(c, u, f"script{i + 1}.js")
-                if r is not None and r.status_code == 200:
-                    rep.setdefault("script_paths", []).extend(sorted(set(re.findall(r"[\"'](/(?:api|[a-z]+)/[A-Za-z0-9_/\-.]{3,60})[\"']", r.text)))[:60])
+                    rep["requests"].append({"url": DETAIL + " (POST)", "status": r.status_code, "bytes": len(r.content), "saved": "detail.html"})
+                    rep["detail"] = {"sent": data, "title_in_page": one.get("text", "")[:40] in re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t)),
+                                     "files": sorted(set(re.findall(r"[\"']([^\"']*(?:[Dd]ownload|fileDown|atchFile|FileSn|\.pdf|\.hwp)[^\"']*)[\"']", t)))[:30],
+                                     "file_calls": sorted(set(x[:200] for x in re.findall(r"(?:onclick|href)=\"([^\"]*(?:[Dd]own|[Ff]ile)[^\"]*)\"", t)))[:30],
+                                     "ajax": sorted(set(re.findall(r"[\"'](/[A-Za-z0-9_/\-.]+\.do[^\"']*)[\"']", t)))[:60],
+                                     "text": re.sub(r"\s+", " ", re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", t, flags=re.S))[2500:6500]}
+                except Exception as e:
+                    rep["detail"] = {"sent": data, "error": e.__class__.__name__}
     (OUT / "report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"[GH주택청약센터 확인] 요청 {len(rep['requests'])}번 · 첫 화면 '{rep.get('home_title', '')}' · 안쪽 링크 {len(rep.get('links', {}))}개 · 본 화면 {len(rep.get('pages', []))}개 · {rep.get('stop', '')}")
+    print(f"[GH주택청약센터 확인] 요청 {len(rep['requests'])}번 · 첫 화면 '{rep.get('home_title', '')}' · 안쪽 링크 {len(rep.get('links', {}))}개 · 목록 {rep.get('list', {}).get('rows', 0)}줄 · 상세 {'받음' if 'text' in rep.get('detail', {}) else '못 받음'} · {rep.get('stop', '')}")
     for q in rep["requests"]:
         print("  ", q.get("status", q.get("error")), q.get("bytes", ""), q["url"])
     return 0
