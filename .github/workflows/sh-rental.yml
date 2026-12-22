@@ -28,6 +28,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q -r requirements.txt
+      - name: 글자 인식 도구 (기능 notice_alt — 그림 PDF 공고문을 참고용으로 읽는다. 설치가 안 되면 건너뛰고 기록에 사유가 남는다)
+        continue-on-error: true
+        run: sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-kor >/dev/null 2>&1 || echo "tesseract 설치 실패"
       - run: python -m app.sh_rental
       - name: 임대 공고문 못 읽음 전수검사 (새 SH 데이터로, 2026-10-21)
         continue-on-error: true

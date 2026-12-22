@@ -96,6 +96,47 @@ def pick_hwpx(files: list[dict]) -> Optional[dict]:
     return hs[0] if hs else None
 
 
+def pick_hwp(files: list[dict]) -> Optional[dict]:
+    """옛 한글 .hwp 공고문 하나 (app/notice_alt.hwp_to_text). 이름에 '공고'가 있는 것 먼저, 서식·신청서는 뒤로"""
+    hs = [f for f in files if str(f.get("oriFileNm", "")).lower().endswith(".hwp")]
+    hs.sort(key=lambda f: (0 if re.search(r"공고", f.get("oriFileNm", "")) else 1, 1 if re.search(r"목록|서식|양식|신청서|안내", f.get("oriFileNm", "")) else 0))
+    return hs[0] if hs and re.search(r"공고", hs[0].get("oriFileNm", "")) else None
+
+
+def alt_text(c, files: list[dict], pdf: Optional[dict], seq: str, msg: str) -> tuple[Optional[str], str, Optional[int]]:
+    """PDF·HWPX 로 글을 못 얻었을 때 (2026-12-22): ① 옛 .hwp 공고문 → 글(읽기 규칙에 씀) ② 그림 PDF → 글자 인식본을 evidence/sh/ocr/<번호>.txt 에 따로 저장
+    (틀릴 수 있어 읽기 규칙·판정에 넣지 않는다). (글 또는 None, 기록용 문장, 글자 인식본 글자 수)"""
+    from app.notice_alt import hwp_to_text, ocr_pdf
+
+    def get(f: dict):
+        c.post(BASE + "/com/file/existFile.do", data={"brdId": f["brdId"], "seq": f["seq"], "fileSeq": f["fileSeq"], "fileTp": f.get("fileTp") or "A"}, headers={"X-Requested-With": "XMLHttpRequest"})
+        return c.get(file_url(f))
+    if (h := pick_hwp(files)):
+        try:
+            p = get(h)
+            t, m = hwp_to_text(p.content) if p.status_code == 200 else (None, f"HWP 받기 HTTP {p.status_code}")
+        except Exception as e:
+            t, m = None, f"HWP 받기 실패 {e.__class__.__name__}"
+        if t:
+            return t, m, None
+        msg = f"{msg} · {m}"
+    if pdf and "글자를 못 읽는 PDF" in msg:
+        op = TEXT_DIR / "ocr" / f"{seq}.txt"
+        if op.exists():
+            return None, f"{msg} · 글자 인식본 있음(참고용, 판정에 안 씀)", len(op.read_text(encoding="utf-8"))
+        try:
+            p = get(pdf)
+            t, m = ocr_pdf(p.content) if p.status_code == 200 else (None, f"PDF 받기 HTTP {p.status_code}")
+        except Exception as e:
+            t, m = None, f"글자 인식 실패 {e.__class__.__name__}"
+        if t:
+            op.parent.mkdir(parents=True, exist_ok=True)
+            op.write_text(t, encoding="utf-8")
+            return None, f"{msg} · {m}", len(t)
+        msg = f"{msg} · {m}"
+    return None, msg, None
+
+
 def file_url(f: dict) -> str:
     return BASE + "/com/file/innoFD.do?" + urlencode({"brdId": f.get("brdId"), "seq": f.get("seq"), "fileSeq": f.get("fileSeq"), "fileTp": f.get("fileTp") or "A"})
 
@@ -419,11 +460,19 @@ def main() -> int:
                         text, msg = hwpx_to_text(p.content) if p.status_code == 200 else (None, f"HWPX 받기 HTTP {p.status_code}")
                     except Exception as e:
                         msg = f"HWPX 받기 실패 {e.__class__.__name__}"
+                ocr_n = None
+                if not text and feature_on("notice_alt"):   # 기능 notice_alt (2026-12-22): PDF 글이 없으면 옛 .hwp → 그림 PDF 글자 인식(참고용) 순서로
+                    text, msg, ocr_n = alt_text(c, files, f, x["seq"], msg)
                 if text and not tp.exists():
                     tp.write_text(text, encoding="utf-8")
                 if f and text and tp.exists():
                     save_pages(tp, text)   # 쪽 경계 — 저장된 글과 같을 때만 적는다 (2026-12-02)
                 rec = notice_record(x, files, text)
+                if not text and feature_on("notice_alt"):
+                    rec["notice_miss"] = msg      # 화면 '공고문 미수집' 사유
+                    if ocr_n:
+                        rec["notice_ocr"] = ocr_n   # 글자 인식본 글자 수 (evidence/sh/ocr/<번호>.txt — 판정에 안 씀)
+                    log.append(f"[공고문] {nid} 본문 미수집: {msg}")
                 ai_note(rec, text, log)
                 notices.append(rec)
                 log.append(f"[공고] {nid} {x['title'][:40]} · {rec['type']} · 첨부 {len(files)} · {msg} · 접수 {rec['schedule'][0]['apply_start'] + '~' + rec['schedule'][0]['apply_end'] if rec['schedule'] else '못 읽음'}{terms_note(rec)}")

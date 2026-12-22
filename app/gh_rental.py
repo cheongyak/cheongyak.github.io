@@ -106,6 +106,64 @@ def pick_pdf(files: list[dict]) -> Optional[dict]:
     return pdfs[0] if pdfs else None
 
 
+def body_text(page: str, title: str) -> Optional[str]:
+    """게시글 본문 글 — 제목 다음 '조회수 : N' 뒤부터 '이전글 :' 앞까지 (GH-65394 안양냉천: 첨부 없이 'GH주택청약센터를 참고' 한 문장뿐)."""
+    t = re.sub(r"<script.*?</script>|<style.*?</style>|<!--.*?-->", " ", page, flags=re.S)
+    t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
+    m = re.search(r"조회수 ?: ?(?:--> ?)?[\d,]+ (.*?) (?:이전글|다음글|목록) ?[:：]?", t)
+    b = m.group(1).strip() if m else ""
+    return b[:600] if len(b) >= 5 else None
+
+
+def alt_text(c, files: list[dict], no: str, msg: str, tp: Path) -> tuple[Optional[str], str, Optional[int], Optional[str]]:
+    """PDF 글을 못 얻었을 때 (2026-12-22): ① 공고문 .hwpx ② 옛 .hwp → 글(evidence/gh/<번호>.txt, 읽기 규칙에 씀) ③ 그림 PDF → 글자 인식본을
+    evidence/gh/ocr/<번호>.txt 에 따로(판정에 안 씀) ④ 첨부가 하나도 없으면 게시글 본문을 그대로 남긴다.
+    한글 파일이 여럿인 공고(GH-65449 단지별 공고문 4개)는 첫 파일만 읽고 그 사실을 기록에 적는다. (글, 기록용 문장, 글자 인식본 글자 수, 게시글 본문)"""
+    from app.hwpx_text import hwpx_to_text
+    from app.notice_alt import hwp_to_text, ocr_pdf
+    for ext, fn in ((".hwpx", hwpx_to_text), (".hwp", hwp_to_text)):
+        docs = [f for f in files if str(f.get("name", "")).lower().endswith(ext) and re.search(r"공고", f["name"]) and not re.search(r"명단|서식|양식|신청서", f["name"])][:6]
+        got, bad = [], []
+        for h in docs:     # 단지별 공고문이 여럿이면(GH-65449 4개) 모두 읽어 '═══ 파일 이름 ═══' 줄로 나눠 한 글로 둔다
+            try:
+                p = c.get(h["url"])
+                t, m = fn(p.content) if p.status_code == 200 else (None, f"{ext} 받기 HTTP {p.status_code}")
+            except Exception as e:
+                t, m = None, f"{ext} 받기 실패 {e.__class__.__name__}"
+            (got if t else bad).append((h["name"], t or m))
+        if got:
+            t = "\n\n".join((f"═══ {n} ═══\n" if len(docs) > 1 else "") + x for n, x in got)
+            tp.write_text(t, encoding="utf-8")
+            return t, f"{ext[1:].upper()} 읽음 {len(t)}자(공고문 {len(got)}/{len(docs)}개)" + ("".join(f" · 못 읽음 '{n[:30]}': {x}" for n, x in bad)), None, None
+        if bad:
+            msg = f"{msg} · " + " · ".join(x for _, x in bad[:2])
+    if (f := pick_pdf(files)) and "글자를 못 읽는 PDF" in msg:
+        op = TEXT_DIR / "ocr" / f"{no}.txt"
+        if op.exists():
+            return None, f"{msg} · 글자 인식본 있음(참고용, 판정에 안 씀)", len(op.read_text(encoding="utf-8")), None
+        try:
+            p = c.get(f["url"])
+            t, m = ocr_pdf(p.content) if p.status_code == 200 else (None, f"PDF 받기 HTTP {p.status_code}")
+        except Exception as e:
+            t, m = None, f"글자 인식 실패 {e.__class__.__name__}"
+        if t:
+            op.parent.mkdir(parents=True, exist_ok=True)
+            op.write_text(t, encoding="utf-8")
+            return None, f"{msg} · {m}", len(t), None
+        msg = f"{msg} · {m}"
+    if not files:
+        try:
+            b = body_text(c.get(BOARD, params={"mode": "view", "articleNo": no}).text, "")
+        except Exception:
+            b = None
+        if b:
+            (TEXT_DIR / "body").mkdir(parents=True, exist_ok=True)
+            (TEXT_DIR / "body" / f"{no}.txt").write_text(b + "\n", encoding="utf-8")
+            return None, f"첨부 파일 없음 — 게시글 본문: '{b[:120]}'", None, b
+        return None, "첨부 파일 없음 · 게시글 본문도 못 읽음", None, None
+    return None, msg, None, None
+
+
 def notice_record(row: dict, files: list[dict], text: Optional[str]) -> dict:
     title, f = row["title"], pick_pdf(files)
     per = apply_period(text or "", row.get("date"))
@@ -187,7 +245,17 @@ def main() -> int:
                             save_pages(tp, text)
                     else:
                         msg = f"PDF 아님(HTTP {p.status_code}, {len(p.content)}바이트)"
+                ocr_n, body = None, None
+                if not text and feature_on("notice_alt"):   # 기능 notice_alt (2026-12-22): HWPX → 옛 .hwp → 그림 PDF 글자 인식(참고용) → 첨부가 없으면 게시글 본문
+                    text, msg, ocr_n, body = alt_text(c, files, x["no"], msg, tp)
                 rec = notice_record(x, files, text)
+                if not text and feature_on("notice_alt"):
+                    rec["notice_miss"] = msg      # 화면 '공고문 미수집' 사유
+                    if ocr_n:
+                        rec["notice_ocr"] = ocr_n
+                    if body:
+                        rec["body"] = body        # 게시글 본문(첨부 없는 글) — 원문 그대로, 앞 600자
+                    log.append(f"[공고문] {nid} 본문 미수집: {msg}")
                 if feature_on("gh_extra"):   # 세션이 공고문을 읽어 써 둔 보강 데이터(검사 통과분만) — app/gh_extra.py
                     from app import gh_extra
                     log.extend(gh_extra.apply(rec, text))
