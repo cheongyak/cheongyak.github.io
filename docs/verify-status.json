@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22 12:09",
+ "at": "2026-12-22 12:24",
  "ok": false,
  "collect_run": "2026-12-22 · 공고 0건 받음 → 지난 결과 230건 유지",
  "banner": {
@@ -42,45 +42,43 @@
  "pending": [],
  "coverage_missing": 0,
  "observe": [],
- "warnings": [
-  "LH 주거복지·신혼희망 데이터가 26시간째 갱신되지 않음 (마지막 2026-12-21 09:47)"
- ],
+ "warnings": [],
  "freshness": [
   {
    "name": "분양",
    "updated": "2026-12-22 08:38",
-   "hours": 3.5,
+   "hours": 3.8,
    "stale": false
   },
   {
    "name": "LH 임대",
    "updated": "2026-12-22 11:51",
-   "hours": 0.3,
+   "hours": 0.6,
    "stale": false
   },
   {
    "name": "SH 임대",
    "updated": "2026-12-22 11:53",
-   "hours": 0.3,
+   "hours": 0.5,
    "stale": false
   },
   {
    "name": "GH 임대",
-   "updated": "2026-12-22 07:50",
-   "hours": 4.3,
+   "updated": "2026-12-22 11:55",
+   "hours": 0.5,
    "stale": false
   },
   {
    "name": "공공지원 민간임대",
-   "updated": "2026-12-22 07:51",
-   "hours": 4.3,
+   "updated": "2026-12-22 12:00",
+   "hours": 0.4,
    "stale": false
   },
   {
    "name": "LH 주거복지·신혼희망",
-   "updated": "2026-12-21 09:47",
-   "hours": 26.4,
-   "stale": true
+   "updated": "2026-12-22 11:55",
+   "hours": 0.5,
+   "stale": false
   }
  ],
  "judge": {
