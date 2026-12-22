@@ -61956,6 +61956,1821 @@
   "basis": "광교 자연앤 센트레빌(A17BL) 공공분양주택 입주자모집공고 (주택관리번호 2026000528) — 원문 evidence/notices/2026000528.txt 'Ⅰ 공급 규모·공급대상·공급가격 등' 공급금액 표 · 'Ⅰ 공급내역' 제한사항 표(전매제한) · ■ 공급신청 자격자 문장 · 거주 요건 '■ 본 아파트는 … 대규모 택지개발지구에서 공급하는 주택' 문장(99~100줄)과 '공급구분별 지역우선 공급물량 배정기준' 문단 · 제한사항 표 '거주의무 최초 입주가능일 5년' · 본문 '최초 입주가능일부터 3년 이내에 입주' — 거주의무를 못 읽음(예전)"
  },
  {
+  "id": "region-01",
+  "fn": "region",
+  "listing": null,
+  "raw": {
+   "id": "2026000640-084.9700A",
+   "name": "힐스테이트 고덕엘리스트 A31BL",
+   "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)",
+   "region": "경기",
+   "sigungu": "평택시",
+   "sido": "경기",
+   "district": "평택시",
+   "supply_type": "APT",
+   "house_secd": "01",
+   "house_dtl": "국민",
+   "rent_secd": "분양주택",
+   "rental": false,
+   "land_lease": false,
+   "land_rent": null,
+   "land_rent_rate": null,
+   "special_apply": "2026-12-22",
+   "special_apply_end": "2026-12-22",
+   "kind": "일반분양 (특별공급·1순위)",
+   "category": "general",
+   "target": null,
+   "unit": "84A",
+   "area": 84.97,
+   "households": 116,
+   "complex": {
+    "households": 690,
+    "buildings": 6,
+    "single": "no",
+    "status": "확인",
+    "src": "모집공고문 공급규모",
+    "quote": "ㆍ공급대상ㆍ공급가격 등 1-1. 공급규모 ❚공급위치 : 경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL) ❚공급규모 : 공공분양주택 지하 1층 ~ 지상 33층 총 6개동, 전용면적 85㎡이하 690"
+   },
+   "mc_quota": {
+    "buckets": [
+     {
+      "first": {
+       "area": {
+        "name": "평택시",
+        "sigungu": "평택시"
+       },
+       "months": 12,
+       "since": "2025-12-17"
+      },
+      "name": "경기도",
+      "pct": 50,
+      "regions": [
+       "경기"
+      ],
+      "rest_months": 6
+     },
+     {
+      "name": "기타지역(전국)",
+      "pct": 50,
+      "regions": [
+       "전국"
+      ]
+     }
+    ]
+   },
+   "youth": null,
+   "resale": {
+    "base": "당첨자 발표일",
+    "forbidden": false,
+    "months": 36,
+    "none": false,
+    "passed": false,
+    "registration": false,
+    "until_reg": false
+   },
+   "score_ratio": null,
+   "pub_limits": null,
+   "residence": {
+    "area": {
+     "name": "경기도 평택시",
+     "sido": "경기",
+     "sigungu": "평택시"
+    },
+    "months": 12,
+    "since": "2025-12-17",
+    "gyeonggi": {
+     "months": 6,
+     "since": "2026-06-17"
+    },
+    "others": [
+     "전국"
+    ],
+    "quota": {
+     "해당": 30,
+     "경기": 20,
+     "기타": 50
+    }
+   },
+   "special_units": {
+    "newborn": 92,
+    "newlywed": 46,
+    "first": 70,
+    "multichild": 46,
+    "elder": 14,
+    "agency": 69,
+    "relocated": 0,
+    "youth": 0,
+    "etc": 9,
+    "total": 346
+   },
+   "notice": "2026-12-17",
+   "apply": "2026-12-22",
+   "apply_end": "2026-12-24",
+   "winner": "2027-01-06",
+   "contract": "2027-02-15",
+   "balance": null,
+   "move_in": "2029-07",
+   "price": 5.7146,
+   "ext": 0.0,
+   "pay_ratio": {
+    "balance": 0.3,
+    "contract": 0.1,
+    "mid": 0.6
+   },
+   "contract_split": null,
+   "contract_rate": 0.1,
+   "mid_rate": 0.6,
+   "mkt_low": 3.6,
+   "mkt_base": 4.29,
+   "mkt_count": 901,
+   "mkt_direct_excluded": 31,
+   "jeonse": 2.61,
+   "capital": true,
+   "regulated": false,
+   "reg_kind": "비규제",
+   "land_permit": false,
+   "price_cap": true,
+   "residence_duty": 3,
+   "duty_from": null,
+   "duty_silent": false,
+   "jeonse_weak": false,
+   "unregistered": true,
+   "need_head": false,
+   "need_account": true,
+   "limits": [
+    [
+     "재당첨 제한",
+     "10년"
+    ],
+    [
+     "실거주 의무",
+     "3년"
+    ],
+    [
+     "전매 제한",
+     "3년 (~30.01.06)"
+    ]
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000640&pblancNo=2026000640",
+   "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000640&pblancNo=2026000640&atchmnflSeqNo=2061012&atchmnflSn=4",
+   "from_notice": [
+    "1순위 가입기간",
+    "납입 인정 횟수",
+    "다자녀 지역 배정",
+    "세대주 요건",
+    "계약금 비율",
+    "분양가상한제",
+    "전매 제한",
+    "거주 지역 요건",
+    "실거주 의무",
+    "재당첨 제한"
+   ],
+   "geo": null,
+   "account_months": 12,
+   "deposit_count": 12,
+   "map_query": "경기도 평택시 고덕동 고덕면",
+   "sample": false
+  },
+  "profile": {
+   "homeSido": "경기",
+   "homeSigun": "평택시",
+   "areaSince": "2025-12-17",
+   "sidoOwnSince": "2025-12-17",
+   "sidoSince": "2025-12-17",
+   "_set": [
+    "spouseOwn",
+    "spouseIncome",
+    "spouseLoan",
+    "recentWin",
+    "acctAmount",
+    "cash",
+    "liquid",
+    "deposit",
+    "income",
+    "loanMonthly"
+   ]
+  },
+  "expect": {
+   "s": "ok",
+   "v": "해당지역",
+   "pct": 100,
+   "few": false
+  },
+  "basis": "힐스테이트 고덕엘리스트 A31BL 입주자모집공고 (주택관리번호 2026000640) — 저장 원문 evidence/notices/2026000640.txt — 평택 1년(기준일 당일 전입) → 해당지역 30% 부터"
+ },
+ {
+  "id": "region-02",
+  "fn": "region",
+  "listing": null,
+  "raw": {
+   "id": "2026000640-084.9700A",
+   "name": "힐스테이트 고덕엘리스트 A31BL",
+   "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)",
+   "region": "경기",
+   "sigungu": "평택시",
+   "sido": "경기",
+   "district": "평택시",
+   "supply_type": "APT",
+   "house_secd": "01",
+   "house_dtl": "국민",
+   "rent_secd": "분양주택",
+   "rental": false,
+   "land_lease": false,
+   "land_rent": null,
+   "land_rent_rate": null,
+   "special_apply": "2026-12-22",
+   "special_apply_end": "2026-12-22",
+   "kind": "일반분양 (특별공급·1순위)",
+   "category": "general",
+   "target": null,
+   "unit": "84A",
+   "area": 84.97,
+   "households": 116,
+   "complex": {
+    "households": 690,
+    "buildings": 6,
+    "single": "no",
+    "status": "확인",
+    "src": "모집공고문 공급규모",
+    "quote": "ㆍ공급대상ㆍ공급가격 등 1-1. 공급규모 ❚공급위치 : 경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL) ❚공급규모 : 공공분양주택 지하 1층 ~ 지상 33층 총 6개동, 전용면적 85㎡이하 690"
+   },
+   "mc_quota": {
+    "buckets": [
+     {
+      "first": {
+       "area": {
+        "name": "평택시",
+        "sigungu": "평택시"
+       },
+       "months": 12,
+       "since": "2025-12-17"
+      },
+      "name": "경기도",
+      "pct": 50,
+      "regions": [
+       "경기"
+      ],
+      "rest_months": 6
+     },
+     {
+      "name": "기타지역(전국)",
+      "pct": 50,
+      "regions": [
+       "전국"
+      ]
+     }
+    ]
+   },
+   "youth": null,
+   "resale": {
+    "base": "당첨자 발표일",
+    "forbidden": false,
+    "months": 36,
+    "none": false,
+    "passed": false,
+    "registration": false,
+    "until_reg": false
+   },
+   "score_ratio": null,
+   "pub_limits": null,
+   "residence": {
+    "area": {
+     "name": "경기도 평택시",
+     "sido": "경기",
+     "sigungu": "평택시"
+    },
+    "months": 12,
+    "since": "2025-12-17",
+    "gyeonggi": {
+     "months": 6,
+     "since": "2026-06-17"
+    },
+    "others": [
+     "전국"
+    ],
+    "quota": {
+     "해당": 30,
+     "경기": 20,
+     "기타": 50
+    }
+   },
+   "special_units": {
+    "newborn": 92,
+    "newlywed": 46,
+    "first": 70,
+    "multichild": 46,
+    "elder": 14,
+    "agency": 69,
+    "relocated": 0,
+    "youth": 0,
+    "etc": 9,
+    "total": 346
+   },
+   "notice": "2026-12-17",
+   "apply": "2026-12-22",
+   "apply_end": "2026-12-24",
+   "winner": "2027-01-06",
+   "contract": "2027-02-15",
+   "balance": null,
+   "move_in": "2029-07",
+   "price": 5.7146,
+   "ext": 0.0,
+   "pay_ratio": {
+    "balance": 0.3,
+    "contract": 0.1,
+    "mid": 0.6
+   },
+   "contract_split": null,
+   "contract_rate": 0.1,
+   "mid_rate": 0.6,
+   "mkt_low": 3.6,
+   "mkt_base": 4.29,
+   "mkt_count": 901,
+   "mkt_direct_excluded": 31,
+   "jeonse": 2.61,
+   "capital": true,
+   "regulated": false,
+   "reg_kind": "비규제",
+   "land_permit": false,
+   "price_cap": true,
+   "residence_duty": 3,
+   "duty_from": null,
+   "duty_silent": false,
+   "jeonse_weak": false,
+   "unregistered": true,
+   "need_head": false,
+   "need_account": true,
+   "limits": [
+    [
+     "재당첨 제한",
+     "10년"
+    ],
+    [
+     "실거주 의무",
+     "3년"
+    ],
+    [
+     "전매 제한",
+     "3년 (~30.01.06)"
+    ]
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000640&pblancNo=2026000640",
+   "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000640&pblancNo=2026000640&atchmnflSeqNo=2061012&atchmnflSn=4",
+   "from_notice": [
+    "1순위 가입기간",
+    "납입 인정 횟수",
+    "다자녀 지역 배정",
+    "세대주 요건",
+    "계약금 비율",
+    "분양가상한제",
+    "전매 제한",
+    "거주 지역 요건",
+    "실거주 의무",
+    "재당첨 제한"
+   ],
+   "geo": null,
+   "account_months": 12,
+   "deposit_count": 12,
+   "map_query": "경기도 평택시 고덕동 고덕면",
+   "sample": false
+  },
+  "profile": {
+   "homeSido": "경기",
+   "homeSigun": "평택시",
+   "areaSince": "2025-12-18",
+   "sidoOwnSince": "2025-12-18",
+   "sidoSince": "2025-12-18",
+   "_set": [
+    "spouseOwn",
+    "spouseIncome",
+    "spouseLoan",
+    "recentWin",
+    "acctAmount",
+    "cash",
+    "liquid",
+    "deposit",
+    "income",
+    "loanMonthly"
+   ]
+  },
+  "expect": {
+   "s": "ok",
+   "v": "기타경기",
+   "pct": 70,
+   "few": false
+  },
+  "basis": "힐스테이트 고덕엘리스트 A31BL 입주자모집공고 (주택관리번호 2026000640) — 저장 원문 evidence/notices/2026000640.txt — 평택 1년에 하루 모자람 · 경기 6개월 이상 → 경기 몫 20% 부터"
+ },
+ {
+  "id": "region-03",
+  "fn": "region",
+  "listing": null,
+  "raw": {
+   "id": "2026000640-084.9700A",
+   "name": "힐스테이트 고덕엘리스트 A31BL",
+   "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)",
+   "region": "경기",
+   "sigungu": "평택시",
+   "sido": "경기",
+   "district": "평택시",
+   "supply_type": "APT",
+   "house_secd": "01",
+   "house_dtl": "국민",
+   "rent_secd": "분양주택",
+   "rental": false,
+   "land_lease": false,
+   "land_rent": null,
+   "land_rent_rate": null,
+   "special_apply": "2026-12-22",
+   "special_apply_end": "2026-12-22",
+   "kind": "일반분양 (특별공급·1순위)",
+   "category": "general",
+   "target": null,
+   "unit": "84A",
+   "area": 84.97,
+   "households": 116,
+   "complex": {
+    "households": 690,
+    "buildings": 6,
+    "single": "no",
+    "status": "확인",
+    "src": "모집공고문 공급규모",
+    "quote": "ㆍ공급대상ㆍ공급가격 등 1-1. 공급규모 ❚공급위치 : 경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL) ❚공급규모 : 공공분양주택 지하 1층 ~ 지상 33층 총 6개동, 전용면적 85㎡이하 690"
+   },
+   "mc_quota": {
+    "buckets": [
+     {
+      "first": {
+       "area": {
+        "name": "평택시",
+        "sigungu": "평택시"
+       },
+       "months": 12,
+       "since": "2025-12-17"
+      },
+      "name": "경기도",
+      "pct": 50,
+      "regions": [
+       "경기"
+      ],
+      "rest_months": 6
+     },
+     {
+      "name": "기타지역(전국)",
+      "pct": 50,
+      "regions": [
+       "전국"
+      ]
+     }
+    ]
+   },
+   "youth": null,
+   "resale": {
+    "base": "당첨자 발표일",
+    "forbidden": false,
+    "months": 36,
+    "none": false,
+    "passed": false,
+    "registration": false,
+    "until_reg": false
+   },
+   "score_ratio": null,
+   "pub_limits": null,
+   "residence": {
+    "area": {
+     "name": "경기도 평택시",
+     "sido": "경기",
+     "sigungu": "평택시"
+    },
+    "months": 12,
+    "since": "2025-12-17",
+    "gyeonggi": {
+     "months": 6,
+     "since": "2026-06-17"
+    },
+    "others": [
+     "전국"
+    ],
+    "quota": {
+     "해당": 30,
+     "경기": 20,
+     "기타": 50
+    }
+   },
+   "special_units": {
+    "newborn": 92,
+    "newlywed": 46,
+    "first": 70,
+    "multichild": 46,
+    "elder": 14,
+    "agency": 69,
+    "relocated": 0,
+    "youth": 0,
+    "etc": 9,
+    "total": 346
+   },
+   "notice": "2026-12-17",
+   "apply": "2026-12-22",
+   "apply_end": "2026-12-24",
+   "winner": "2027-01-06",
+   "contract": "2027-02-15",
+   "balance": null,
+   "move_in": "2029-07",
+   "price": 5.7146,
+   "ext": 0.0,
+   "pay_ratio": {
+    "balance": 0.3,
+    "contract": 0.1,
+    "mid": 0.6
+   },
+   "contract_split": null,
+   "contract_rate": 0.1,
+   "mid_rate": 0.6,
+   "mkt_low": 3.6,
+   "mkt_base": 4.29,
+   "mkt_count": 901,
+   "mkt_direct_excluded": 31,
+   "jeonse": 2.61,
+   "capital": true,
+   "regulated": false,
+   "reg_kind": "비규제",
+   "land_permit": false,
+   "price_cap": true,
+   "residence_duty": 3,
+   "duty_from": null,
+   "duty_silent": false,
+   "jeonse_weak": false,
+   "unregistered": true,
+   "need_head": false,
+   "need_account": true,
+   "limits": [
+    [
+     "재당첨 제한",
+     "10년"
+    ],
+    [
+     "실거주 의무",
+     "3년"
+    ],
+    [
+     "전매 제한",
+     "3년 (~30.01.06)"
+    ]
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000640&pblancNo=2026000640",
+   "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000640&pblancNo=2026000640&atchmnflSeqNo=2061012&atchmnflSn=4",
+   "from_notice": [
+    "1순위 가입기간",
+    "납입 인정 횟수",
+    "다자녀 지역 배정",
+    "세대주 요건",
+    "계약금 비율",
+    "분양가상한제",
+    "전매 제한",
+    "거주 지역 요건",
+    "실거주 의무",
+    "재당첨 제한"
+   ],
+   "geo": null,
+   "account_months": 12,
+   "deposit_count": 12,
+   "map_query": "경기도 평택시 고덕동 고덕면",
+   "sample": false
+  },
+  "profile": {
+   "homeSido": "경기",
+   "homeSigun": "평택시",
+   "areaSince": "2026-06-18",
+   "sidoOwnSince": "2026-06-18",
+   "sidoSince": "2026-06-18",
+   "_set": [
+    "spouseOwn",
+    "spouseIncome",
+    "spouseLoan",
+    "recentWin",
+    "acctAmount",
+    "cash",
+    "liquid",
+    "deposit",
+    "income",
+    "loanMonthly"
+   ]
+  },
+  "expect": {
+   "s": "ok",
+   "v": "기타지역",
+   "pct": 50,
+   "few": false
+  },
+  "basis": "힐스테이트 고덕엘리스트 A31BL 입주자모집공고 (주택관리번호 2026000640) — 저장 원문 evidence/notices/2026000640.txt — 평택·경기 모두 6개월에 하루 모자람 → 기타지역 50%"
+ },
+ {
+  "id": "region-04",
+  "fn": "region",
+  "listing": null,
+  "raw": {
+   "id": "2026000640-084.9700A",
+   "name": "힐스테이트 고덕엘리스트 A31BL",
+   "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)",
+   "region": "경기",
+   "sigungu": "평택시",
+   "sido": "경기",
+   "district": "평택시",
+   "supply_type": "APT",
+   "house_secd": "01",
+   "house_dtl": "국민",
+   "rent_secd": "분양주택",
+   "rental": false,
+   "land_lease": false,
+   "land_rent": null,
+   "land_rent_rate": null,
+   "special_apply": "2026-12-22",
+   "special_apply_end": "2026-12-22",
+   "kind": "일반분양 (특별공급·1순위)",
+   "category": "general",
+   "target": null,
+   "unit": "84A",
+   "area": 84.97,
+   "households": 116,
+   "complex": {
+    "households": 690,
+    "buildings": 6,
+    "single": "no",
+    "status": "확인",
+    "src": "모집공고문 공급규모",
+    "quote": "ㆍ공급대상ㆍ공급가격 등 1-1. 공급규모 ❚공급위치 : 경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL) ❚공급규모 : 공공분양주택 지하 1층 ~ 지상 33층 총 6개동, 전용면적 85㎡이하 690"
+   },
+   "mc_quota": {
+    "buckets": [
+     {
+      "first": {
+       "area": {
+        "name": "평택시",
+        "sigungu": "평택시"
+       },
+       "months": 12,
+       "since": "2025-12-17"
+      },
+      "name": "경기도",
+      "pct": 50,
+      "regions": [
+       "경기"
+      ],
+      "rest_months": 6
+     },
+     {
+      "name": "기타지역(전국)",
+      "pct": 50,
+      "regions": [
+       "전국"
+      ]
+     }
+    ]
+   },
+   "youth": null,
+   "resale": {
+    "base": "당첨자 발표일",
+    "forbidden": false,
+    "months": 36,
+    "none": false,
+    "passed": false,
+    "registration": false,
+    "until_reg": false
+   },
+   "score_ratio": null,
+   "pub_limits": null,
+   "residence": {
+    "area": {
+     "name": "경기도 평택시",
+     "sido": "경기",
+     "sigungu": "평택시"
+    },
+    "months": 12,
+    "since": "2025-12-17",
+    "gyeonggi": {
+     "months": 6,
+     "since": "2026-06-17"
+    },
+    "others": [
+     "전국"
+    ],
+    "quota": {
+     "해당": 30,
+     "경기": 20,
+     "기타": 50
+    }
+   },
+   "special_units": {
+    "newborn": 92,
+    "newlywed": 46,
+    "first": 70,
+    "multichild": 46,
+    "elder": 14,
+    "agency": 69,
+    "relocated": 0,
+    "youth": 0,
+    "etc": 9,
+    "total": 346
+   },
+   "notice": "2026-12-17",
+   "apply": "2026-12-22",
+   "apply_end": "2026-12-24",
+   "winner": "2027-01-06",
+   "contract": "2027-02-15",
+   "balance": null,
+   "move_in": "2029-07",
+   "price": 5.7146,
+   "ext": 0.0,
+   "pay_ratio": {
+    "balance": 0.3,
+    "contract": 0.1,
+    "mid": 0.6
+   },
+   "contract_split": null,
+   "contract_rate": 0.1,
+   "mid_rate": 0.6,
+   "mkt_low": 3.6,
+   "mkt_base": 4.29,
+   "mkt_count": 901,
+   "mkt_direct_excluded": 31,
+   "jeonse": 2.61,
+   "capital": true,
+   "regulated": false,
+   "reg_kind": "비규제",
+   "land_permit": false,
+   "price_cap": true,
+   "residence_duty": 3,
+   "duty_from": null,
+   "duty_silent": false,
+   "jeonse_weak": false,
+   "unregistered": true,
+   "need_head": false,
+   "need_account": true,
+   "limits": [
+    [
+     "재당첨 제한",
+     "10년"
+    ],
+    [
+     "실거주 의무",
+     "3년"
+    ],
+    [
+     "전매 제한",
+     "3년 (~30.01.06)"
+    ]
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000640&pblancNo=2026000640",
+   "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000640&pblancNo=2026000640&atchmnflSeqNo=2061012&atchmnflSn=4",
+   "from_notice": [
+    "1순위 가입기간",
+    "납입 인정 횟수",
+    "다자녀 지역 배정",
+    "세대주 요건",
+    "계약금 비율",
+    "분양가상한제",
+    "전매 제한",
+    "거주 지역 요건",
+    "실거주 의무",
+    "재당첨 제한"
+   ],
+   "geo": null,
+   "account_months": 12,
+   "deposit_count": 12,
+   "map_query": "경기도 평택시 고덕동 고덕면",
+   "sample": false
+  },
+  "profile": {
+   "homeSido": "경기",
+   "homeSigun": "수원시",
+   "areaSince": "2026-06-17",
+   "sidoOwnSince": "2026-06-17",
+   "sidoSince": "2026-06-17",
+   "_set": [
+    "spouseOwn",
+    "spouseIncome",
+    "spouseLoan",
+    "recentWin",
+    "acctAmount",
+    "cash",
+    "liquid",
+    "deposit",
+    "income",
+    "loanMonthly"
+   ]
+  },
+  "expect": {
+   "s": "ok",
+   "v": "기타경기",
+   "pct": 70,
+   "few": false
+  },
+  "basis": "힐스테이트 고덕엘리스트 A31BL 입주자모집공고 (주택관리번호 2026000640) — 저장 원문 evidence/notices/2026000640.txt — 경기 6개월(기준일 당일 전입) → 경기 몫"
+ },
+ {
+  "id": "region-05",
+  "fn": "region",
+  "listing": null,
+  "raw": {
+   "id": "2026000640-084.9700A",
+   "name": "힐스테이트 고덕엘리스트 A31BL",
+   "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)",
+   "region": "경기",
+   "sigungu": "평택시",
+   "sido": "경기",
+   "district": "평택시",
+   "supply_type": "APT",
+   "house_secd": "01",
+   "house_dtl": "국민",
+   "rent_secd": "분양주택",
+   "rental": false,
+   "land_lease": false,
+   "land_rent": null,
+   "land_rent_rate": null,
+   "special_apply": "2026-12-22",
+   "special_apply_end": "2026-12-22",
+   "kind": "일반분양 (특별공급·1순위)",
+   "category": "general",
+   "target": null,
+   "unit": "84A",
+   "area": 84.97,
+   "households": 116,
+   "complex": {
+    "households": 690,
+    "buildings": 6,
+    "single": "no",
+    "status": "확인",
+    "src": "모집공고문 공급규모",
+    "quote": "ㆍ공급대상ㆍ공급가격 등 1-1. 공급규모 ❚공급위치 : 경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL) ❚공급규모 : 공공분양주택 지하 1층 ~ 지상 33층 총 6개동, 전용면적 85㎡이하 690"
+   },
+   "mc_quota": {
+    "buckets": [
+     {
+      "first": {
+       "area": {
+        "name": "평택시",
+        "sigungu": "평택시"
+       },
+       "months": 12,
+       "since": "2025-12-17"
+      },
+      "name": "경기도",
+      "pct": 50,
+      "regions": [
+       "경기"
+      ],
+      "rest_months": 6
+     },
+     {
+      "name": "기타지역(전국)",
+      "pct": 50,
+      "regions": [
+       "전국"
+      ]
+     }
+    ]
+   },
+   "youth": null,
+   "resale": {
+    "base": "당첨자 발표일",
+    "forbidden": false,
+    "months": 36,
+    "none": false,
+    "passed": false,
+    "registration": false,
+    "until_reg": false
+   },
+   "score_ratio": null,
+   "pub_limits": null,
+   "residence": {
+    "area": {
+     "name": "경기도 평택시",
+     "sido": "경기",
+     "sigungu": "평택시"
+    },
+    "months": 12,
+    "since": "2025-12-17",
+    "gyeonggi": {
+     "months": 6,
+     "since": "2026-06-17"
+    },
+    "others": [
+     "전국"
+    ],
+    "quota": {
+     "해당": 30,
+     "경기": 20,
+     "기타": 50
+    }
+   },
+   "special_units": {
+    "newborn": 92,
+    "newlywed": 46,
+    "first": 70,
+    "multichild": 46,
+    "elder": 14,
+    "agency": 69,
+    "relocated": 0,
+    "youth": 0,
+    "etc": 9,
+    "total": 346
+   },
+   "notice": "2026-12-17",
+   "apply": "2026-12-22",
+   "apply_end": "2026-12-24",
+   "winner": "2027-01-06",
+   "contract": "2027-02-15",
+   "balance": null,
+   "move_in": "2029-07",
+   "price": 5.7146,
+   "ext": 0.0,
+   "pay_ratio": {
+    "balance": 0.3,
+    "contract": 0.1,
+    "mid": 0.6
+   },
+   "contract_split": null,
+   "contract_rate": 0.1,
+   "mid_rate": 0.6,
+   "mkt_low": 3.6,
+   "mkt_base": 4.29,
+   "mkt_count": 901,
+   "mkt_direct_excluded": 31,
+   "jeonse": 2.61,
+   "capital": true,
+   "regulated": false,
+   "reg_kind": "비규제",
+   "land_permit": false,
+   "price_cap": true,
+   "residence_duty": 3,
+   "duty_from": null,
+   "duty_silent": false,
+   "jeonse_weak": false,
+   "unregistered": true,
+   "need_head": false,
+   "need_account": true,
+   "limits": [
+    [
+     "재당첨 제한",
+     "10년"
+    ],
+    [
+     "실거주 의무",
+     "3년"
+    ],
+    [
+     "전매 제한",
+     "3년 (~30.01.06)"
+    ]
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000640&pblancNo=2026000640",
+   "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000640&pblancNo=2026000640&atchmnflSeqNo=2061012&atchmnflSn=4",
+   "from_notice": [
+    "1순위 가입기간",
+    "납입 인정 횟수",
+    "다자녀 지역 배정",
+    "세대주 요건",
+    "계약금 비율",
+    "분양가상한제",
+    "전매 제한",
+    "거주 지역 요건",
+    "실거주 의무",
+    "재당첨 제한"
+   ],
+   "geo": null,
+   "account_months": 12,
+   "deposit_count": 12,
+   "map_query": "경기도 평택시 고덕동 고덕면",
+   "sample": false
+  },
+  "profile": {
+   "homeSido": "경기",
+   "homeSigun": "수원시",
+   "areaSince": "2026-06-18",
+   "sidoOwnSince": "2026-06-18",
+   "sidoSince": "2026-06-18",
+   "_set": [
+    "spouseOwn",
+    "spouseIncome",
+    "spouseLoan",
+    "recentWin",
+    "acctAmount",
+    "cash",
+    "liquid",
+    "deposit",
+    "income",
+    "loanMonthly"
+   ]
+  },
+  "expect": {
+   "s": "ok",
+   "v": "기타지역",
+   "pct": 50,
+   "few": false
+  },
+  "basis": "힐스테이트 고덕엘리스트 A31BL 입주자모집공고 (주택관리번호 2026000640) — 저장 원문 evidence/notices/2026000640.txt — 경기 6개월에 하루 모자람 → 기타지역"
+ },
+ {
+  "id": "region-06",
+  "fn": "region",
+  "listing": null,
+  "raw": {
+   "id": "2026000640-084.9700A",
+   "name": "힐스테이트 고덕엘리스트 A31BL",
+   "address": "경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL)",
+   "region": "경기",
+   "sigungu": "평택시",
+   "sido": "경기",
+   "district": "평택시",
+   "supply_type": "APT",
+   "house_secd": "01",
+   "house_dtl": "국민",
+   "rent_secd": "분양주택",
+   "rental": false,
+   "land_lease": false,
+   "land_rent": null,
+   "land_rent_rate": null,
+   "special_apply": "2026-12-22",
+   "special_apply_end": "2026-12-22",
+   "kind": "일반분양 (특별공급·1순위)",
+   "category": "general",
+   "target": null,
+   "unit": "84A",
+   "area": 84.97,
+   "households": 116,
+   "complex": {
+    "households": 690,
+    "buildings": 6,
+    "single": "no",
+    "status": "확인",
+    "src": "모집공고문 공급규모",
+    "quote": "ㆍ공급대상ㆍ공급가격 등 1-1. 공급규모 ❚공급위치 : 경기도 평택시 고덕동 고덕면 일원(평택고덕국제화계획지구 A31BL) ❚공급규모 : 공공분양주택 지하 1층 ~ 지상 33층 총 6개동, 전용면적 85㎡이하 690"
+   },
+   "mc_quota": {
+    "buckets": [
+     {
+      "first": {
+       "area": {
+        "name": "평택시",
+        "sigungu": "평택시"
+       },
+       "months": 12,
+       "since": "2025-12-17"
+      },
+      "name": "경기도",
+      "pct": 50,
+      "regions": [
+       "경기"
+      ],
+      "rest_months": 6
+     },
+     {
+      "name": "기타지역(전국)",
+      "pct": 50,
+      "regions": [
+       "전국"
+      ]
+     }
+    ]
+   },
+   "youth": null,
+   "resale": {
+    "base": "당첨자 발표일",
+    "forbidden": false,
+    "months": 36,
+    "none": false,
+    "passed": false,
+    "registration": false,
+    "until_reg": false
+   },
+   "score_ratio": null,
+   "pub_limits": null,
+   "residence": {
+    "area": {
+     "name": "경기도 평택시",
+     "sido": "경기",
+     "sigungu": "평택시"
+    },
+    "months": 12,
+    "since": "2025-12-17",
+    "gyeonggi": {
+     "months": 6,
+     "since": "2026-06-17"
+    },
+    "others": [
+     "전국"
+    ],
+    "quota": {
+     "해당": 30,
+     "경기": 20,
+     "기타": 50
+    }
+   },
+   "special_units": {
+    "newborn": 92,
+    "newlywed": 46,
+    "first": 70,
+    "multichild": 46,
+    "elder": 14,
+    "agency": 69,
+    "relocated": 0,
+    "youth": 0,
+    "etc": 9,
+    "total": 346
+   },
+   "notice": "2026-12-17",
+   "apply": "2026-12-22",
+   "apply_end": "2026-12-24",
+   "winner": "2027-01-06",
+   "contract": "2027-02-15",
+   "balance": null,
+   "move_in": "2029-07",
+   "price": 5.7146,
+   "ext": 0.0,
+   "pay_ratio": {
+    "balance": 0.3,
+    "contract": 0.1,
+    "mid": 0.6
+   },
+   "contract_split": null,
+   "contract_rate": 0.1,
+   "mid_rate": 0.6,
+   "mkt_low": 3.6,
+   "mkt_base": 4.29,
+   "mkt_count": 901,
+   "mkt_direct_excluded": 31,
+   "jeonse": 2.61,
+   "capital": true,
+   "regulated": false,
+   "reg_kind": "비규제",
+   "land_permit": false,
+   "price_cap": true,
+   "residence_duty": 3,
+   "duty_from": null,
+   "duty_silent": false,
+   "jeonse_weak": false,
+   "unregistered": true,
+   "need_head": false,
+   "need_account": true,
+   "limits": [
+    [
+     "재당첨 제한",
+     "10년"
+    ],
+    [
+     "실거주 의무",
+     "3년"
+    ],
+    [
+     "전매 제한",
+     "3년 (~30.01.06)"
+    ]
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000640&pblancNo=2026000640",
+   "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000640&pblancNo=2026000640&atchmnflSeqNo=2061012&atchmnflSn=4",
+   "from_notice": [
+    "1순위 가입기간",
+    "납입 인정 횟수",
+    "다자녀 지역 배정",
+    "세대주 요건",
+    "계약금 비율",
+    "분양가상한제",
+    "전매 제한",
+    "거주 지역 요건",
+    "실거주 의무",
+    "재당첨 제한"
+   ],
+   "geo": null,
+   "account_months": 12,
+   "deposit_count": 12,
+   "map_query": "경기도 평택시 고덕동 고덕면",
+   "sample": false
+  },
+  "profile": {
+   "homeSido": "서울",
+   "homeSigun": "",
+   "areaSince": "2015-01-01",
+   "sidoOwnSince": "2015-01-01",
+   "sidoSince": "2015-01-01",
+   "_set": [
+    "spouseOwn",
+    "spouseIncome",
+    "spouseLoan",
+    "recentWin",
+    "acctAmount",
+    "cash",
+    "liquid",
+    "deposit",
+    "income",
+    "loanMonthly"
+   ]
+  },
+  "expect": {
+   "s": "ok",
+   "v": "기타지역",
+   "pct": 50,
+   "few": false
+  },
+  "basis": "힐스테이트 고덕엘리스트 A31BL 입주자모집공고 (주택관리번호 2026000640) — 저장 원문 evidence/notices/2026000640.txt — 서울 → 기타지역(전국)"
+ },
+ {
+  "id": "region-07",
+  "fn": "region",
+  "listing": null,
+  "raw": {
+   "id": "2026000628-084.7256A",
+   "name": "영종에테르자이르네",
+   "address": "인천광역시 영종구 운남동 1695-1번지 (영종하늘도시 A18BL)",
+   "region": "인천",
+   "sigungu": null,
+   "sido": "인천",
+   "district": "영종구",
+   "supply_type": "APT",
+   "house_secd": "01",
+   "house_dtl": "민영",
+   "rent_secd": "분양주택",
+   "rental": false,
+   "land_lease": false,
+   "land_rent": null,
+   "land_rent_rate": null,
+   "special_apply": "2026-12-28",
+   "special_apply_end": "2026-12-28",
+   "kind": "일반분양 (특별공급·1순위)",
+   "category": "general",
+   "target": null,
+   "unit": "84A",
+   "area": 84.7256,
+   "households": 42,
+   "complex": {
+    "households": 438,
+    "buildings": 5,
+    "single": "no",
+    "status": "확인",
+    "src": "모집공고문 공급규모",
+    "quote": ": 아파트 지하 2층 ~ 지상 20층, 5개동, 총 438세대 [특별공급 280세대(기관추천 35세대, 경제자유구역 42세대, 다자녀가구 42세대, 신혼부부 53세대, 노부모부양 13세대, 생애최초 60세대, 신생"
+   },
+   "mc_quota": {
+    "unknown": true
+   },
+   "youth": null,
+   "resale": {
+    "base": "당첨자 발표일",
+    "forbidden": false,
+    "months": 36,
+    "none": false,
+    "passed": false,
+    "registration": true,
+    "until_reg": false
+   },
+   "score_ratio": {
+    "rows": [
+     {
+      "lottery": 60,
+      "over": 60,
+      "score": 40,
+      "upto": 85
+     },
+     {
+      "lottery": 100,
+      "over": 85,
+      "score": 0,
+      "upto": null
+     }
+    ]
+   },
+   "pub_limits": null,
+   "residence": {
+    "area": {
+     "name": "인천광역시",
+     "sido": "인천"
+    },
+    "months": 0,
+    "since": null,
+    "others": [
+     "서울",
+     "경기"
+    ],
+    "quota": {
+     "해당": 50,
+     "기타": 50
+    }
+   },
+   "special_units": {
+    "newborn": 15,
+    "newlywed": 24,
+    "first": 27,
+    "multichild": 16,
+    "elder": 5,
+    "agency": 16,
+    "relocated": 0,
+    "youth": 0,
+    "etc": 16,
+    "total": 119
+   },
+   "notice": "2026-12-18",
+   "apply": "2026-12-28",
+   "apply_end": "2026-12-30",
+   "winner": "2027-01-07",
+   "contract": "2027-01-18",
+   "balance": null,
+   "move_in": "2029-09",
+   "price": 5.937,
+   "ext": 0.0,
+   "pay_ratio": {
+    "balance": 0.35,
+    "contract": 0.05,
+    "mid": 0.6
+   },
+   "contract_split": {
+    "first_won": 10000000,
+    "rest_within": "14일",
+    "rows": 25
+   },
+   "contract_rate": 0.05,
+   "mid_rate": 0.6,
+   "mkt_low": 4.21,
+   "mkt_base": 4.45,
+   "mkt_count": 142,
+   "mkt_direct_excluded": 7,
+   "jeonse": 2.7,
+   "capital": true,
+   "regulated": false,
+   "reg_kind": "비규제",
+   "land_permit": false,
+   "price_cap": true,
+   "residence_duty": 0,
+   "duty_from": null,
+   "duty_silent": false,
+   "jeonse_weak": false,
+   "unregistered": true,
+   "need_head": false,
+   "need_account": true,
+   "limits": [
+    [
+     "재당첨 제한",
+     "10년"
+    ],
+    [
+     "실거주 의무",
+     "없음"
+    ],
+    [
+     "전매 제한",
+     "3년(등기 시 풀림)"
+    ]
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000628&pblancNo=2026000628",
+   "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000628&pblancNo=2026000628&atchmnflSeqNo=2050263&atchmnflSn=5",
+   "from_notice": [
+    "1순위 가입기간",
+    "다자녀 지역 배정",
+    "계약금 비율",
+    "분양가상한제",
+    "전매 제한",
+    "거주 지역 요건",
+    "실거주 의무",
+    "재당첨 제한",
+    "가점제·추첨제 비율"
+   ],
+   "geo": {
+    "lat": 37.475386,
+    "lng": 126.517727,
+    "precision": "exact",
+    "query": "인천광역시 영종구 운남동 1695-1",
+    "matched": "인천광역시 영종구 운남동 1695-1",
+    "source": "네이버 클라우드 플랫폼 Geocoding"
+   },
+   "account_months": 12,
+   "deposit_count": null,
+   "map_query": "인천광역시 영종구 운남동 1695-1",
+   "sample": false
+  },
+  "profile": {
+   "homeSido": "인천",
+   "homeSigun": "계양구",
+   "areaSince": "2026-12-01",
+   "sidoOwnSince": "2026-12-01",
+   "sidoSince": "2026-12-01",
+   "_set": [
+    "spouseOwn",
+    "spouseIncome",
+    "spouseLoan",
+    "recentWin",
+    "acctAmount",
+    "cash",
+    "liquid",
+    "deposit",
+    "income",
+    "loanMonthly"
+   ]
+  },
+  "expect": {
+   "s": "ok",
+   "v": "해당지역",
+   "pct": 100,
+   "few": false
+  },
+  "basis": "영종에테르자이르네 입주자모집공고 (주택관리번호 2026000628) — 저장 원문 evidence/notices/2026000628.txt — 인천(거주기간 요건 없음) → 해당지역 50% 부터"
+ },
+ {
+  "id": "region-08",
+  "fn": "region",
+  "listing": null,
+  "raw": {
+   "id": "2026000628-084.7256A",
+   "name": "영종에테르자이르네",
+   "address": "인천광역시 영종구 운남동 1695-1번지 (영종하늘도시 A18BL)",
+   "region": "인천",
+   "sigungu": null,
+   "sido": "인천",
+   "district": "영종구",
+   "supply_type": "APT",
+   "house_secd": "01",
+   "house_dtl": "민영",
+   "rent_secd": "분양주택",
+   "rental": false,
+   "land_lease": false,
+   "land_rent": null,
+   "land_rent_rate": null,
+   "special_apply": "2026-12-28",
+   "special_apply_end": "2026-12-28",
+   "kind": "일반분양 (특별공급·1순위)",
+   "category": "general",
+   "target": null,
+   "unit": "84A",
+   "area": 84.7256,
+   "households": 42,
+   "complex": {
+    "households": 438,
+    "buildings": 5,
+    "single": "no",
+    "status": "확인",
+    "src": "모집공고문 공급규모",
+    "quote": ": 아파트 지하 2층 ~ 지상 20층, 5개동, 총 438세대 [특별공급 280세대(기관추천 35세대, 경제자유구역 42세대, 다자녀가구 42세대, 신혼부부 53세대, 노부모부양 13세대, 생애최초 60세대, 신생"
+   },
+   "mc_quota": {
+    "unknown": true
+   },
+   "youth": null,
+   "resale": {
+    "base": "당첨자 발표일",
+    "forbidden": false,
+    "months": 36,
+    "none": false,
+    "passed": false,
+    "registration": true,
+    "until_reg": false
+   },
+   "score_ratio": {
+    "rows": [
+     {
+      "lottery": 60,
+      "over": 60,
+      "score": 40,
+      "upto": 85
+     },
+     {
+      "lottery": 100,
+      "over": 85,
+      "score": 0,
+      "upto": null
+     }
+    ]
+   },
+   "pub_limits": null,
+   "residence": {
+    "area": {
+     "name": "인천광역시",
+     "sido": "인천"
+    },
+    "months": 0,
+    "since": null,
+    "others": [
+     "서울",
+     "경기"
+    ],
+    "quota": {
+     "해당": 50,
+     "기타": 50
+    }
+   },
+   "special_units": {
+    "newborn": 15,
+    "newlywed": 24,
+    "first": 27,
+    "multichild": 16,
+    "elder": 5,
+    "agency": 16,
+    "relocated": 0,
+    "youth": 0,
+    "etc": 16,
+    "total": 119
+   },
+   "notice": "2026-12-18",
+   "apply": "2026-12-28",
+   "apply_end": "2026-12-30",
+   "winner": "2027-01-07",
+   "contract": "2027-01-18",
+   "balance": null,
+   "move_in": "2029-09",
+   "price": 5.937,
+   "ext": 0.0,
+   "pay_ratio": {
+    "balance": 0.35,
+    "contract": 0.05,
+    "mid": 0.6
+   },
+   "contract_split": {
+    "first_won": 10000000,
+    "rest_within": "14일",
+    "rows": 25
+   },
+   "contract_rate": 0.05,
+   "mid_rate": 0.6,
+   "mkt_low": 4.21,
+   "mkt_base": 4.45,
+   "mkt_count": 142,
+   "mkt_direct_excluded": 7,
+   "jeonse": 2.7,
+   "capital": true,
+   "regulated": false,
+   "reg_kind": "비규제",
+   "land_permit": false,
+   "price_cap": true,
+   "residence_duty": 0,
+   "duty_from": null,
+   "duty_silent": false,
+   "jeonse_weak": false,
+   "unregistered": true,
+   "need_head": false,
+   "need_account": true,
+   "limits": [
+    [
+     "재당첨 제한",
+     "10년"
+    ],
+    [
+     "실거주 의무",
+     "없음"
+    ],
+    [
+     "전매 제한",
+     "3년(등기 시 풀림)"
+    ]
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000628&pblancNo=2026000628",
+   "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000628&pblancNo=2026000628&atchmnflSeqNo=2050263&atchmnflSn=5",
+   "from_notice": [
+    "1순위 가입기간",
+    "다자녀 지역 배정",
+    "계약금 비율",
+    "분양가상한제",
+    "전매 제한",
+    "거주 지역 요건",
+    "실거주 의무",
+    "재당첨 제한",
+    "가점제·추첨제 비율"
+   ],
+   "geo": {
+    "lat": 37.475386,
+    "lng": 126.517727,
+    "precision": "exact",
+    "query": "인천광역시 영종구 운남동 1695-1",
+    "matched": "인천광역시 영종구 운남동 1695-1",
+    "source": "네이버 클라우드 플랫폼 Geocoding"
+   },
+   "account_months": 12,
+   "deposit_count": null,
+   "map_query": "인천광역시 영종구 운남동 1695-1",
+   "sample": false
+  },
+  "profile": {
+   "homeSido": "서울",
+   "homeSigun": "",
+   "areaSince": "2015-01-01",
+   "sidoOwnSince": "2015-01-01",
+   "sidoSince": "2015-01-01",
+   "_set": [
+    "spouseOwn",
+    "spouseIncome",
+    "spouseLoan",
+    "recentWin",
+    "acctAmount",
+    "cash",
+    "liquid",
+    "deposit",
+    "income",
+    "loanMonthly"
+   ]
+  },
+  "expect": {
+   "s": "ok",
+   "v": "기타지역",
+   "pct": 50,
+   "few": false
+  },
+  "basis": "영종에테르자이르네 입주자모집공고 (주택관리번호 2026000628) — 저장 원문 evidence/notices/2026000628.txt — 서울 → '기타지역 거주자(서울특별시 및 경기도 거주자) 50%'"
+ },
+ {
+  "id": "region-09",
+  "fn": "region",
+  "listing": null,
+  "raw": {
+   "id": "2026000628-084.7256A",
+   "name": "영종에테르자이르네",
+   "address": "인천광역시 영종구 운남동 1695-1번지 (영종하늘도시 A18BL)",
+   "region": "인천",
+   "sigungu": null,
+   "sido": "인천",
+   "district": "영종구",
+   "supply_type": "APT",
+   "house_secd": "01",
+   "house_dtl": "민영",
+   "rent_secd": "분양주택",
+   "rental": false,
+   "land_lease": false,
+   "land_rent": null,
+   "land_rent_rate": null,
+   "special_apply": "2026-12-28",
+   "special_apply_end": "2026-12-28",
+   "kind": "일반분양 (특별공급·1순위)",
+   "category": "general",
+   "target": null,
+   "unit": "84A",
+   "area": 84.7256,
+   "households": 42,
+   "complex": {
+    "households": 438,
+    "buildings": 5,
+    "single": "no",
+    "status": "확인",
+    "src": "모집공고문 공급규모",
+    "quote": ": 아파트 지하 2층 ~ 지상 20층, 5개동, 총 438세대 [특별공급 280세대(기관추천 35세대, 경제자유구역 42세대, 다자녀가구 42세대, 신혼부부 53세대, 노부모부양 13세대, 생애최초 60세대, 신생"
+   },
+   "mc_quota": {
+    "unknown": true
+   },
+   "youth": null,
+   "resale": {
+    "base": "당첨자 발표일",
+    "forbidden": false,
+    "months": 36,
+    "none": false,
+    "passed": false,
+    "registration": true,
+    "until_reg": false
+   },
+   "score_ratio": {
+    "rows": [
+     {
+      "lottery": 60,
+      "over": 60,
+      "score": 40,
+      "upto": 85
+     },
+     {
+      "lottery": 100,
+      "over": 85,
+      "score": 0,
+      "upto": null
+     }
+    ]
+   },
+   "pub_limits": null,
+   "residence": {
+    "area": {
+     "name": "인천광역시",
+     "sido": "인천"
+    },
+    "months": 0,
+    "since": null,
+    "others": [
+     "서울",
+     "경기"
+    ],
+    "quota": {
+     "해당": 50,
+     "기타": 50
+    }
+   },
+   "special_units": {
+    "newborn": 15,
+    "newlywed": 24,
+    "first": 27,
+    "multichild": 16,
+    "elder": 5,
+    "agency": 16,
+    "relocated": 0,
+    "youth": 0,
+    "etc": 16,
+    "total": 119
+   },
+   "notice": "2026-12-18",
+   "apply": "2026-12-28",
+   "apply_end": "2026-12-30",
+   "winner": "2027-01-07",
+   "contract": "2027-01-18",
+   "balance": null,
+   "move_in": "2029-09",
+   "price": 5.937,
+   "ext": 0.0,
+   "pay_ratio": {
+    "balance": 0.35,
+    "contract": 0.05,
+    "mid": 0.6
+   },
+   "contract_split": {
+    "first_won": 10000000,
+    "rest_within": "14일",
+    "rows": 25
+   },
+   "contract_rate": 0.05,
+   "mid_rate": 0.6,
+   "mkt_low": 4.21,
+   "mkt_base": 4.45,
+   "mkt_count": 142,
+   "mkt_direct_excluded": 7,
+   "jeonse": 2.7,
+   "capital": true,
+   "regulated": false,
+   "reg_kind": "비규제",
+   "land_permit": false,
+   "price_cap": true,
+   "residence_duty": 0,
+   "duty_from": null,
+   "duty_silent": false,
+   "jeonse_weak": false,
+   "unregistered": true,
+   "need_head": false,
+   "need_account": true,
+   "limits": [
+    [
+     "재당첨 제한",
+     "10년"
+    ],
+    [
+     "실거주 의무",
+     "없음"
+    ],
+    [
+     "전매 제한",
+     "3년(등기 시 풀림)"
+    ]
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000628&pblancNo=2026000628",
+   "notice_pdf": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000628&pblancNo=2026000628&atchmnflSeqNo=2050263&atchmnflSn=5",
+   "from_notice": [
+    "1순위 가입기간",
+    "다자녀 지역 배정",
+    "계약금 비율",
+    "분양가상한제",
+    "전매 제한",
+    "거주 지역 요건",
+    "실거주 의무",
+    "재당첨 제한",
+    "가점제·추첨제 비율"
+   ],
+   "geo": {
+    "lat": 37.475386,
+    "lng": 126.517727,
+    "precision": "exact",
+    "query": "인천광역시 영종구 운남동 1695-1",
+    "matched": "인천광역시 영종구 운남동 1695-1",
+    "source": "네이버 클라우드 플랫폼 Geocoding"
+   },
+   "account_months": 12,
+   "deposit_count": null,
+   "map_query": "인천광역시 영종구 운남동 1695-1",
+   "sample": false
+  },
+  "profile": {
+   "homeSido": "경기",
+   "homeSigun": "수원시",
+   "areaSince": "2015-01-01",
+   "sidoOwnSince": "2015-01-01",
+   "sidoSince": "2015-01-01",
+   "_set": [
+    "spouseOwn",
+    "spouseIncome",
+    "spouseLoan",
+    "recentWin",
+    "acctAmount",
+    "cash",
+    "liquid",
+    "deposit",
+    "income",
+    "loanMonthly"
+   ]
+  },
+  "expect": {
+   "s": "ok",
+   "v": "기타지역",
+   "pct": 50,
+   "few": false
+  },
+  "basis": "영종에테르자이르네 입주자모집공고 (주택관리번호 2026000628) — 저장 원문 evidence/notices/2026000628.txt — 경기 → 기타지역 50%"
+ },
+ {
   "id": "lhrent-229",
   "fn": "lhrent",
   "notice": "SH-310650",
