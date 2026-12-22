@@ -168,7 +168,7 @@ def hwp_to_text(data: bytes) -> tuple[Optional[str], str]:
     return t, f"HWP 읽음 {len(t)}자"
 
 
-def ocr_pdf(data: bytes, max_pages: int = 25, lang: str = "kor+eng") -> tuple[Optional[str], str]:
+def ocr_pdf(data: bytes, max_pages: int = 40, lang: str = "kor+eng") -> tuple[Optional[str], str]:
     """그림 PDF → 글자 인식본 (참고용). tesseract(한글 자료 포함)가 없으면 None 과 이유. 쪽마다 '— N쪽 —' 줄을 넣는다."""
     import shutil
     import subprocess

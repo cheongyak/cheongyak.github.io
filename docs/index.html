@@ -6286,7 +6286,7 @@ function vRDetail(){
   const vf = verifyFlags(N.id);   // 이 임대 공고에 걸린 자동 검증 (기능 verify_scope) — 자격 기준을 못 읽은 공고에도 보이게 맨 위에
   /* 기능 notice_alt (2026-12-22 운영자: '본문이 끝내 안 받아지는 공고는 화면에 공고문 미수집으로 표시해서, 숫자를 추측해 보여 주지 않게'):
      수집이 공고문 글을 못 얻은 SH·GH 공고(notice_miss) — 접수일·세대수·보증금·월세를 싣지 않았음을 알리고 원문으로 보낸다. 게시글 본문(body)은 원문 그대로 */
-  const missWhy = m => /첨부 파일 없음/.test(m) ? '게시글에 공고문 파일이 첨부되어 있지 않아요' : /글자 인식|글자를 못 읽는 PDF/.test(m) ? '공고문이 글자가 아닌 그림(스캔) 파일이에요' : /HWP|hwp/.test(m) ? '공고문이 한글(HWP) 파일인데 글을 꺼내지 못했어요' : '공고문 파일에서 글을 읽지 못했어요';
+  const missWhy = m => /첨부 파일 없음/.test(m) ? '게시글에 공고문 파일이 첨부되어 있지 않아요' : /글자 인식|글자를 못 읽는 PDF/.test(m) ? '공고문이 글자가 아닌 그림(스캔) 파일이에요' : /배포용/.test(m) ? '공고문이 복사·편집이 막힌 배포용 한글(HWP) 파일이라 글을 꺼낼 수 없어요' : /HWP|hwp/.test(m) ? '공고문이 한글(HWP) 파일인데 글을 꺼내지 못했어요' : '공고문 파일에서 글을 읽지 못했어요';
   const missLink = ((N.body || '').match(/https?:\/\/[a-z0-9.\-]+\.(?:or|go|co)\.kr\/?[^\s)'"<]*/i) || [])[0];
   const secMiss = on('notice_alt') && N.notice_miss ? `<div class="note warn" id="rsec-miss"><b style="font-size:14px">공고문 미수집</b>
     <div>${missWhy(N.notice_miss)}. 그래서 접수일·세대수·보증금·월 임대료를 이 화면에 싣지 않았어요. 짐작한 숫자는 보여 드리지 않아요.</div>
