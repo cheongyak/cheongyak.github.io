@@ -6289,7 +6289,9 @@ function vRDetail(){
   const missWhy = m => /첨부 파일 없음/.test(m) ? '게시글에 공고문 파일이 첨부되어 있지 않아요' : /글자 인식|글자를 못 읽는 PDF/.test(m) ? '공고문이 글자가 아닌 그림(스캔) 파일이에요' : /배포용/.test(m) ? '공고문이 복사·편집이 막힌 배포용 한글(HWP) 파일이라 글을 꺼낼 수 없어요' : /HWP|hwp/.test(m) ? '공고문이 한글(HWP) 파일인데 글을 꺼내지 못했어요' : '공고문 파일에서 글을 읽지 못했어요';
   const missLink = ((N.body || '').match(/https?:\/\/[a-z0-9.\-]+\.(?:or|go|co)\.kr\/?[^\s)'"<]*/i) || [])[0];
   const secMiss = on('notice_alt') && N.notice_miss ? `<div class="note warn" id="rsec-miss"><b style="font-size:14px">공고문 미수집</b>
-    <div>${missWhy(N.notice_miss)}. 그래서 접수일·세대수·보증금·월 임대료를 이 화면에 싣지 않았어요. 짐작한 숫자는 보여 드리지 않아요.</div>
+    <div>${missWhy(N.notice_miss)}. 그래서 ${on('ocr_period') && N.ocr_period ? '세대수·보증금·월 임대료를 이 화면에 싣지 않았어요' : '접수일·세대수·보증금·월 임대료를 이 화면에 싣지 않았어요'}. 짐작한 숫자는 보여 드리지 않아요.</div>
+    ${on('ocr_period') && N.ocr_period ? `<div style="margin-top:6px"><b>신청기간(글자 인식 · 확인 필요)</b>: ${esc(N.ocr_period.start.replace(/-/g, '.'))} ~ ${esc(N.ocr_period.end.replace(/-/g, '.'))}
+      <div class="small muted">공고문이 그림 파일이라 기계가 글자를 읽은 값이에요. 틀릴 수 있으니 공고문 원본에서 꼭 확인하세요. 읽은 글: “${esc(N.ocr_period.quote)}” · 출처: ${esc(rSrc(N))} 공고문(글자 인식)</div></div>` : ''}
     ${N.body ? `<div class="small" style="margin-top:4px">게시글 본문(원문 그대로): “${esc(N.body)}”</div>` : ''}
     <div class="small" style="margin-top:4px">${N.url ? `<a href="${esc(N.url_mobile || N.url)}" target="_blank" rel="noopener">${esc(rSrc(N))} 공고 게시글 열기</a>` : ''}${missLink ? ` · <a href="${esc(missLink)}" target="_blank" rel="noopener">게시글이 안내한 곳 열기</a>` : ''}</div>
     <div class="small muted">출처: ${esc(rSrc(N))} 공고 게시글 · 공고일 ${esc(N.posted || '')}</div></div>` : '';

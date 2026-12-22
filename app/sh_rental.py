@@ -471,7 +471,12 @@ def main() -> int:
                 if not text and feature_on("notice_alt"):
                     rec["notice_miss"] = msg      # 화면 '공고문 미수집' 사유
                     if ocr_n:
-                        rec["notice_ocr"] = ocr_n   # 글자 인식본 글자 수 (evidence/sh/ocr/<번호>.txt — 판정에 안 씀)
+                        rec["notice_ocr"] = ocr_n
+                        if feature_on("ocr_period"):   # 글자 인식본의 신청기간 — 화면에 '글자 인식 · 확인 필요'로만 (요일 검산을 통과한 한 가지일 때만)
+                            from app.notice_alt import ocr_period
+                            op_ = TEXT_DIR / "ocr" / f"{x["seq"]}.txt"
+                            if op_.exists() and (pr_ := ocr_period(op_.read_text(encoding="utf-8"))):
+                                rec["ocr_period"] = pr_   # 글자 인식본 글자 수 (evidence/sh/ocr/<번호>.txt — 판정에 안 씀)
                     log.append(f"[공고문] {nid} 본문 미수집: {msg}")
                 ai_note(rec, text, log)
                 notices.append(rec)

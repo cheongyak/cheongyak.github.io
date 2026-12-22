@@ -48,9 +48,10 @@ async function run(b, sw, shot) {
   const why = await (async () => { const page = await b.newPage(); await page.route('**/*', r => { const u = new URL(r.request().url()); if (u.hostname !== 'qa.local') return r.abort(); const f = join(DOCS, u.pathname === '/' ? 'index.html' : decodeURIComponent(u.pathname.slice(1))); return existsSync(f) ? r.fulfill({ status: 200, body: readFileSync(f), contentType: { '.html': 'text/html', '.json': 'application/json' }[extname(f)] || 'application/octet-stream' }) : r.fulfill({ status: 404, body: '' }); });
     await page.goto('http://qa.local/', { waitUntil: 'networkidle' }); await page.evaluate(() => new Promise(res => { loadRental(); setTimeout(res, 1500); }));
     const o = await page.evaluate(() => { const N = Object.assign({}, RENTAL.notices.find(x => x.org === 'GH' || x.org === 'SH'), { schedule: [], rents: [], units: [] }); const one = m => { N.notice_miss = m; S.rid = N.id; const i = RENTAL.notices.findIndex(x => x.id === N.id); const keep = RENTAL.notices[i]; RENTAL.notices[i] = N; const h = vRDetail(); RENTAL.notices[i] = keep; return h; };
-      return { hwp: one('공고문 PDF 없음 · 배포용 HWP(본문이 암호화되어 있음)'), img: one('글자를 못 읽는 PDF(26자) · 그림 PDF 글자 인식 36403자') }; }); await page.close(); return o; })();
+      const hwp = one('공고문 PDF 없음 · 배포용 HWP(본문이 암호화되어 있음)'); const img = one('글자를 못 읽는 PDF(26자) · 그림 PDF 글자 인식 36403자'); N.ocr_period = { start: '2026-12-21', end: '2027-01-04', quote: '신청기간 : 2026. 12. 21.(월) ~ 2027. 1. 4.(월)' }; return { hwp, img, per: one('글자를 못 읽는 PDF(26자) · 그림 PDF 글자 인식 36403자') }; }); await page.close(); return o; })();
   if (!why.hwp.includes('배포용 한글(HWP) 파일이라 글을 꺼낼 수 없어요')) fails.push('배포용 HWP 사유 문장이 없음');
   if (!why.img.includes('공고문이 글자가 아닌 그림(스캔) 파일이에요')) fails.push('그림 PDF 사유 문장이 없음');
+  if (!why.per.includes('<b>신청기간(글자 인식 · 확인 필요)</b>: 2026.12.21 ~ 2027.01.04') || !why.per.includes('공고문 원본에서 꼭 확인하세요') || why.img.includes('글자 인식 · 확인 필요')) fails.push('글자 인식 신청기간 표시(기능 ocr_period)가 맞지 않음');
   for (const e of on.errs.concat(off.errs)) fails.push('화면 오류: ' + e);
   await b.close();
   console.log(fails.length ? '[공고문 미수집 화면·실패]\n' + fails.join('\n') : `[공고문 미수집 화면] 통과 — 배지 '${on.badge}', 상자 ${on.box.length}자, 스위치 끔 배지 '${off.badge}'`);

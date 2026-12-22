@@ -234,3 +234,29 @@ def ocr_pdf(data: bytes, max_pages: int = 40, lang: str = "kor+eng") -> tuple[Op
         return None, f"글자 인식 결과가 거의 없음(한글 {n}자)"
     more = f", {total}쪽 중 앞 {max_pages}쪽만" if total > max_pages else ""
     return OCR_HEAD + body, f"그림 PDF 글자 인식 {len(body)}자({min(total, max_pages)}쪽{more}) — 참고용, 판정에 안 씀"
+
+
+_WD = "월화수목금토일"
+
+
+def ocr_period(ocr_text: str) -> Optional[dict]:
+    """글자 인식본에서 신청(접수)기간 한 줄 — 화면에 '글자 인식 · 확인 필요'로만 보인다 (기능 ocr_period, 2026-12-23 운영자 '1234전부진행' ③).
+    틀린 숫자를 싣지 않으려고 세 가지를 모두 지킬 때만 돌려준다: ① '신청기간 : 2026. 12. 21.(월) ~ 2027. 1. 4.(월)' 꼴로 요일까지 읽힘
+    ② 두 날짜 모두 달력의 요일과 맞음(숫자가 틀리면 요일이 어긋난다) ③ 인식본 안에서 읽힌 기간이 한 가지뿐. 아니면 None (추측하지 않음).
+    {'start','end','quote'} — 판정·접수 상태 계산에는 쓰지 않는다."""
+    import re
+    from datetime import date
+    pat = r"(?:신청|접수)\s?기간\s?[:：]\s?(20\d\d)\.\s?(\d{1,2})\.\s?(\d{1,2})\.?\s?\(([월화수목금토일])\)\s?~\s?(20\d\d)\.\s?(\d{1,2})\.\s?(\d{1,2})\.?\s?\(([월화수목금토일])\)"
+    found = {}
+    for m in re.finditer(pat, ocr_text or ""):
+        try:
+            a, b = date(int(m[1]), int(m[2]), int(m[3])), date(int(m[5]), int(m[6]), int(m[7]))
+        except ValueError:
+            continue
+        if _WD[a.weekday()] != m[4] or _WD[b.weekday()] != m[8] or not (a <= b) or (b - a).days > 120:
+            continue
+        found.setdefault((a.isoformat(), b.isoformat()), m.group(0))
+    if len(found) != 1:
+        return None
+    (a, b), q = next(iter(found.items()))
+    return {"start": a, "end": b, "quote": q}

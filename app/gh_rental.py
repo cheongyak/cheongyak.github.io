@@ -253,6 +253,11 @@ def main() -> int:
                     rec["notice_miss"] = msg      # 화면 '공고문 미수집' 사유
                     if ocr_n:
                         rec["notice_ocr"] = ocr_n
+                        if feature_on("ocr_period"):   # 글자 인식본의 신청기간 — 화면에 '글자 인식 · 확인 필요'로만 (요일 검산을 통과한 한 가지일 때만)
+                            from app.notice_alt import ocr_period
+                            op_ = TEXT_DIR / "ocr" / f"{x["no"]}.txt"
+                            if op_.exists() and (pr_ := ocr_period(op_.read_text(encoding="utf-8"))):
+                                rec["ocr_period"] = pr_
                     if body:
                         rec["body"] = body        # 게시글 본문(첨부 없는 글) — 원문 그대로, 앞 600자
                     log.append(f"[공고문] {nid} 본문 미수집: {msg}")
