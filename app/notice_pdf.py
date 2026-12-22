@@ -1562,7 +1562,7 @@ def parse_mc_quota(text: str) -> Optional[dict]:
     sec = re.search(r"\d-\d ?다자녀가구 특별공급", t)
     if sec:
         w = t[sec.end():sec.end() + 3000]
-        nxt = re.search(r"\d-\d ?(?:신혼부부|노부모|생애최초|신생아|일반공급|기관추천)", w)
+        nxt = re.search(r"\d-\d ?[가-힣]|\d\.\s?일반공급|[ⅠⅡⅢⅣⅤⅥⅦ]\.?\s?일반공급|■ ?일반공급", w)   # 다음 절(띄어 쓴 '4-3 노부모 부양'·'5. 일반공급'·'Ⅴ 일반공급')에서 끊음 (다른 눈 검토)
         w = w[:nxt.start()] if nxt else w
         m = re.search(r"①\s?지역\s?:\s?(" + _MC_NAMES + r") 거주자 ?(\d{1,3})% ?→ ?(" + _MC_NAMES + r") 거주자 ?(\d{1,3})%", w)
         if m:

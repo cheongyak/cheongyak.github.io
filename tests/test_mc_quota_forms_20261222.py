@@ -57,3 +57,7 @@ def test_general_supply_line_not_read_as_multichild():
     g = "5. 일반공급 ■ ①지역 : 인천광역시 거주자 50% → 서울특별시 및 경기도 거주자 50% ■ ②가점 "
     assert notice_pdf.parse_mc_quota(g) is None
     assert notice_pdf.parse_mc_quota("4-2 다자녀가구 특별공급 대상자 ■ 4-3 신혼부부 특별공급 " + g) is None
+    # 다자녀 절이 마지막 특별공급이고 다음 제목이 '5. 일반공급'·'Ⅴ 일반공급' 꼴일 때 (다른 눈 검토)
+    d = "4-2 다자녀가구 특별공급 대상자 ■ ①지역 : 해당지역 거주자 우선 ■ ②배점 계 100 "
+    for head in ("5. 일반공급 ", "Ⅴ 일반공급 1순위 ", "■ 일반공급 "):
+        assert notice_pdf.parse_mc_quota(d + head + g.replace("5. 일반공급 ", "")) is None, head
