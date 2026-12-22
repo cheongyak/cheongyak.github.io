@@ -1,26 +1,10 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "page_cap": 300,
  "notices": 65,
  "with_problem": 0,
  "kinds": {},
- "errors": [
-  {
-   "notice": "2026000606",
-   "name": "양정엘리온",
-   "error": "RemoteProtocolError: Server disconnected without sending a response."
-  },
-  {
-   "notice": "2026000612",
-   "name": "용인반도체클러스터 동일하이빌 파크밸리 2단지(D1-2블록)",
-   "error": "RemoteProtocolError: Server disconnected without sending a response."
-  },
-  {
-   "notice": "2026000585",
-   "name": "고양 한신더휴 퍼스트원",
-   "error": "RemoteProtocolError: Server disconnected without sending a response."
-  }
- ],
+ "errors": [],
  "results": [
   {
    "notice": "2026000613",
@@ -1253,7 +1237,62 @@
   {
    "notice": "2026000606",
    "name": "양정엘리온",
-   "error": "RemoteProtocolError: Server disconnected without sending a response."
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000606&pblancNo=2026000606",
+   "attachments": 1,
+   "pdfs": 1,
+   "attachment_list": [
+    {
+     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000606&pblancNo=2026000606&atchmnflSeqNo=2052121&atchmnflSn=3",
+     "bytes": 652040,
+     "pages": 53,
+     "chars": 98353,
+     "head": "- 1 - ※ 본 공동주택 입주자모집공고의 내용을 충분히 숙지한 후 청약 및 계약에 응하시기 바라며, 미숙지로 인한 착오행위 등에 대하여는 청약"
+    }
+   ],
+   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000606&pblancNo=2026000606&atchmnflSeqNo=2052121&atchmnflSn=3",
+   "pages": 53,
+   "pages_read": 53,
+   "chars_read": 98405,
+   "empty_pages": [],
+   "chars_per_page_min": 739,
+   "fields": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "account_months": 6,
+    "residence": {
+     "area": "부산광역시",
+     "months": 12,
+     "since": "2025-12-11"
+    }
+   },
+   "fields_merged": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "account_months": 6,
+    "residence": {
+     "area": "부산광역시",
+     "months": 12,
+     "since": "2025-12-11"
+    }
+   },
+   "fields_pdfium": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "account_months": 6,
+    "residence": {
+     "area": "부산광역시",
+     "months": 12,
+     "since": "2025-12-11"
+    }
+   },
+   "pdfium_chars": 98065,
+   "problem": []
   },
   {
    "notice": "2026000447",
@@ -1761,7 +1800,67 @@
   {
    "notice": "2026000612",
    "name": "용인반도체클러스터 동일하이빌 파크밸리 2단지(D1-2블록)",
-   "error": "RemoteProtocolError: Server disconnected without sending a response."
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000612&pblancNo=2026000612",
+   "attachments": 1,
+   "pdfs": 1,
+   "attachment_list": [
+    {
+     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000612&pblancNo=2026000612&atchmnflSeqNo=2037190&atchmnflSn=3",
+     "bytes": 8458368,
+     "pages": 76,
+     "chars": 183515,
+     "head": "- 1 - 본 아파트 입주자모집공고의 내용을 충분히 숙지한 후 청약 및 계약에 응하시기를 바라며 미숙지로 인한 착오행위 등에 대해 청약자 및 계"
+    }
+   ],
+   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000612&pblancNo=2026000612&atchmnflSeqNo=2037190&atchmnflSn=3",
+   "pages": 76,
+   "pages_read": 76,
+   "chars_read": 183590,
+   "empty_pages": [],
+   "chars_per_page_min": 520,
+   "fields": {
+    "price_cap": true,
+    "residence_duty": 0,
+    "rewin_years": 10,
+    "account_months": 12,
+    "residence": {
+     "area": "경기도 용인시",
+     "months": 0,
+     "since": null
+    }
+   },
+   "fields_merged": {
+    "price_cap": true,
+    "residence_duty": 0,
+    "rewin_years": 10,
+    "account_months": 12,
+    "residence": {
+     "area": "경기도 용인시",
+     "months": 0,
+     "since": null
+    }
+   },
+   "fields_pdfium": {
+    "price_cap": true,
+    "residence_duty": 0,
+    "rewin_years": 10,
+    "residence": {
+     "area": "경기도 용인시",
+     "months": 0,
+     "since": null
+    }
+   },
+   "pdfium_chars": 186338,
+   "tool_diff": {
+    "account_months": [
+     12,
+     null
+    ]
+   },
+   "filled_by_second_tool": [
+    "account_months"
+   ],
+   "problem": []
   },
   {
    "notice": "2026000592",
@@ -2771,7 +2870,70 @@
   {
    "notice": "2026000585",
    "name": "고양 한신더휴 퍼스트원",
-   "error": "RemoteProtocolError: Server disconnected without sending a response."
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000585&pblancNo=2026000585",
+   "attachments": 1,
+   "pdfs": 1,
+   "attachment_list": [
+    {
+     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000585&pblancNo=2026000585&atchmnflSeqNo=2021027&atchmnflSn=5",
+     "bytes": 1067724,
+     "pages": 68,
+     "chars": 156930,
+     "head": "- 1 - ※ 단지 주요정보 분양문의 02-3159-3428 주택유형 해당지역 기타지역 규제지역여부 민영 입주자모집공고일 현재 경기도 고양시 거"
+    }
+   ],
+   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000585&pblancNo=2026000585&atchmnflSeqNo=2021027&atchmnflSn=5",
+   "pages": 68,
+   "pages_read": 68,
+   "chars_read": 156997,
+   "empty_pages": [],
+   "chars_per_page_min": 459,
+   "fields": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "account_months": 12,
+    "residence": {
+     "area": "경기도 고양시",
+     "months": 0,
+     "since": null
+    }
+   },
+   "fields_merged": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "account_months": 12,
+    "residence": {
+     "area": "경기도 고양시",
+     "months": 0,
+     "since": null
+    }
+   },
+   "fields_pdfium": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "residence": {
+     "area": "경기도 고양시",
+     "months": 0,
+     "since": null
+    }
+   },
+   "pdfium_chars": 158095,
+   "tool_diff": {
+    "account_months": [
+     12,
+     null
+    ]
+   },
+   "filled_by_second_tool": [
+    "account_months"
+   ],
+   "problem": []
   },
   {
    "notice": "2026000575",
