@@ -841,6 +841,12 @@ def parse_notice(text: str) -> dict:
         tcite("score_ratio", r"■ ?② ?가점 ?구분 ?가점제 ?추첨제 ?(?=전용면적)")   # 제목 없이 '■ ②가점' 아래 표 (2026000563·566)
     if (out.get("mc_quota") or {}).get("buckets"):
         tcite("mc_quota", r"다자녀가구 특별공급 (?:해당\s?시\s?[,·]?\s?도\s?\(|[가-힣]+ 및 [가-힣]+ ?거주자 ?\()|다자녀(?:가구)? 특별공급 (?:및 일반공급 )?지역 우선공급 기준")
+        tcite("mc_quota", r"다자녀가구 특별공급 [가-힣 ,]{2,40}? 거주자 ?\d{1,3}%")   # 괄호 없는 표 (2026000616)
+        # 다자녀 선정방법 칸 (2026000642·628): 절 제목과 '①지역' 줄이 멀어 두 자리를 이어 붙인다
+        if "mc_quota" not in (out.get("quotes") or {}) and (hs := re.search(r"\d-\d ?다자녀가구 특별공급", tq)) and \
+                (mm := re.search(r"①\s?지역\s?:\s?[가-힣 ,]{2,40}? 거주자 ?\d{1,3}% ?→", tq[hs.end():hs.end() + 3000])):
+            a = hs.end() + mm.start()
+            out.setdefault("quotes", {})["mc_quota"] = "…" + tq[hs.start():hs.end()] + " … " + tq[a:a + 150].strip() + "…"
     k = (out.get("pub_limits") or {}).get("kind")
     if k == "pub_table":
         tcite("pub_limits", r"\(표3\) 전년도 도시근로자 가구원수별 가구당 월평균소득 기준")
@@ -1481,6 +1487,25 @@ def _regions_any(text: str) -> list[str]:
     return [x for x in SHORT_SIDO if re.search(r"(?:^|[\s,(·및])" + x + r"(?:$|[\s,)·및])", text)]
 
 
+# 괄호 없는 다자녀 배정 꼴의 지역 이름 묶음: '인천광역시' · '서울특별시 경기도' · '양주시 거주자 및 경기도' · '서울특별시 및 인천광역시'
+_MC_NAMES = r"[가-힣]+(?:(?: ?, ?| 및 | )[가-힣]+){0,4}?"
+_SIDO_LONG = {lg for lg, _ in SIDO_NAMES}
+
+
+def _mc_names_ok(s: str) -> bool:
+    """낱말이 모두 시·도 정식 이름이거나 'N시·N군'(그리고 '거주자')인지 — 다른 글을 지역으로 읽지 않게."""
+    words = [w for w in re.split(r"\s*,\s*|\s+및\s+|\s+", s) if w and w != "거주자"]
+    return bool(words) and all(w in _SIDO_LONG or re.fullmatch(r"[가-힣]+(?:시|군)", w) for w in words)
+
+
+def _mc_two(a: str, pa: str, b: str, pb: str) -> dict:
+    """해당 시·도 몫과 기타지역 몫 두 칸. 지역 이름·합 100 이 맞지 않으면 못 읽음."""
+    ra, rb = _regions(a), _regions(b)
+    if not (_mc_names_ok(a) and _mc_names_ok(b) and ra and rb and int(pa) + int(pb) == 100 and not set(ra) & set(rb)):
+        return {"unknown": True}
+    return {"buckets": [{"name": "해당 시·도", "pct": int(pa), "regions": ra}, {"name": "기타지역", "pct": int(pb), "regions": rb}]}
+
+
 def parse_mc_quota(text: str) -> Optional[dict]:
     """다자녀 특별공급 지역별 배정. {'buckets': [{'name','pct','regions'(시·도), 'first'(그 안의 해당지역 우선), 'rest_months'}]}.
     배정 표가 있는 것 같은데 못 읽으면 {'unknown': True}, 흔적이 없으면 None (추측하지 않음)."""
@@ -1503,7 +1528,8 @@ def parse_mc_quota(text: str) -> Optional[dict]:
         for b in re.finditer(r"[①②③] ?(경기도|해당 ?주택건설지역 ?\(([^)]+)\)|기타지역(?:\(([^)]+)\))?) ?(\d{1,3}) ?% ?[․ㆍ·]? ?(.*?)(?=[①②③]|※|$)", w):
             name, body, pct = b.group(1), b.group(5), int(b.group(4))
             if name == "경기도":
-                f = re.search(r"해당 주택건설지역\(([^)]+)\) ?(?:(\d)년 이상 (?:계속 )?)?거주자에게 우선 공급", body)
+                # '해당주택건설지역(수원시)' 붙여 쓴 꼴도 (2026000648, 12-21 주간 원문 대조 P2)
+                f = re.search(r"해당 ?주택건설지역 ?\(([^)]+)\) ?(?:(\d)년 이상 (?:계속 )?)?거주자에게 우선 공급", body)
                 sd = re.search(r"주민등록표등본상 [‘’'`](\d{2})\.(\d{1,2})\.(\d{1,2})\.? ?이전부터", body)
                 r = re.search(r"남(?:는|은) 물량은 경기도 (?:(\d+)개월 이상 (?:계속 )?)?거주자", body)
                 bk = {"name": "경기도", "pct": pct, "regions": ["경기"]}
@@ -1520,6 +1546,33 @@ def parse_mc_quota(text: str) -> Optional[dict]:
                 out.append({"name": "기타지역" + (f"({b.group(3)})" if b.group(3) else ""), "pct": pct,
                             "regions": ["전국"] if (b.group(3) == "전국" or "전국" in body) else _regions_listed(body)})
         return {"buckets": out} if len(out) >= 2 else {"unknown": True}
+    # 민영 공급세대수 표에서 괄호가 빠진 꼴 (2026000616 검단 서해그랑블 라비에, 12-21 주간 원문 대조 P1):
+    #  '다자녀가구 특별공급 인천광역시 거주자 50% 11 11 8 30 서울특별시 경기도 거주자 , 50% 11 11 8 30'
+    tab = None
+    m = re.search(r"다자녀가구 특별공급 (" + _MC_NAMES + r") 거주자 ?(\d{1,3})%", t)
+    if m:
+        m2 = re.match(r" ?(?:\d+ )*(" + _MC_NAMES + r") 거주자 ?,? ?(\d{1,3})%", t[m.end():m.end() + 200])
+        tab = _mc_two(m.group(1), m.group(2), m2.group(1), m2.group(2)) if m2 else {"unknown": True}
+        if "buckets" in tab:
+            return tab
+    # 민영 다자녀 '당첨자 선정방법' 칸에만 비율이 있는 꼴 (2026000642 지웰 엘리움 양주 덕계역(2회차), 12-21 주간 원문 대조 P1):
+    #  '4-2 다자녀가구 특별공급 … ■ ①지역 : 양주시 거주자 및 경기도 거주자 50% → 서울특별시 및 인천광역시 거주자 50%
+    #   ※ 단, 우선공급 물량에서 경쟁 발생 시 양주시 거주자를 우선하여 선정하며, …'
+    # 일반공급 칸의 '①지역 : 해당지역 거주자(…) → 기타지역 거주자(…)'(비율 없음)와 섞이지 않게 다자녀 절 안에서만 찾는다
+    sec = re.search(r"\d-\d ?다자녀가구 특별공급", t)
+    if sec:
+        w = t[sec.end():sec.end() + 3000]
+        nxt = re.search(r"\d-\d ?(?:신혼부부|노부모|생애최초|신생아|일반공급|기관추천)", w)
+        w = w[:nxt.start()] if nxt else w
+        m = re.search(r"①\s?지역\s?:\s?(" + _MC_NAMES + r") 거주자 ?(\d{1,3})% ?→ ?(" + _MC_NAMES + r") 거주자 ?(\d{1,3})%", w)
+        if m:
+            r = _mc_two(m.group(1), m.group(2), m.group(3), m.group(4))
+            f = re.search(r"우선공급 물량에서 경쟁 발생 시 ([가-힣]+(?:시|군)) 거주자를 우선하여 선정", w[m.end():m.end() + 200])
+            if f and "buckets" in r and f.group(1) in m.group(1).split():
+                r["buckets"][0]["first"] = {"area": _area(f.group(1)), "months": 0, "since": None}
+            return r
+    if tab:
+        return tab
     if re.search(r"다자녀[^.]{0,60}(?:\d{1,3}\s?%\s?[․ㆍ·]|거주자\s?\(\d{1,3}%\))", t):
         return {"unknown": True}
     return None
