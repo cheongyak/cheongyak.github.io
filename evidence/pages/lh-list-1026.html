@@ -48,7 +48,7 @@
 	
 	<script src="/00_common/js/jquery.min.js"></script>
 	<script src="/00_common/js/jquery-ui.min.js"></script>
-	<script src="/00_common/js/layout.js?v=5.2"></script>
+	<script src="/00_common/js/layout.js?v=5.3"></script>
 	<script src="/00_common/js/modernizr-2.6.2.min.js"></script>
 	<script src="/00_common/js/slick.js"></script>
 	<script src="/00_common/js/con_com.js?v=0.9"></script>
@@ -64,7 +64,7 @@
 	 data-nf-retry-count="0"
 	 data-nf-network-timeout="3000"
 	></script>
-	<script type="text/javascript" src="/js/common.js?v=2.7"></script> <!-- 팝업 -->
+	<script type="text/javascript" src="/js/common.js?v=2.9"></script> <!-- 팝업 -->
  	<!-- 디지털서비스개방시 당겨서새로고침 방어 -->
 	
 
@@ -122,7 +122,7 @@
 <!-- 간편인증 공공마이데이터용 layer -->
 <div class="lyPop" id="simpleMyLayer" name="simpleMyLayer" style="z-index:9997;">
 	<div style="position:absolute; left:50%; top:50%; transform: translate(-50%, -50%); -webkit-transform: translate(-50%, -50%);">
-		<iframe id="simpleMySign"></iframe>		
+		<iframe id="simpleMySign"></iframe>
 	</div>
 </div>
 
@@ -421,7 +421,7 @@
 	<header id="header">
 		<div class="container">
 			<h1 class="logo"><a href="/lhapply/main.do" title="메인페이지로 이동"><img src="/00_common/images/layout/logo.png" alt="LH청약플러스"></a></h1>
-			<input type="hidden" name="csrfToken" value="20c67eb7-3b8e-4c43-b32d-7c3d349279e9" />
+			<input type="hidden" name="csrfToken" value="93e1fdcf-5b4a-4b87-826b-5456b97a02d1" />
 
 			<div class="mobHeader">
 				<a href="javascript:history.back();"><i class="xi-arrow-left" aria-hidden="true"></i><span class="hid">뒤로가기</span></a>
@@ -2369,7 +2369,6 @@ function goSns(shareTy){
 
 
 
-
 <!-- popover 사용 -->
 <script src="/js/ap/hc/bootstrap.min.js"></script>
 <!-- popover 사용 -->
@@ -2486,10 +2485,11 @@ function goSns(shareTy){
 						</li>
 						<li id="aisTpCd05" class="liHId" style="display: none;"><strong>유형</strong>
 							<select id="aisTpCdData05"  title="공고문 유형 선택">
-								<option value="053954" >전체</option>
+								<option value="05395455" >전체</option>
 								<option value="05" >분양주택</option>
 								<option value="39/39" >공공분양(신혼희망)</option>
 								<option value="54/54" >이익공유형 분양주택</option>
+								<option value="55/55" >공공분양(지분적립형)</option>
 							</select>
 						</li>
 						
@@ -2561,8 +2561,8 @@ function goSns(shareTy){
 									<option value="0" >게시일</option>
 									<option value="1" >마감일</option>
 								</select>
-								<input type="date" name="startDt" id="startDt" value="2026-10-19" lmttAt="Y"><label for="startDt" class="sr-only">기간 시작일</label><span>~</span>
-								<input type="date" name="endDt" id="endDt" value="2026-12-19"><label for="endDt" class="sr-only">기간 종료일</label>
+								<input type="date" name="startDt" id="startDt" value="2026-10-22" lmttAt="Y"><label for="startDt" class="sr-only">기간 시작일</label><span>~</span>
+								<input type="date" name="endDt" id="endDt" value="2026-12-22"><label for="endDt" class="sr-only">기간 종료일</label>
 							</div>
 						</li>
 						<li class="srchForm">
@@ -2633,6 +2633,110 @@ function goSns(shareTy){
 								<tr>
 									<td>40</td>
 
+									<td class="mVw cate col1">행복주택(신혼희망)</td>
+									<td class="mVw bbs_tit">
+										<a href="javascript:" data-id1="2015122300021143" data-id2="03" data-id3="39" data-id4="42" class="wrtancInfoBtn">
+											<!-- 새글 일때 : new, n일 일때 : date -->
+											<span>서울양원S2BL 신혼희망타운 행복주택 예비입주자 모집공고 <em class="day">1일전</em></span>
+										</a>
+									</td>
+									<td class="mVw cate col2">서울특별시</td>
+									<td class="mVw">
+										
+											<a href="javascript:" class="listFileDown tbl_web2" data-id1="39" data-id2="42" data-id3="03" data-id4="" data-id5="2015122300021143">
+												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+											</a>
+											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+										
+									</td>
+									<td>2026.12.22</td>
+									<td>2027.01.06</td>
+									<td class="mVw stt noti">공고중</td>
+									<td>3,053</td>
+								</tr>
+							
+							
+								<tr>
+									<td>39</td>
+
+									<td class="mVw cate col1">행복주택</td>
+									<td class="mVw bbs_tit">
+										<a href="javascript:" data-id1="2015122300021142" data-id2="03" data-id3="06" data-id4="10" class="wrtancInfoBtn">
+											<!-- 새글 일때 : new, n일 일때 : date -->
+											<span>서울공릉, 서울양원S1BL 행복주택 예비입주자 모집공고 <em class="day">1일전</em></span>
+										</a>
+									</td>
+									<td class="mVw cate col2">서울특별시</td>
+									<td class="mVw">
+										
+											<a href="javascript:" class="listFileDown tbl_web2" data-id1="06" data-id2="10" data-id3="03" data-id4="" data-id5="2015122300021142">
+												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+											</a>
+											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+										
+									</td>
+									<td>2026.12.22</td>
+									<td>2027.01.06</td>
+									<td class="mVw stt noti">공고중</td>
+									<td>11,424</td>
+								</tr>
+							
+							
+								<tr>
+									<td>38</td>
+
+									<td class="mVw cate col1">매입임대</td>
+									<td class="mVw bbs_tit">
+										<a href="javascript:" data-id1="2015122300021231" data-id2="03" data-id3="13" data-id4="26" class="wrtancInfoBtn">
+											<!-- 새글 일때 : new, n일 일때 : date -->
+											<span>[정정공고][경남지역본부]26년 4차 신혼·신생아매입임대Ⅰ 예비입주자 모집공고 <em class="day">1일전</em></span>
+										</a>
+									</td>
+									<td class="mVw cate col2">경상남도</td>
+									<td class="mVw">
+										
+											<a href="javascript:" class="listFileDown tbl_web2" data-id1="13" data-id2="26" data-id3="03" data-id4="" data-id5="2015122300021231">
+												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+											</a>
+											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+										
+									</td>
+									<td>2026.12.21</td>
+									<td>2026.12.30</td>
+									<td class="mVw stt noti">공고중</td>
+									<td>5,276</td>
+								</tr>
+							
+							
+								<tr>
+									<td>37</td>
+
+									<td class="mVw cate col1">국민임대</td>
+									<td class="mVw bbs_tit">
+										<a href="javascript:" data-id1="2015122300021233" data-id2="03" data-id3="06" data-id4="07" class="wrtancInfoBtn">
+											<!-- 새글 일때 : new, n일 일때 : date -->
+											<span>[정정공고]충주시지역 국민(매입)임대주택 자격완화 입주자 모집 공고('26.12.18) <em class="day">1일전</em></span>
+										</a>
+									</td>
+									<td class="mVw cate col2">충청북도</td>
+									<td class="mVw">
+										
+											<a href="javascript:" class="listFileDown tbl_web2" data-id1="06" data-id2="07" data-id3="03" data-id4="" data-id5="2015122300021233">
+												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+											</a>
+											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+										
+									</td>
+									<td>2026.12.21</td>
+									<td>2026.12.30</td>
+									<td class="mVw stt noti">공고중</td>
+									<td>4,682</td>
+								</tr>
+							
+							
+								<tr>
+									<td>36</td>
+
 									<td class="mVw cate col1">영구임대</td>
 									<td class="mVw bbs_tit">
 										<a href="javascript:" data-id1="2015122300021170" data-id2="03" data-id3="06" data-id4="09" class="wrtancInfoBtn">
@@ -2652,12 +2756,12 @@ function goSns(shareTy){
 									<td>2026.12.18</td>
 									<td>2027.01.22</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>1,825</td>
+									<td>10,555</td>
 								</tr>
 							
 							
 								<tr>
-									<td>39</td>
+									<td>35</td>
 
 									<td class="mVw cate col1">행복주택</td>
 									<td class="mVw bbs_tit">
@@ -2678,12 +2782,12 @@ function goSns(shareTy){
 									<td>2026.12.18</td>
 									<td>2026.12.30</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>3,456</td>
+									<td>17,704</td>
 								</tr>
 							
 							
 								<tr>
-									<td>38</td>
+									<td>34</td>
 
 									<td class="mVw cate col1">국민임대</td>
 									<td class="mVw bbs_tit">
@@ -2703,13 +2807,13 @@ function goSns(shareTy){
 									</td>
 									<td>2026.12.18</td>
 									<td>2026.12.30</td>
-									<td class="mVw stt noti">공고중</td>
-									<td>4,033</td>
+									<td class="mVw stt">정정공고중</td>
+									<td>13,912</td>
 								</tr>
 							
 							
 								<tr>
-									<td>37</td>
+									<td>33</td>
 
 									<td class="mVw cate col1">매입임대</td>
 									<td class="mVw bbs_tit">
@@ -2730,38 +2834,12 @@ function goSns(shareTy){
 									<td>2026.12.17</td>
 									<td>2026.12.30</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>6,938</td>
+									<td>15,480</td>
 								</tr>
 							
 							
 								<tr>
-									<td>36</td>
-
-									<td class="mVw cate col1">매입임대</td>
-									<td class="mVw bbs_tit">
-										<a href="javascript:" data-id1="2015122300021217" data-id2="03" data-id3="13" data-id4="26" class="wrtancInfoBtn">
-											<!-- 새글 일때 : new, n일 일때 : date -->
-											<span>[경남지역본부]26년 4차 신혼·신생아매입임대Ⅰ 예비입주자 모집공고 <em class="day">1일전</em></span>
-										</a>
-									</td>
-									<td class="mVw cate col2">경상남도</td>
-									<td class="mVw">
-										
-											<a href="javascript:" class="listFileDown tbl_web2" data-id1="13" data-id2="26" data-id3="03" data-id4="" data-id5="2015122300021217">
-												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
-											</a>
-											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
-										
-									</td>
-									<td>2026.12.17</td>
-									<td>2026.12.30</td>
-									<td class="mVw stt noti">공고중</td>
-									<td>6,518</td>
-								</tr>
-							
-							
-								<tr>
-									<td>35</td>
+									<td>32</td>
 
 									<td class="mVw cate col1">매입임대</td>
 									<td class="mVw bbs_tit">
@@ -2782,12 +2860,12 @@ function goSns(shareTy){
 									<td>2026.12.17</td>
 									<td>2026.12.30</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>15,524</td>
+									<td>30,545</td>
 								</tr>
 							
 							
 								<tr>
-									<td>34</td>
+									<td>31</td>
 
 									<td class="mVw cate col1">매입임대</td>
 									<td class="mVw bbs_tit">
@@ -2808,12 +2886,38 @@ function goSns(shareTy){
 									<td>2026.12.17</td>
 									<td>2026.12.30</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>6,695</td>
+									<td>13,664</td>
 								</tr>
 							
 							
 								<tr>
-									<td>33</td>
+									<td>30</td>
+
+									<td class="mVw cate col1">매입임대</td>
+									<td class="mVw bbs_tit">
+										<a href="javascript:" data-id1="2015122300021217" data-id2="03" data-id3="13" data-id4="26" class="wrtancInfoBtn">
+											<!-- 새글 일때 : new, n일 일때 : date -->
+											<span>[경남지역본부]26년 4차 신혼·신생아매입임대Ⅰ 예비입주자 모집공고 <em class="day">1일전</em></span>
+										</a>
+									</td>
+									<td class="mVw cate col2">경상남도</td>
+									<td class="mVw">
+										
+											<a href="javascript:" class="listFileDown tbl_web2" data-id1="13" data-id2="26" data-id3="03" data-id4="" data-id5="2015122300021217">
+												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+											</a>
+											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+										
+									</td>
+									<td>2026.12.17</td>
+									<td>2026.12.30</td>
+									<td class="mVw stt">정정공고중</td>
+									<td>13,633</td>
+								</tr>
+							
+							
+								<tr>
+									<td>29</td>
 
 									<td class="mVw cate col1">행복주택(신혼희망)</td>
 									<td class="mVw bbs_tit">
@@ -2834,12 +2938,12 @@ function goSns(shareTy){
 									<td>2026.12.16</td>
 									<td>2026.12.30</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>36,268</td>
+									<td>65,498</td>
 								</tr>
 							
 							
 								<tr>
-									<td>32</td>
+									<td>28</td>
 
 									<td class="mVw cate col1">행복주택</td>
 									<td class="mVw bbs_tit">
@@ -2860,38 +2964,12 @@ function goSns(shareTy){
 									<td>2026.12.16</td>
 									<td>2027.01.08</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>6,747</td>
+									<td>12,615</td>
 								</tr>
 							
 							
 								<tr>
-									<td>31</td>
-
-									<td class="mVw cate col1">장기전세</td>
-									<td class="mVw bbs_tit">
-										<a href="javascript:" data-id1="2015122300021224" data-id2="03" data-id3="06" data-id4="11" class="wrtancInfoBtn">
-											<!-- 새글 일때 : new, n일 일때 : date -->
-											<span>[정정공고]2026 하남시 장기전세 예비입주자 모집공고 <em class="day">1일전</em></span>
-										</a>
-									</td>
-									<td class="mVw cate col2">경기도</td>
-									<td class="mVw">
-										
-											<a href="javascript:" class="listFileDown tbl_web2" data-id1="06" data-id2="11" data-id3="03" data-id4="" data-id5="2015122300021224">
-												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
-											</a>
-											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
-										
-									</td>
-									<td>2026.12.16</td>
-									<td>2026.12.23</td>
-									<td class="mVw stt noti">공고중</td>
-									<td>32,679</td>
-								</tr>
-							
-							
-								<tr>
-									<td>30</td>
+									<td>27</td>
 
 									<td class="mVw cate col1">행복주택(신혼희망)</td>
 									<td class="mVw bbs_tit">
@@ -2912,12 +2990,12 @@ function goSns(shareTy){
 									<td>2026.12.15</td>
 									<td>2026.12.29</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>8,004</td>
+									<td>13,256</td>
 								</tr>
 							
 							
 								<tr>
-									<td>29</td>
+									<td>26</td>
 
 									<td class="mVw cate col1">행복주택</td>
 									<td class="mVw bbs_tit">
@@ -2938,12 +3016,12 @@ function goSns(shareTy){
 									<td>2026.12.15</td>
 									<td>2026.12.29</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>13,079</td>
+									<td>20,468</td>
 								</tr>
 							
 							
 								<tr>
-									<td>28</td>
+									<td>25</td>
 
 									<td class="mVw cate col1">행복주택</td>
 									<td class="mVw bbs_tit">
@@ -2964,12 +3042,12 @@ function goSns(shareTy){
 									<td>2026.12.15</td>
 									<td>2027.01.08</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>10,913</td>
+									<td>17,846</td>
 								</tr>
 							
 							
 								<tr>
-									<td>27</td>
+									<td>24</td>
 
 									<td class="mVw cate col1">행복주택</td>
 									<td class="mVw bbs_tit">
@@ -2990,64 +3068,12 @@ function goSns(shareTy){
 									<td>2026.12.15</td>
 									<td>2026.12.29</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>13,744</td>
+									<td>22,000</td>
 								</tr>
 							
 							
 								<tr>
-									<td>26</td>
-
-									<td class="mVw cate col1">행복주택</td>
-									<td class="mVw bbs_tit">
-										<a href="javascript:" data-id1="2015122300021211" data-id2="03" data-id3="06" data-id4="10" class="wrtancInfoBtn">
-											<!-- 새글 일때 : new, n일 일때 : date -->
-											<span>장성삼계 행복주택 예비입주자 모집(2026.12.15) <em class="day">1일전</em></span>
-										</a>
-									</td>
-									<td class="mVw cate col2">전남광주통합특별시</td>
-									<td class="mVw">
-										
-											<a href="javascript:" class="listFileDown tbl_web2" data-id1="06" data-id2="10" data-id3="03" data-id4="" data-id5="2015122300021211">
-												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
-											</a>
-											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
-										
-									</td>
-									<td>2026.12.15</td>
-									<td>2026.12.30</td>
-									<td class="mVw stt noti">공고중</td>
-									<td>6,722</td>
-								</tr>
-							
-							
-								<tr>
-									<td>25</td>
-
-									<td class="mVw cate col1">행복주택(신혼희망)</td>
-									<td class="mVw bbs_tit">
-										<a href="javascript:" data-id1="2015122300021200" data-id2="03" data-id3="39" data-id4="42" class="wrtancInfoBtn">
-											<!-- 새글 일때 : new, n일 일때 : date -->
-											<span>광주선운2 신혼희망타운 A-1블록 행복주택(주거약자용) 입주자격완화 예비입주자 모집 <em class="day">1일전</em></span>
-										</a>
-									</td>
-									<td class="mVw cate col2">전남광주통합특별시</td>
-									<td class="mVw">
-										
-											<a href="javascript:" class="listFileDown tbl_web2" data-id1="39" data-id2="42" data-id3="03" data-id4="" data-id5="2015122300021200">
-												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
-											</a>
-											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
-										
-									</td>
-									<td>2026.12.15</td>
-									<td>2026.12.29</td>
-									<td class="mVw stt noti">공고중</td>
-									<td>9,211</td>
-								</tr>
-							
-							
-								<tr>
-									<td>24</td>
+									<td>23</td>
 
 									<td class="mVw cate col1">행복주택</td>
 									<td class="mVw bbs_tit">
@@ -3068,50 +3094,24 @@ function goSns(shareTy){
 									<td>2026.12.15</td>
 									<td>2026.12.30</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>11,346</td>
-								</tr>
-							
-							
-								<tr>
-									<td>23</td>
-
-									<td class="mVw cate col1">행복주택</td>
-									<td class="mVw bbs_tit">
-										<a href="javascript:" data-id1="2015122300021185" data-id2="03" data-id3="06" data-id4="10" class="wrtancInfoBtn">
-											<!-- 새글 일때 : new, n일 일때 : date -->
-											<span>원주태장8 행복주택 예비입주자 모집 <em class="day">1일전</em></span>
-										</a>
-									</td>
-									<td class="mVw cate col2">강원특별자치도</td>
-									<td class="mVw">
-										
-											<a href="javascript:" class="listFileDown tbl_web2" data-id1="06" data-id2="10" data-id3="03" data-id4="" data-id5="2015122300021185">
-												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
-											</a>
-											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
-										
-									</td>
-									<td>2026.12.15</td>
-									<td>2026.12.30</td>
-									<td class="mVw stt noti">공고중</td>
-									<td>11,659</td>
+									<td>17,923</td>
 								</tr>
 							
 							
 								<tr>
 									<td>22</td>
 
-									<td class="mVw cate col1">매입임대</td>
+									<td class="mVw cate col1">행복주택</td>
 									<td class="mVw bbs_tit">
-										<a href="javascript:" data-id1="2015122300021212" data-id2="03" data-id3="13" data-id4="26" class="wrtancInfoBtn">
+										<a href="javascript:" data-id1="2015122300021211" data-id2="03" data-id3="06" data-id4="10" class="wrtancInfoBtn">
 											<!-- 새글 일때 : new, n일 일때 : date -->
-											<span>[충북지역본부]청년 매입임대주택 예비입주자 모집 공고(261215) <em class="day">1일전</em></span>
+											<span>장성삼계 행복주택 예비입주자 모집(2026.12.15) <em class="day">1일전</em></span>
 										</a>
 									</td>
-									<td class="mVw cate col2">충청북도</td>
+									<td class="mVw cate col2">전남광주통합특별시</td>
 									<td class="mVw">
 										
-											<a href="javascript:" class="listFileDown tbl_web2" data-id1="13" data-id2="26" data-id3="03" data-id4="" data-id5="2015122300021212">
+											<a href="javascript:" class="listFileDown tbl_web2" data-id1="06" data-id2="10" data-id3="03" data-id4="" data-id5="2015122300021211">
 												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
 											</a>
 											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
@@ -3120,33 +3120,33 @@ function goSns(shareTy){
 									<td>2026.12.15</td>
 									<td>2026.12.30</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>20,548</td>
+									<td>11,754</td>
 								</tr>
 							
 							
 								<tr>
 									<td>21</td>
 
-									<td class="mVw cate col1">매입임대</td>
+									<td class="mVw cate col1">행복주택(신혼희망)</td>
 									<td class="mVw bbs_tit">
-										<a href="javascript:" data-id1="2015122300021213" data-id2="03" data-id3="13" data-id4="26" class="wrtancInfoBtn">
+										<a href="javascript:" data-id1="2015122300021200" data-id2="03" data-id3="39" data-id4="42" class="wrtancInfoBtn">
 											<!-- 새글 일때 : new, n일 일때 : date -->
-											<span>장애인 자립특화형 주택 여기가 입주자 모집공고(경기도 김포시) <em class="day">1일전</em></span>
+											<span>광주선운2 신혼희망타운 A-1블록 행복주택(주거약자용) 입주자격완화 예비입주자 모집 <em class="day">1일전</em></span>
 										</a>
 									</td>
-									<td class="mVw cate col2">전국</td>
+									<td class="mVw cate col2">전남광주통합특별시</td>
 									<td class="mVw">
 										
-											<a href="javascript:" class="listFileDown tbl_web2" data-id1="13" data-id2="26" data-id3="03" data-id4="" data-id5="2015122300021213">
+											<a href="javascript:" class="listFileDown tbl_web2" data-id1="39" data-id2="42" data-id3="03" data-id4="" data-id5="2015122300021200">
 												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
 											</a>
 											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
 										
 									</td>
 									<td>2026.12.15</td>
-									<td>2026.12.28</td>
+									<td>2026.12.29</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>10,761</td>
+									<td>15,353</td>
 								</tr>
 							
 							
@@ -3172,12 +3172,64 @@ function goSns(shareTy){
 									<td>2026.12.15</td>
 									<td>2026.12.30</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>9,605</td>
+									<td>15,019</td>
 								</tr>
 							
 							
 								<tr>
 									<td>19</td>
+
+									<td class="mVw cate col1">매입임대</td>
+									<td class="mVw bbs_tit">
+										<a href="javascript:" data-id1="2015122300021213" data-id2="03" data-id3="13" data-id4="26" class="wrtancInfoBtn">
+											<!-- 새글 일때 : new, n일 일때 : date -->
+											<span>장애인 자립특화형 주택 여기가 입주자 모집공고(경기도 김포시) <em class="day">1일전</em></span>
+										</a>
+									</td>
+									<td class="mVw cate col2">전국</td>
+									<td class="mVw">
+										
+											<a href="javascript:" class="listFileDown tbl_web2" data-id1="13" data-id2="26" data-id3="03" data-id4="" data-id5="2015122300021213">
+												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+											</a>
+											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+										
+									</td>
+									<td>2026.12.15</td>
+									<td>2026.12.28</td>
+									<td class="mVw stt noti">공고중</td>
+									<td>17,910</td>
+								</tr>
+							
+							
+								<tr>
+									<td>18</td>
+
+									<td class="mVw cate col1">매입임대</td>
+									<td class="mVw bbs_tit">
+										<a href="javascript:" data-id1="2015122300021212" data-id2="03" data-id3="13" data-id4="26" class="wrtancInfoBtn">
+											<!-- 새글 일때 : new, n일 일때 : date -->
+											<span>[충북지역본부]청년 매입임대주택 예비입주자 모집 공고(261215) <em class="day">1일전</em></span>
+										</a>
+									</td>
+									<td class="mVw cate col2">충청북도</td>
+									<td class="mVw">
+										
+											<a href="javascript:" class="listFileDown tbl_web2" data-id1="13" data-id2="26" data-id3="03" data-id4="" data-id5="2015122300021212">
+												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+											</a>
+											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+										
+									</td>
+									<td>2026.12.15</td>
+									<td>2026.12.30</td>
+									<td class="mVw stt noti">공고중</td>
+									<td>31,984</td>
+								</tr>
+							
+							
+								<tr>
+									<td>17</td>
 
 									<td class="mVw cate col1">매입임대</td>
 									<td class="mVw bbs_tit">
@@ -3198,12 +3250,38 @@ function goSns(shareTy){
 									<td>2026.12.15</td>
 									<td>2026.12.30</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>9,636</td>
+									<td>15,041</td>
 								</tr>
 							
 							
 								<tr>
-									<td>18</td>
+									<td>16</td>
+
+									<td class="mVw cate col1">행복주택</td>
+									<td class="mVw bbs_tit">
+										<a href="javascript:" data-id1="2015122300021185" data-id2="03" data-id3="06" data-id4="10" class="wrtancInfoBtn">
+											<!-- 새글 일때 : new, n일 일때 : date -->
+											<span>원주태장8 행복주택 예비입주자 모집 <em class="day">1일전</em></span>
+										</a>
+									</td>
+									<td class="mVw cate col2">강원특별자치도</td>
+									<td class="mVw">
+										
+											<a href="javascript:" class="listFileDown tbl_web2" data-id1="06" data-id2="10" data-id3="03" data-id4="" data-id5="2015122300021185">
+												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+											</a>
+											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+										
+									</td>
+									<td>2026.12.15</td>
+									<td>2026.12.30</td>
+									<td class="mVw stt noti">공고중</td>
+									<td>18,229</td>
+								</tr>
+							
+							
+								<tr>
+									<td>15</td>
 
 									<td class="mVw cate col1">영구임대</td>
 									<td class="mVw bbs_tit">
@@ -3224,38 +3302,12 @@ function goSns(shareTy){
 									<td>2026.12.14</td>
 									<td>2027.01.28</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>8,287</td>
+									<td>12,474</td>
 								</tr>
 							
 							
 								<tr>
-									<td>17</td>
-
-									<td class="mVw cate col1">영구임대</td>
-									<td class="mVw bbs_tit">
-										<a href="javascript:" data-id1="2015122300021175" data-id2="03" data-id3="06" data-id4="09" class="wrtancInfoBtn">
-											<!-- 새글 일때 : new, n일 일때 : date -->
-											<span>전주평화1 영구임대주택 입주자격완화 예비입주자 모집 공고 <em class="day">1일전</em></span>
-										</a>
-									</td>
-									<td class="mVw cate col2">전북특별자치도</td>
-									<td class="mVw">
-										
-											<a href="javascript:" class="listFileDown tbl_web2" data-id1="06" data-id2="09" data-id3="03" data-id4="" data-id5="2015122300021175">
-												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
-											</a>
-											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
-										
-									</td>
-									<td>2026.12.14</td>
-									<td>2026.12.22</td>
-									<td class="mVw stt noti">공고중</td>
-									<td>13,947</td>
-								</tr>
-							
-							
-								<tr>
-									<td>16</td>
+									<td>14</td>
 
 									<td class="mVw cate col1">매입임대</td>
 									<td class="mVw bbs_tit">
@@ -3275,13 +3327,13 @@ function goSns(shareTy){
 									</td>
 									<td>2026.12.10</td>
 									<td>2026.12.23</td>
-									<td class="mVw stt noti">공고중</td>
-									<td>78,630</td>
+									<td class="mVw stt ing">접수중</td>
+									<td>129,711</td>
 								</tr>
 							
 							
 								<tr>
-									<td>15</td>
+									<td>13</td>
 
 									<td class="mVw cate col1">통합공공임대</td>
 									<td class="mVw bbs_tit">
@@ -3302,12 +3354,12 @@ function goSns(shareTy){
 									<td>2026.12.10</td>
 									<td>2026.12.31</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>17,169</td>
+									<td>22,185</td>
 								</tr>
 							
 							
 								<tr>
-									<td>14</td>
+									<td>12</td>
 
 									<td class="mVw cate col1">매입임대</td>
 									<td class="mVw bbs_tit">
@@ -3327,39 +3379,13 @@ function goSns(shareTy){
 									</td>
 									<td>2026.12.10</td>
 									<td>2026.12.23</td>
-									<td class="mVw stt noti">공고중</td>
-									<td>32,560</td>
+									<td class="mVw stt ing">접수중</td>
+									<td>54,046</td>
 								</tr>
 							
 							
 								<tr>
-									<td>13</td>
-
-									<td class="mVw cate col1">매입임대</td>
-									<td class="mVw bbs_tit">
-										<a href="javascript:" data-id1="2015122300021154" data-id2="03" data-id3="13" data-id4="26" class="wrtancInfoBtn">
-											<!-- 새글 일때 : new, n일 일때 : date -->
-											<span>[경기북부] 2026년 3차 청년 매입임대주택 예비입주자 모집공고 <em class="day">1일전</em></span>
-										</a>
-									</td>
-									<td class="mVw cate col2">경기도</td>
-									<td class="mVw">
-										
-											<a href="javascript:" class="listFileDown tbl_web2" data-id1="13" data-id2="26" data-id3="03" data-id4="" data-id5="2015122300021154">
-												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
-											</a>
-											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
-										
-									</td>
-									<td>2026.12.10</td>
-									<td>2026.12.23</td>
-									<td class="mVw stt noti">공고중</td>
-									<td>108,455</td>
-								</tr>
-							
-							
-								<tr>
-									<td>12</td>
+									<td>11</td>
 
 									<td class="mVw cate col1">행복주택</td>
 									<td class="mVw bbs_tit">
@@ -3379,13 +3405,39 @@ function goSns(shareTy){
 									</td>
 									<td>2026.12.10</td>
 									<td>2026.12.23</td>
-									<td class="mVw stt noti">공고중</td>
-									<td>72,019</td>
+									<td class="mVw stt ing">접수중</td>
+									<td>134,448</td>
 								</tr>
 							
 							
 								<tr>
-									<td>11</td>
+									<td>10</td>
+
+									<td class="mVw cate col1">매입임대</td>
+									<td class="mVw bbs_tit">
+										<a href="javascript:" data-id1="2015122300021154" data-id2="03" data-id3="13" data-id4="26" class="wrtancInfoBtn">
+											<!-- 새글 일때 : new, n일 일때 : date -->
+											<span>[경기북부] 2026년 3차 청년 매입임대주택 예비입주자 모집공고 <em class="day">1일전</em></span>
+										</a>
+									</td>
+									<td class="mVw cate col2">경기도</td>
+									<td class="mVw">
+										
+											<a href="javascript:" class="listFileDown tbl_web2" data-id1="13" data-id2="26" data-id3="03" data-id4="" data-id5="2015122300021154">
+												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+											</a>
+											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+										
+									</td>
+									<td>2026.12.10</td>
+									<td>2026.12.23</td>
+									<td class="mVw stt ing">접수중</td>
+									<td>192,578</td>
+								</tr>
+							
+							
+								<tr>
+									<td>9</td>
 
 									<td class="mVw cate col1">영구임대</td>
 									<td class="mVw bbs_tit">
@@ -3406,12 +3458,12 @@ function goSns(shareTy){
 									<td>2026.12.09</td>
 									<td>2026.12.30</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>8,506</td>
+									<td>11,117</td>
 								</tr>
 							
 							
 								<tr>
-									<td>10</td>
+									<td>8</td>
 
 									<td class="mVw cate col1">국민임대</td>
 									<td class="mVw bbs_tit">
@@ -3432,12 +3484,12 @@ function goSns(shareTy){
 									<td>2026.12.09</td>
 									<td>2026.12.23</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>10,688</td>
+									<td>14,737</td>
 								</tr>
 							
 							
 								<tr>
-									<td>9</td>
+									<td>7</td>
 
 									<td class="mVw cate col1">국민임대</td>
 									<td class="mVw bbs_tit">
@@ -3458,12 +3510,12 @@ function goSns(shareTy){
 									<td>2026.12.08</td>
 									<td>2026.12.23</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>12,893</td>
+									<td>17,507</td>
 								</tr>
 							
 							
 								<tr>
-									<td>8</td>
+									<td>6</td>
 
 									<td class="mVw cate col1">공공임대</td>
 									<td class="mVw bbs_tit">
@@ -3484,12 +3536,12 @@ function goSns(shareTy){
 									<td>2026.12.08</td>
 									<td>2026.12.30</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>12,545</td>
+									<td>16,490</td>
 								</tr>
 							
 							
 								<tr>
-									<td>7</td>
+									<td>5</td>
 
 									<td class="mVw cate col1">행복주택</td>
 									<td class="mVw bbs_tit">
@@ -3510,59 +3562,7 @@ function goSns(shareTy){
 									<td>2026.12.07</td>
 									<td>2026.12.23</td>
 									<td class="mVw stt">정정공고중</td>
-									<td>78,599</td>
-								</tr>
-							
-							
-								<tr>
-									<td>6</td>
-
-									<td class="mVw cate col1">집주인임대</td>
-									<td class="mVw bbs_tit">
-										<a href="javascript:" data-id1="2015122300021166" data-id2="03" data-id3="13" data-id4="36" class="wrtancInfoBtn">
-											<!-- 새글 일때 : new, n일 일때 : date -->
-											<span>[경기남부] 집주인 임대주택 예비입주자 모집공고 <em class="day">1일전</em></span>
-										</a>
-									</td>
-									<td class="mVw cate col2">경기도</td>
-									<td class="mVw">
-										
-											<a href="javascript:" class="listFileDown tbl_web2" data-id1="13" data-id2="36" data-id3="03" data-id4="" data-id5="2015122300021166">
-												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
-											</a>
-											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
-										
-									</td>
-									<td>2026.12.04</td>
-									<td>2026.12.22</td>
-									<td class="mVw stt noti">공고중</td>
-									<td>127,051</td>
-								</tr>
-							
-							
-								<tr>
-									<td>5</td>
-
-									<td class="mVw cate col1">공공임대</td>
-									<td class="mVw bbs_tit">
-										<a href="javascript:" data-id1="2015122300021164" data-id2="03" data-id3="06" data-id4="08" class="wrtancInfoBtn">
-											<!-- 새글 일때 : new, n일 일때 : date -->
-											<span>구미인의 50년 공공임대주택 예비입주자 모집 공고 <em class="day">1일전</em></span>
-										</a>
-									</td>
-									<td class="mVw cate col2">경상북도</td>
-									<td class="mVw">
-										
-											<a href="javascript:" class="listFileDown tbl_web2" data-id1="06" data-id2="08" data-id3="03" data-id4="" data-id5="2015122300021164">
-												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
-											</a>
-											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
-										
-									</td>
-									<td>2026.12.04</td>
-									<td>2026.12.22</td>
-									<td class="mVw stt noti">공고중</td>
-									<td>18,208</td>
+									<td>94,931</td>
 								</tr>
 							
 							
@@ -3588,7 +3588,7 @@ function goSns(shareTy){
 									<td>2026.12.03</td>
 									<td>2026.12.23</td>
 									<td class="mVw stt ing">접수중</td>
-									<td>15,613</td>
+									<td>20,061</td>
 								</tr>
 							
 							
@@ -3614,7 +3614,7 @@ function goSns(shareTy){
 									<td>2026.11.30</td>
 									<td>2027.01.15</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>17,930</td>
+									<td>20,961</td>
 								</tr>
 							
 							
@@ -3639,8 +3639,8 @@ function goSns(shareTy){
 									</td>
 									<td>2026.11.24</td>
 									<td>2026.12.23</td>
-									<td class="mVw stt noti">공고중</td>
-									<td>60,331</td>
+									<td class="mVw stt ing">접수중</td>
+									<td>76,115</td>
 								</tr>
 							
 							
@@ -3665,8 +3665,8 @@ function goSns(shareTy){
 									</td>
 									<td>2026.11.24</td>
 									<td>2026.12.23</td>
-									<td class="mVw stt noti">공고중</td>
-									<td>137,566</td>
+									<td class="mVw stt ing">접수중</td>
+									<td>177,146</td>
 								</tr>
 							
 							
@@ -3683,7 +3683,7 @@ function goSns(shareTy){
 <input type="hidden" name="currPage" value="1" />
 <input type="hidden" name="cnpCd" value="" />
 <input type="hidden" name="xssChk" value="N" />
-<input type="hidden" name="panEdDt" value="20261219" />
+<input type="hidden" name="panEdDt" value="20261222" />
 <input type="hidden" name="listCo" value="50" />
 <input type="hidden" name="prevListCo" value="50" />
 <input type="hidden" name="panSs" value="공고중" />
@@ -3692,7 +3692,7 @@ function goSns(shareTy){
 <input type="hidden" name="maxSn" value="50" />
 <input type="hidden" name="mvinQf" value="" />
 <input type="hidden" name="viewType" value="" />
-<input type="hidden" name="panStDt" value="20261019" />
+<input type="hidden" name="panStDt" value="20261022" />
 <input type="hidden" name="mi" value="1026" />
 <input type="hidden" name="srchUppAisTpCd" value="061339" />
 <input type="hidden" name="srchY" value="N" />
@@ -4190,7 +4190,7 @@ function goSns(shareTy){
 					$("#mi").val("1069");
 				} else if(uppAisTpCd=="22") {
 					$("#mi").val("1069");
-				} else 	if(uppAisTpCd=="05" || uppAisTpCd=="54" || (uppAisTpCd=="39" && aisTpCd=="39" )) {
+				} else 	if(uppAisTpCd=="05" || uppAisTpCd=="54" || uppAisTpCd=="55" || (uppAisTpCd=="39" && aisTpCd=="39" )) {
 					$("#mi").val("1027");
 				} else {
 					$("#mi").val("1026");

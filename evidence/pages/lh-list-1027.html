@@ -48,7 +48,7 @@
 	
 	<script src="/00_common/js/jquery.min.js"></script>
 	<script src="/00_common/js/jquery-ui.min.js"></script>
-	<script src="/00_common/js/layout.js?v=5.2"></script>
+	<script src="/00_common/js/layout.js?v=5.3"></script>
 	<script src="/00_common/js/modernizr-2.6.2.min.js"></script>
 	<script src="/00_common/js/slick.js"></script>
 	<script src="/00_common/js/con_com.js?v=0.9"></script>
@@ -64,7 +64,7 @@
 	 data-nf-retry-count="0"
 	 data-nf-network-timeout="3000"
 	></script>
-	<script type="text/javascript" src="/js/common.js?v=2.7"></script> <!-- 팝업 -->
+	<script type="text/javascript" src="/js/common.js?v=2.9"></script> <!-- 팝업 -->
  	<!-- 디지털서비스개방시 당겨서새로고침 방어 -->
 	
 
@@ -122,7 +122,7 @@
 <!-- 간편인증 공공마이데이터용 layer -->
 <div class="lyPop" id="simpleMyLayer" name="simpleMyLayer" style="z-index:9997;">
 	<div style="position:absolute; left:50%; top:50%; transform: translate(-50%, -50%); -webkit-transform: translate(-50%, -50%);">
-		<iframe id="simpleMySign"></iframe>		
+		<iframe id="simpleMySign"></iframe>
 	</div>
 </div>
 
@@ -421,7 +421,7 @@
 	<header id="header">
 		<div class="container">
 			<h1 class="logo"><a href="/lhapply/main.do" title="메인페이지로 이동"><img src="/00_common/images/layout/logo.png" alt="LH청약플러스"></a></h1>
-			<input type="hidden" name="csrfToken" value="20c67eb7-3b8e-4c43-b32d-7c3d349279e9" />
+			<input type="hidden" name="csrfToken" value="93e1fdcf-5b4a-4b87-826b-5456b97a02d1" />
 
 			<div class="mobHeader">
 				<a href="javascript:history.back();"><i class="xi-arrow-left" aria-hidden="true"></i><span class="hid">뒤로가기</span></a>
@@ -2369,7 +2369,6 @@ function goSns(shareTy){
 
 
 
-
 <!-- popover 사용 -->
 <script src="/js/ap/hc/bootstrap.min.js"></script>
 <!-- popover 사용 -->
@@ -2391,7 +2390,7 @@ function goSns(shareTy){
 	<form name="srchForm" id="srchForm" method="post">
 		<input type="hidden" name="panId" value="" id="panId"/>
 		<input type="hidden" name="ccrCnntSysDsCd" value="" id="ccrCnntSysDsCd"/>
-		<input type="hidden" name="srchUppAisTpCd" value="053954" id="srchUppAisTpCd"/>
+		<input type="hidden" name="srchUppAisTpCd" value="05395455" id="srchUppAisTpCd"/>
 		<input type="hidden" name="uppAisTpCd" value="05" id="uppAisTpCd"/>
 		<input type="hidden" name="aisTpCd" value="" id="aisTpCd"/>
 		<input type="hidden" name="srchAisTpCd" value="" id="srchAisTpCd"/>
@@ -2486,10 +2485,11 @@ function goSns(shareTy){
 						</li>
 						<li id="aisTpCd05" class="liHId" style="display: none;"><strong>유형</strong>
 							<select id="aisTpCdData05"  title="공고문 유형 선택">
-								<option value="053954" selected>전체</option>
+								<option value="05395455" selected>전체</option>
 								<option value="05" >분양주택</option>
 								<option value="39/39" >공공분양(신혼희망)</option>
 								<option value="54/54" >이익공유형 분양주택</option>
+								<option value="55/55" >공공분양(지분적립형)</option>
 							</select>
 						</li>
 						
@@ -2561,8 +2561,8 @@ function goSns(shareTy){
 									<option value="0" >게시일</option>
 									<option value="1" >마감일</option>
 								</select>
-								<input type="date" name="startDt" id="startDt" value="2026-10-19" lmttAt="Y"><label for="startDt" class="sr-only">기간 시작일</label><span>~</span>
-								<input type="date" name="endDt" id="endDt" value="2026-12-19"><label for="endDt" class="sr-only">기간 종료일</label>
+								<input type="date" name="startDt" id="startDt" value="2026-10-22" lmttAt="Y"><label for="startDt" class="sr-only">기간 시작일</label><span>~</span>
+								<input type="date" name="endDt" id="endDt" value="2026-12-22"><label for="endDt" class="sr-only">기간 종료일</label>
 							</div>
 						</li>
 						<li class="srchForm">
@@ -2583,7 +2583,7 @@ function goSns(shareTy){
 			<div class="infoUtil" id="notice01" style="display:none;"><p class="info">'공고중', '정정공고중', '접수중'인 공고가 모두 조회됩니다.</p></div>
 			<div class="infoUtil" id="notice02"><p class="info">'공고중', '정정공고중', '접수중'인 공고가 모두 조회됩니다.</p></div>
 			<div class="bbs_info">
-				<p class="bbs_total">전체 <strong>7 </strong>건 &nbsp;<strong>1</strong>/1페이지</p>
+				<p class="bbs_total">전체 <strong>8 </strong>건 &nbsp;<strong>1</strong>/1페이지</p>
 				<p class="bbs_page">
 					<select name="listCo" id="listWt" title="한페이지당 게시물 갯수" onchange="doSearch();">
 						<option value="15" >15건</option>
@@ -2631,6 +2631,32 @@ function goSns(shareTy){
 							
 							
 								<tr>
+									<td>8</td>
+
+									<td class="mVw cate col1">분양주택</td>
+									<td class="mVw bbs_tit">
+										<a href="javascript:" data-id1="0000061239" data-id2="02" data-id3="05" data-id4="05" class="wrtancInfoBtn">
+											<!-- 새글 일때 : new, n일 일때 : date -->
+											<span>[정정공고]수원당수 B-3블록 공공분양주택 입주자모집공고 <em class="day">1일전</em></span>
+										</a>
+									</td>
+									<td class="mVw cate col2">경기도</td>
+									<td class="mVw">
+										
+											<a href="javascript:" class="listFileDown tbl_web2" data-id1="05" data-id2="05" data-id3="02" data-id4="" data-id5="0000061239">
+												<img src="/images/co/na/down_icon.gif" alt="첨부파일 있음">
+											</a>
+											<p class="file tbl_mob2"><em class="hid">첨부파일 있음</em></p>
+										
+									</td>
+									<td>2026.12.22</td>
+									<td>2026.12.30</td>
+									<td class="mVw stt noti">공고중</td>
+									<td>1,288</td>
+								</tr>
+							
+							
+								<tr>
 									<td>7</td>
 
 									<td class="mVw cate col1">분양주택</td>
@@ -2651,8 +2677,8 @@ function goSns(shareTy){
 									</td>
 									<td>2026.12.18</td>
 									<td>2026.12.30</td>
-									<td class="mVw stt noti">공고중</td>
-									<td>9,877</td>
+									<td class="mVw stt">정정공고중</td>
+									<td>49,232</td>
 								</tr>
 							
 							
@@ -2678,7 +2704,7 @@ function goSns(shareTy){
 									<td>2026.12.15</td>
 									<td>2027.11.30</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>5,450</td>
+									<td>9,539</td>
 								</tr>
 							
 							
@@ -2703,8 +2729,8 @@ function goSns(shareTy){
 									</td>
 									<td>2026.12.14</td>
 									<td>2027.01.05</td>
-									<td class="mVw stt noti">공고중</td>
-									<td>18,314</td>
+									<td class="mVw stt ing">접수중</td>
+									<td>34,647</td>
 								</tr>
 							
 							
@@ -2730,7 +2756,7 @@ function goSns(shareTy){
 									<td>2026.12.11</td>
 									<td>2027.01.05</td>
 									<td class="mVw stt">정정공고중</td>
-									<td>25,904</td>
+									<td>31,099</td>
 								</tr>
 							
 							
@@ -2756,7 +2782,7 @@ function goSns(shareTy){
 									<td>2026.12.04</td>
 									<td>2027.10.31</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>8,023</td>
+									<td>9,869</td>
 								</tr>
 							
 							
@@ -2782,7 +2808,7 @@ function goSns(shareTy){
 									<td>2026.11.18</td>
 									<td>2027.11.30</td>
 									<td class="mVw stt">정정공고중</td>
-									<td>18,776</td>
+									<td>20,322</td>
 								</tr>
 							
 							
@@ -2808,7 +2834,7 @@ function goSns(shareTy){
 									<td>2026.11.06</td>
 									<td>2026.12.23</td>
 									<td class="mVw stt noti">공고중</td>
-									<td>25,864</td>
+									<td>28,630</td>
 								</tr>
 							
 							
@@ -2825,18 +2851,18 @@ function goSns(shareTy){
 <input type="hidden" name="currPage" value="1" />
 <input type="hidden" name="cnpCd" value="" />
 <input type="hidden" name="xssChk" value="N" />
-<input type="hidden" name="panEdDt" value="20261219" />
+<input type="hidden" name="panEdDt" value="20261222" />
 <input type="hidden" name="listCo" value="50" />
 <input type="hidden" name="prevListCo" value="50" />
 <input type="hidden" name="panSs" value="공고중" />
 <input type="hidden" name="aisTpCd" value="" />
-<input type="hidden" name="uppAisTpCd" value="053954" />
+<input type="hidden" name="uppAisTpCd" value="05395455" />
 <input type="hidden" name="maxSn" value="50" />
 <input type="hidden" name="mvinQf" value="" />
 <input type="hidden" name="viewType" value="" />
-<input type="hidden" name="panStDt" value="20261019" />
+<input type="hidden" name="panStDt" value="20261022" />
 <input type="hidden" name="mi" value="1027" />
-<input type="hidden" name="srchUppAisTpCd" value="053954" />
+<input type="hidden" name="srchUppAisTpCd" value="05395455" />
 <input type="hidden" name="srchY" value="N" />
 <input type="hidden" name="minSn" value="0" />
 <input type="hidden" name="csCd" value="CNP_CD" />
@@ -2876,7 +2902,7 @@ function goSns(shareTy){
 			$('#aisTpCd22Info').hide();
 		}
 
-		var uppAisTpCd = '053954';
+		var uppAisTpCd = '05395455';
 		if(uppAisTpCd == '13'){
 			$('#mvinQfLi').removeClass('liHId').removeAttr('style');
 		}else{
@@ -3332,7 +3358,7 @@ function goSns(shareTy){
 					$("#mi").val("1069");
 				} else if(uppAisTpCd=="22") {
 					$("#mi").val("1069");
-				} else 	if(uppAisTpCd=="05" || uppAisTpCd=="54" || (uppAisTpCd=="39" && aisTpCd=="39" )) {
+				} else 	if(uppAisTpCd=="05" || uppAisTpCd=="54" || uppAisTpCd=="55" || (uppAisTpCd=="39" && aisTpCd=="39" )) {
 					$("#mi").val("1027");
 				} else {
 					$("#mi").val("1026");
