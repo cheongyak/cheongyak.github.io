@@ -203,7 +203,7 @@
    "effort": "S",
    "status": "open",
    "first_seen": "2026-11-04",
-   "last_seen": "2026-12-21",
+   "last_seen": "2026-12-22",
    "tries": 0,
    "pr": null,
    "success_check": null,
@@ -1121,7 +1121,7 @@
    "reach": 3,
    "confidence": 2,
    "effort": "S",
-   "status": "in_pr",
+   "status": "merged",
    "first_seen": "2026-12-18",
    "last_seen": "2026-12-18",
    "tries": 1,
@@ -1130,7 +1130,7 @@
     "how": "python -m tools.qa.improve_signals 출력 (계약금 못 읽은 공고가 접수 전에 올라온 날) · pytest tests/test_improve_signals.py",
     "expect": "pay-missed:<공고번호> 신호가 보이고 접수가 끝나면 사라짐 · 시험 8개 통과"
    },
-   "notes": "[루프 규칙] PR, 8단계(같은 손 확인 3번 이상)"
+   "notes": "[루프 규칙] PR, 8단계(같은 손 확인 3번 이상) · 12-22 운영자 합침(기록 손 세션 v1.99.2, release 브랜치 있음)"
   },
   {
    "key": "audit:2026000569:세대주 요건",
@@ -1144,7 +1144,7 @@
    "effort": "S",
    "status": "open",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-21",
+   "last_seen": "2026-12-22",
    "tries": 0,
    "pr": null,
    "success_check": null,
@@ -1160,16 +1160,16 @@
    "reach": 2,
    "confidence": 3,
    "effort": "S",
-   "status": "in_pr",
+   "status": "merged",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-21",
+   "last_seen": "2026-12-22",
    "tries": 1,
    "pr": 232,
    "success_check": {
     "how": "합친 뒤 수집된 docs/listings.json 의 residence (640·645·646·628) · run-log 정답 불일치",
     "expect": "640·645·646 quota 해당 30/경기 20/기타 50·gyeonggi 6개월 2026-06-17, 628 quota 50/50, 정답 불일치 0"
    },
-   "notes": "네 공고 같은 원인이라 PR 하나로"
+   "notes": "네 공고 같은 원인이라 PR 하나로 · 12-22 운영자 합침(기록 손 세션 v1.99.2, release 브랜치 있음)"
   },
   {
    "key": "audit:2026000645:지역 배정(경기 몫)",
@@ -1181,16 +1181,16 @@
    "reach": 2,
    "confidence": 3,
    "effort": "S",
-   "status": "in_pr",
+   "status": "merged",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-21",
+   "last_seen": "2026-12-22",
    "tries": 1,
    "pr": 232,
    "success_check": {
     "how": "합친 뒤 수집된 docs/listings.json 의 residence (640·645·646·628) · run-log 정답 불일치",
     "expect": "640·645·646 quota 해당 30/경기 20/기타 50·gyeonggi 6개월 2026-06-17, 628 quota 50/50, 정답 불일치 0"
    },
-   "notes": "네 공고 같은 원인이라 PR 하나로"
+   "notes": "네 공고 같은 원인이라 PR 하나로 · 12-22 운영자 합침(기록 손 세션 v1.99.2, release 브랜치 있음)"
   },
   {
    "key": "audit:2026000646:지역 배정(경기 몫)",
@@ -1202,16 +1202,16 @@
    "reach": 2,
    "confidence": 3,
    "effort": "S",
-   "status": "in_pr",
+   "status": "merged",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-21",
+   "last_seen": "2026-12-22",
    "tries": 1,
    "pr": 232,
    "success_check": {
     "how": "합친 뒤 수집된 docs/listings.json 의 residence (640·645·646·628) · run-log 정답 불일치",
     "expect": "640·645·646 quota 해당 30/경기 20/기타 50·gyeonggi 6개월 2026-06-17, 628 quota 50/50, 정답 불일치 0"
    },
-   "notes": "네 공고 같은 원인이라 PR 하나로"
+   "notes": "네 공고 같은 원인이라 PR 하나로 · 12-22 운영자 합침(기록 손 세션 v1.99.2, release 브랜치 있음)"
   },
   {
    "key": "audit:2026000628:지역 배정 비율",
@@ -1223,16 +1223,16 @@
    "reach": 2,
    "confidence": 3,
    "effort": "S",
-   "status": "in_pr",
+   "status": "merged",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-21",
+   "last_seen": "2026-12-22",
    "tries": 1,
    "pr": 232,
    "success_check": {
     "how": "합친 뒤 수집된 docs/listings.json 의 residence (640·645·646·628) · run-log 정답 불일치",
     "expect": "640·645·646 quota 해당 30/경기 20/기타 50·gyeonggi 6개월 2026-06-17, 628 quota 50/50, 정답 불일치 0"
    },
-   "notes": "네 공고 같은 원인이라 PR 하나로"
+   "notes": "네 공고 같은 원인이라 PR 하나로 · 12-22 운영자 합침(기록 손 세션 v1.99.2, release 브랜치 있음)"
   },
   {
    "key": "audit:2026000616:다자녀 지역 배정",
@@ -1244,13 +1244,16 @@
    "reach": 1,
    "confidence": 3,
    "effort": "S",
-   "status": "open",
+   "status": "in_pr",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-21",
-   "tries": 0,
-   "pr": null,
-   "success_check": null,
-   "notes": ""
+   "last_seen": "2026-12-22",
+   "tries": 1,
+   "pr": 237,
+   "success_check": {
+    "how": "합친 뒤 수집이 돈 다음 docs/listings.json 의 2026000616·642 mc_quota 에 buckets(50/50, 642 first 양주시)",
+    "expect": "616: 인천 50/서울·경기 50 · 642: 경기 50(양주시 먼저)/서울·인천 50 · 다음 주간 대조에 같은 꼴 앱 오류 없음"
+   },
+   "notes": " · 세 공고 같은 함수(parse_mc_quota)라 PR 하나로, 628·531·644 도 함께 고쳐짐"
   },
   {
    "key": "audit:2026000642:다자녀 지역 배정",
@@ -1262,13 +1265,16 @@
    "reach": 1,
    "confidence": 3,
    "effort": "S",
-   "status": "open",
+   "status": "in_pr",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-21",
-   "tries": 0,
-   "pr": null,
-   "success_check": null,
-   "notes": ""
+   "last_seen": "2026-12-22",
+   "tries": 1,
+   "pr": 237,
+   "success_check": {
+    "how": "합친 뒤 수집이 돈 다음 docs/listings.json 의 2026000616·642 mc_quota 에 buckets(50/50, 642 first 양주시)",
+    "expect": "616: 인천 50/서울·경기 50 · 642: 경기 50(양주시 먼저)/서울·인천 50 · 다음 주간 대조에 같은 꼴 앱 오류 없음"
+   },
+   "notes": " · 세 공고 같은 함수(parse_mc_quota)라 PR 하나로, 628·531·644 도 함께 고쳐짐"
   },
   {
    "key": "audit:2026000648:다자녀 경기 몫 안의 순서",
@@ -1280,13 +1286,16 @@
    "reach": 1,
    "confidence": 3,
    "effort": "S",
-   "status": "open",
+   "status": "in_pr",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-21",
-   "tries": 0,
-   "pr": null,
-   "success_check": null,
-   "notes": ""
+   "last_seen": "2026-12-22",
+   "tries": 1,
+   "pr": 237,
+   "success_check": {
+    "how": "합친 뒤 수집이 돈 다음 docs/listings.json 의 2026000616·642 mc_quota 에 buckets(50/50, 642 first 양주시)",
+    "expect": "616: 인천 50/서울·경기 50 · 642: 경기 50(양주시 먼저)/서울·인천 50 · 다음 주간 대조에 같은 꼴 앱 오류 없음"
+   },
+   "notes": " · 세 공고 같은 함수(parse_mc_quota)라 PR 하나로, 628·531·644 도 함께 고쳐짐"
   },
   {
    "key": "manual:residence-gita-spaced-head",
@@ -1341,6 +1350,42 @@
    "pr": null,
    "success_check": null,
    "notes": "접수 끝난 공고. 고칠 때 합 100 아니면 싣지 않기도"
+  },
+  {
+   "key": "runlog:[경고·시세] 실거래가 조회 실패 226건 → 지난 조회값 사용 226건, 시세 없음 0건",
+   "title": "[경고·시세] 실거래가 조회 실패 226건 → 지난 조회값 사용 226건, 시세 없음 0건",
+   "area": "data",
+   "source": "docs/run-log.txt",
+   "evidence": "[경고·시세] 실거래가 조회 실패 226건 → 지난 조회값 사용 226건, 시세 없음 0건",
+   "severity": "P1",
+   "reach": 3,
+   "confidence": 1,
+   "effort": "M",
+   "status": "open",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22",
+   "tries": 0,
+   "pr": null,
+   "success_check": null,
+   "notes": "외부 연결 실패로 보임(지난 조회값 대체·시세 빈 곳 0) — 기존 실거래 항목과 같은 일"
+  },
+  {
+   "key": "manual:mc-first-sentence-591",
+   "title": "표 꼴로 다자녀 배정을 읽은 공고도 '경쟁 발생 시 ○○시 거주자를 우선' 문장으로 그 안 우선 붙이기",
+   "area": "parse",
+   "source": "PR #237 다른 눈 검토",
+   "evidence": "evidence/notices/2026000591.txt '※ 단, 우선공급 물량에서 경쟁 발생 시 부천시 거주자를 우선하여 선정'",
+   "severity": "P2",
+   "reach": 1,
+   "confidence": 3,
+   "effort": "S",
+   "status": "open",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22",
+   "tries": 0,
+   "pr": null,
+   "success_check": null,
+   "notes": "591 은 접수 끝남. #237 합친 뒤 후보"
   }
  ]
 }
