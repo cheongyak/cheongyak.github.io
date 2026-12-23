@@ -13,7 +13,7 @@
    "effort": "S",
    "status": "parked",
    "first_seen": "2026-11-04",
-   "last_seen": "2026-12-21",
+   "last_seen": "2026-12-23",
    "tries": 0,
    "pr": null,
    "notes": "고칠 방향 후보: 이슈 제목을 실제 원인(못 읽은 공고·판정 불일치·수집 멈춤)으로, 같은 원인이면 새 이슈 대신 열린 이슈에 댓글. 이슈를 닫는 것은 운영자 몫(고정 규칙 7) · 2026-11-04 밤 parked: 고칠 곳이 .github/workflows/verify.yml 뿐이라 루프가 못 고침(고정 규칙 6). 운영자 판단 필요: 손으로 일하는 세션에 '원인별 제목·같은 원인이면 열린 이슈에 댓글'을 맡기기 · 11-13: #129·#130 새로 열림(판정 974/974, #130 본문은 빈 코드 블록 — verify.yml 이슈 본문이 원인을 못 담음). 여전히 workflows 몫 · 11-16: #132~#142 11건 새로 열림(모두 974/974, 오후 판정 검증 성공·verify ok=true). 여전히 workflows 몫 · 11-19 열린 것 #150~#152(사례 980/980, 원인은 새 임대 공고 3건 못 읽음 — 손 세션이 답 파일로 메움, 읽기 규칙은 lh-unread·아침 몫, 닫기는 운영자 허락) · 11-21 열린 것 #160·#161 — 원인은 계약금 점검(pay_audit) 거짓 경보, 손 세션이 11:00 고침(HANDOFF -130), 닫기는 운영자 허락 · 11-25: #167·#168(21129 거주지역, v1.94.3 로 고쳐짐), #169 는 판정 검증이 수집 3~4개 동시 실행을 45분 기다리다 건너뛰어 실패(tools/qa/wait_collect.sh, 본문 빈 칸) — 판정 1070/1070·verify ok=true. 워크플로 몫(고정 규칙 6) · 11-28: #171 은 시세 원자료 대조 도구 거짓 경보(손 세션 dce4d78e 로 고침), 닫기는 운영자 허락 대기 · 12-01: #177·#178 은 v1.96.2(임대 상세 넘침)로 고쳐짐, 닫기는 운영자 허락 대기 · 12-04 밤: #186·#187 은 판정 1070/1070 일치인데 verify-status ok=false(lh_unread 6 — 새로 못 읽은 21164·SH-314336, 아침 몫) 탓. 여전히 워크플로 문구 문제(parked) · 12-07: #200(1070/1070, 원인 07:02 PARSER_VERSION 누락 → 07:23 고쳐짐, 07:52 ok=true) — 운영자 닫기 몫 12-08: #202~204 본문 1070/1070, 원인 21167 못 읽음(lh_unread 1) · 12-10: #202~#204·#206~#211 원인 모두 해소(verify ok=true 19:48), 운영자 닫기 허락 대기 · 12-16: #220(본문 빈 칸 — 기다림 초과로 보임)·#223·#224(본문 1070/1070) — 12-16 verify ok=true, 운영자 닫기 몫 · 12-19: #229~#231(본문 1070/1070, 원인 21229·575 못 읽음·수집 대기 — 아침 v1.98.12·13 로 해소, 10:38 verify ok=true) 운영자 닫기 몫",
@@ -203,7 +203,7 @@
    "effort": "S",
    "status": "open",
    "first_seen": "2026-11-04",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "tries": 0,
    "pr": null,
    "success_check": null,
@@ -1142,12 +1142,15 @@
    "reach": 1,
    "confidence": 3,
    "effort": "S",
-   "status": "open",
+   "status": "in_pr",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "tries": 0,
-   "pr": null,
-   "success_check": null,
+   "pr": 244,
+   "success_check": {
+    "how": "합친 뒤 수집에서 docs/listings.json 2026000569 주택형의 need_head, run-log [검증·정답 불일치] 569",
+    "expect": "need_head false, 569 정답 불일치 없음"
+   },
    "notes": ""
   },
   {
@@ -1162,7 +1165,7 @@
    "effort": "S",
    "status": "merged",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "tries": 1,
    "pr": 232,
    "success_check": {
@@ -1183,7 +1186,7 @@
    "effort": "S",
    "status": "merged",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "tries": 1,
    "pr": 232,
    "success_check": {
@@ -1204,7 +1207,7 @@
    "effort": "S",
    "status": "merged",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "tries": 1,
    "pr": 232,
    "success_check": {
@@ -1225,7 +1228,7 @@
    "effort": "S",
    "status": "merged",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "tries": 1,
    "pr": 232,
    "success_check": {
@@ -1244,9 +1247,9 @@
    "reach": 1,
    "confidence": 3,
    "effort": "S",
-   "status": "in_pr",
+   "status": "merged",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "tries": 1,
    "pr": 237,
    "success_check": {
@@ -1265,9 +1268,9 @@
    "reach": 1,
    "confidence": 3,
    "effort": "S",
-   "status": "in_pr",
+   "status": "merged",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "tries": 1,
    "pr": 237,
    "success_check": {
@@ -1286,9 +1289,9 @@
    "reach": 1,
    "confidence": 3,
    "effort": "S",
-   "status": "in_pr",
+   "status": "merged",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "tries": 1,
    "pr": 237,
    "success_check": {
@@ -1386,6 +1389,24 @@
    "pr": null,
    "success_check": null,
    "notes": "591 은 접수 끝남. #237 합친 뒤 후보"
+  },
+  {
+   "key": "manual:need-head-table-other-heads",
+   "title": "신청자격 표 머리 다른 꼴('산업단지( )' 깨진 괄호·'기관추천‧국가유공자'·'경제자유구역'·'협의양도인')을 몰라 세대주 요건 '모름'",
+   "area": "parse",
+   "source": "PR #244 다른 눈 검토",
+   "evidence": "evidence/notices/2026000612.txt 23줄 '산업단지( )' · 402·496·628·530·532 머리 칸 — need_head None. 모두 비규제라 지금 판정 영향 없음",
+   "severity": "P2",
+   "reach": 1,
+   "confidence": 3,
+   "effort": "S",
+   "status": "open",
+   "first_seen": "2026-12-23",
+   "last_seen": "2026-12-23",
+   "tries": 0,
+   "pr": null,
+   "success_check": null,
+   "notes": ""
   }
  ]
 }
