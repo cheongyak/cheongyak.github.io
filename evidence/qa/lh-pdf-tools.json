@@ -1,42 +1,42 @@
 {
- "date": "2026-12-24 07:46",
- "golden_notices": 67,
+ "date": "2026-12-24 07:57",
+ "golden_notices": 68,
  "stat": {
   "pypdf": {
-   "ok": 709,
+   "ok": 729,
    "wrong": 0,
    "missing": 60,
    "rent_ok": 198,
    "rent_wrong": 0,
    "rent_missing": 0,
-   "notices": 67
+   "notices": 68
   },
   "pdfium": {
-   "ok": 710,
+   "ok": 730,
    "wrong": 0,
    "missing": 59,
    "rent_ok": 198,
    "rent_wrong": 0,
    "rent_missing": 0,
-   "notices": 67
+   "notices": 68
   },
   "plumber": {
-   "ok": 653,
+   "ok": 673,
    "wrong": 8,
    "missing": 108,
    "rent_ok": 184,
    "rent_wrong": 0,
    "rent_missing": 14,
-   "notices": 67
+   "notices": 68
   },
   "merged": {
-   "ok": 712,
+   "ok": 732,
    "wrong": 0,
    "missing": 57,
    "rent_ok": 198,
    "rent_wrong": 0,
    "rent_missing": 0,
-   "notices": 67
+   "notices": 68
   }
  },
  "merged_wrong": 0,
@@ -71,8 +71,5 @@
   "2015122300021129 account: majority pypdf={'months': 6, 'count': 6, 'rank2_any': True}, pdfium={'months': 6, 'count': 6, 'rank2_any': True}, plumber={'months': 6, 'count': 6, 'rank2_any': False}",
   "2015122300021229 homeless_relaxed: pypdf, pdfium 만 찾음 → 참"
  ],
- "conflicts": [],
- "_data": {
-  "lh": "e4fe3afb938a"
- }
+ "conflicts": []
 }
