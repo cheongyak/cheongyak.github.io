@@ -1,5 +1,5 @@
 {
- "date": "2026-12-24 07:24",
+ "date": "2026-12-24 07:46",
  "golden_notices": 67,
  "stat": {
   "pypdf": {
@@ -41,10 +41,10 @@
  },
  "merged_wrong": 0,
  "coverage": {
-  "pypdf": 22,
-  "pdfium": 22,
-  "plumber": 22,
-  "notices": 22
+  "pypdf": 17,
+  "pdfium": 17,
+  "plumber": 17,
+  "notices": 17
  },
  "wrong": [
   "plumber 2015122300020453 일반.asset_manwon: 읽음 34500 ≠ 정답 'excluded'",
@@ -71,5 +71,8 @@
   "2015122300021129 account: majority pypdf={'months': 6, 'count': 6, 'rank2_any': True}, pdfium={'months': 6, 'count': 6, 'rank2_any': True}, plumber={'months': 6, 'count': 6, 'rank2_any': False}",
   "2015122300021229 homeless_relaxed: pypdf, pdfium 만 찾음 → 참"
  ],
- "conflicts": []
+ "conflicts": [],
+ "_data": {
+  "lh": "e4fe3afb938a"
+ }
 }
