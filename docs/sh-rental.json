@@ -1,8 +1,136 @@
 {
- "updated": "2026-12-23 10:48",
+ "updated": "2026-12-24 08:17",
  "source": "SH 인터넷청약시스템 공고 및 공지 > 주택임대 (서울주택도시개발공사)",
- "count": 18,
+ "count": 19,
  "notices": [
+  {
+   "id": "SH-315316",
+   "org": "SH",
+   "name": "2026년 3차 행복주택 입주자 모집공고(2026.12.23. 공고)",
+   "type": "행복주택",
+   "youth": false,
+   "judge_type": true,
+   "region": "서울특별시",
+   "posted": "2026-12-23",
+   "close": "2027-01-13",
+   "status": null,
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?multi_itm_seq=2&seq=315316",
+   "url_mobile": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315316",
+   "schedule": [
+    {
+     "complex": null,
+     "apply_start": "2027-01-11",
+     "apply_end": "2027-01-13",
+     "docs_target": null,
+     "winner": null,
+     "rank1": false,
+     "quote": "신청 접수 인터넷 ‘27. 1. 11.(월) ~ ‘27. 1. 13."
+    }
+   ],
+   "complexes": [],
+   "units": [],
+   "rents": [],
+   "terms": {
+    "kind": "행복주택",
+    "ref_date": "2026-12-23",
+    "income_basis": "도시근로자 월평균소득",
+    "relaxed": false,
+    "homeless_relaxed": false,
+    "groups": [
+     {
+      "key": "대학생",
+      "name": "대학생",
+      "homeless": "self",
+      "income_pct": {
+       "1": 120,
+       "2": 110,
+       "3+": 100
+      },
+      "asset_manwon": 10800,
+      "car_manwon": 0,
+      "age_min": null,
+      "age_max": null
+     },
+     {
+      "key": "청년",
+      "name": "청년",
+      "homeless": "self",
+      "income_pct": {
+       "1": 120,
+       "2": 110,
+       "3+": 100
+      },
+      "asset_manwon": 25100,
+      "car_manwon": 4542,
+      "age_min": 19,
+      "age_max": 39,
+      "account_by_movein": true,
+      "newcomer": true
+     },
+     {
+      "key": "신혼부부·한부모",
+      "name": "신혼부부·한부모",
+      "homeless": "household",
+      "income_pct": {
+       "1": null,
+       "2": 110,
+       "3+": 100
+      },
+      "asset_manwon": 34500,
+      "car_manwon": 4542,
+      "age_min": null,
+      "age_max": null,
+      "account_by_movein": true,
+      "dual_add": 20
+     },
+     {
+      "key": "고령자",
+      "name": "고령자",
+      "homeless": "household",
+      "income_pct": {
+       "1": 120,
+       "2": 110,
+       "3+": 100
+      },
+      "asset_manwon": 34500,
+      "car_manwon": 4542,
+      "age_min": 65,
+      "age_max": null
+     },
+     {
+      "key": "주거급여수급자",
+      "name": "주거급여수급자",
+      "homeless": "household",
+      "income_pct": null,
+      "asset_manwon": null,
+      "car_manwon": null,
+      "age_min": null,
+      "age_max": null
+     }
+    ],
+    "unknown_groups": [],
+    "issues": [],
+    "prewed_ok": true
+   },
+   "files": [
+    {
+     "kind": "PDF 공고문",
+     "name": "2026년 3차 행복주택 공고문(2026_12_23_ 공고).pdf",
+     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=315316&fileSeq=1&fileTp=A"
+    },
+    {
+     "kind": "첨부",
+     "name": "위임장(행복주택).pdf",
+     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=315316&fileSeq=2&fileTp=A"
+    }
+   ],
+   "notice_pdf": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=315316&fileSeq=1&fileTp=A",
+   "notice_text": 90480,
+   "office": {
+    "place": null,
+    "tel": null
+   }
+  },
   {
    "id": "SH-315155",
    "org": "SH",
@@ -267,49 +395,6 @@
    "office": {
     "place": null,
     "tel": null
-   },
-   "notice_ai": {
-    "groups": [
-     {
-      "name": "도시근로자",
-      "items": [
-       {
-        "k": "homeless",
-        "label": "무주택",
-        "text": "세대원 전원 무주택(무주택세대구성원)",
-        "quote": "서울시에서 학업 및 취업 등의 목적으로 거주하고 있는 무주택 세대 구성원 (서울시에 주소지를 둔 서울시민)"
-       },
-       {
-        "k": "income_pct",
-        "label": "소득",
-        "text": "70% 이하",
-        "quote": "당시 도시근로자 월평균 소득 70% 이하 기준을 충족하는 자"
-       }
-      ]
-     },
-     {
-      "name": "신혼부부",
-      "items": [
-       {
-        "k": "homeless",
-        "label": "무주택",
-        "text": "세대원 전원 무주택(무주택세대구성원)",
-        "quote": "서울시에서 학업 및 취업 등의 목적으로 거주하고 있는 무주택 세대 구성원 (서울시에 주소지를 둔 서울시민)"
-       },
-       {
-        "k": "income_pct",
-        "label": "소득",
-        "text": "120% 이하",
-        "quote": "당시 신혼부부로 도시근로자 월평균 소득 120% 이하 기준을 충족하는 세대"
-       }
-      ]
-     }
-    ],
-    "need": [
-     "자격"
-    ],
-    "model": "claude-session",
-    "at": "2026-12-18 08:07"
    }
   },
   {
