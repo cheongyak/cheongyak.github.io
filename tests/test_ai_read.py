@@ -284,3 +284,12 @@ def test_sh_hints_quote_matches_text_with_nul_spaces():
     assert [g["name"] for g in h["groups"]] == ["자립준비청년"] and h["groups"][0]["items"][0]["k"] == "homeless", dropped
     bad = {"groups": [{"name": "자립준비청년", "homeless": "self", "homeless_quote": "공고일 현재(2026. 11. 30.) 무주택세대구성원으로서 아래 가~나 항목 중"}]}
     assert any("근거 문장이 원문에 없음" in x for x in ai_read.sh_hints(bad, [text])[1])   # 원문에 없는 문장은 여전히 버린다
+
+
+def test_sh_gaps_skips_housing_benefit_income_asset():
+    """SH 행복주택 주거급여수급자 계층의 소득·총자산·자동차는 비어 있는 게 맞다 — 못 읽음으로 세지 않는다(무주택은 본다). SH-315316, 2026-12-24"""
+    hb = {"key": "주거급여수급자", "homeless": "household", "income_pct": None, "asset_manwon": None, "car_manwon": None}
+    assert ai_read.sh_gaps({"groups": [hb]}, "행복주택") == []
+    assert ai_read.sh_gaps({"groups": [{**hb, "homeless": None}]}, "행복주택") == ["주거급여수급자.homeless"]
+    other = {"key": "고령자", "homeless": "household", "income_pct": None, "asset_manwon": 34500, "car_manwon": 4542}
+    assert ai_read.sh_gaps({"groups": [hb, other]}, "행복주택") == ["고령자.income_pct"]

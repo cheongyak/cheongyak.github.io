@@ -4,6 +4,16 @@
 2026-09-29 12:55 이전 항목은 규칙을 만들기 전 작업을 커밋 기록으로 정리한 것이라 백업 브랜치가 없어요.
 그 시점으로 되돌릴 때는 해당 커밋 번호로 `git revert` 를 써요.
 
+## 2026-12-24 08:49 · 아침 자동 고치기 — SH-315316 2026년 3차 행복주택 거짓 '못 읽음' 정리 (v1.103.2)
+- 요청: 아침 자동 고치기
+- 원인 ①: 08:16 SH 수집으로 들어온 SH-315316 에 '자동 검증(임대 공고문 못 읽음): 청년 만 19~39세가 아님 (공고일 만 71세) — 사회초년생 … (공고문 확인)'. 전수검사(lh_unread.cjs)의 1955년생 조건으로 청년 계층을 보면 화면이 '사회초년생이면 나이와 관계없이 신청 가능 — 확인'을 내는데, 문장 끝 '(공고문 확인)' 때문에 못 읽음으로 셈. 원문 948~955줄 '청년은 ①-㉮와 ②~⑤를, 사회초년생은 ①-㉯와 ②~⑤' · '①-㉯ (사회초년생) 나이에 관계없이 … 소득이 있는 업무에 종사한 기간이 총 5년(1,825일)' — 읽기 규칙이 newcomer 를 바르게 읽었고 확인 안내가 맞음 → 허용 목록(tools/qa/lh_unread_allow.json)에 근거와 함께 넣음
+- 원인 ②: 못 읽음 목록에 'SH-315316 못 읽은 것: 주거급여수급자.income_pct·asset_manwon·car_manwon'. app/ai_read.sh_gaps 가 주거급여수급자 계층의 소득·자산 칸(수급자 자격으로 판단해 원래 비어 있음 — sh_terms.parse_happy·LH gaps 는 이미 뺌, 화면 '소득·자산: 주거급여 수급자 자격으로 판단')을 셈 → 같은 방식으로 뺌(무주택 칸은 그대로 봄). 원문 701~703줄과 같은 꼴(SH 원문 109줄 '주거급여수급자를 대상으로 공급')
+- 파일: app/ai_read.py, tests/test_ai_read.py, tools/qa/lh_unread_allow.json, docs/changelog.json, VERSIONS.md, WORK.md
+- 확인: node tools/qa/lh_unread.cjs '걸린 공고 2건 · 항목 5 · 허용 5 · 고칠 것 0', python -m tools.qa.unread_queue 에서 SH-315316 '못 읽은 것' 줄 사라짐. 새 시험 test_sh_gaps_skips_housing_benefit_income_asset. python -m pytest -q 812 통과·1 건너뜀, judge_check 1079/1079, snapshot 바뀐 곳 0, e2e FAIL 0, parse_snapshot 바뀐 값 0, 충돌 표시 0
+- 기능: 없음(수정)
+- 버전: v1.103.2
+- 백업: backup/20261224-0849
+
 ## 2026-12-24 08:49 · LH 임대 화면 검사가 맞는 공고가 없을 때 멈추던 것 (도구만)
 - 요청: 아침 자동 고치기 (올린 뒤 검증 확인 중 발견)
 - 원인: 08:47 판정 검증이 'lh-screen.json — 검사 실행 실패로 봄'으로 ok=false. tools/qa/lh_rental.cjs 의 '답하기' 흐름이 소득 기준이 있는 국민임대 '일반' 공고를 골라 쓰는데, 오늘 LH 목록(22 → 17건)에서 그런 공고가 마감으로 빠지고 남은 국민임대 2건은 소득 '적용 배제'라 N 이 없어 'Cannot read properties of undefined (reading id)' 로 검사가 멈춤 — 데이터 사정이지 화면 오류가 아님(v1.103.1 고침과 무관, 07:29 수집 때부터 lh-screen 은 '지난 결과')
