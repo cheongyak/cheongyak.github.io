@@ -237,6 +237,10 @@ def _happy_groups(t: str) -> tuple[list[dict], dict]:
     heads = []
     for key, pat in _HH:
         for m in re.finditer(r"\b\d-\d\.\s?(?:" + pat + r")(?:\s?계층)?\s", t):
+            # 괄호 안 '(3-4. 고령자 ■주거약자용 주택 참고)' 는 절 제목이 아니라 다른 절을 가리키는 말 — 첫 제목으로 잡으면 그 뒤 글을 고령자 절로 읽어
+            # 소득·총자산·자동차를 못 읽었다 (서울공릉·양원S1BL 행복 예비입주자 2015122300021142, 2026-12-24 아침 자동 고치기). 앞이 '(' 이고 같은 줄에서 '참고)' 로 닫힐 때만 건너뛴다
+            if t[max(0, m.start() - 1):m.start()] == "(" and re.match(r"[^\n()]{0,40}참고\s?\)", t[m.end():m.end() + 45]):
+                continue
             heads.append((m.start(), key))
     # '3-1. 청년 창업인'과 '3-3. 청년 계층'이 따로 있으면 청년 계층 절만 청년으로 읽는다 (광주첨단 919: 창업인 절의 총자산 34,500만원을 청년 기준으로 읽던 것, 2026-10-20)
     cy = {p for p, k in heads if k == "청년" and re.match(r"\d-\d\.\s?청년\s?창업인", t[p:p + 20])}

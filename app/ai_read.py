@@ -581,7 +581,10 @@ def sh_gaps(terms: Optional[dict], kind: str) -> list[str]:
     T = terms or {}
     if not T.get("groups"):
         return ["자격"]
-    return [f"{g['key']}.{f}" for g in T["groups"] if not g.get("exempt") for f in ("homeless", "income_pct", "asset_manwon", "car_manwon") if g.get(f) is None]
+    # 주거급여수급자 계층은 소득·자산을 수급자 자격으로 판단한다(읽기 규칙 sh_terms.parse_happy·LH gaps 도 이 칸을 빼고, 화면은 '주거급여 수급자 자격으로 판단') —
+    # 비어 있는 게 맞는 칸을 '못 읽음'으로 세던 것 (SH-315316 2026년 3차 행복주택, 2026-12-24 아침 자동 고치기). 무주택은 그대로 본다
+    return [f"{g['key']}.{f}" for g in T["groups"] if not g.get("exempt") for f in ("homeless", "income_pct", "asset_manwon", "car_manwon")
+            if g.get(f) is None and not (g.get("key") == "주거급여수급자" and f != "homeless")]
 
 
 def sh_hints(answer: dict, texts: list[str]) -> tuple[dict, list[str]]:
