@@ -1,7 +1,7 @@
 {
- "at": "2026-12-24 11:42",
+ "at": "2026-12-25 08:15",
  "ok": true,
- "collect_run": "2026-12-24 · 공고 206건",
+ "collect_run": "2026-12-25 · 공고 220건",
  "banner": null,
  "flagged": {},
  "pending": [],
@@ -11,38 +11,38 @@
  "freshness": [
   {
    "name": "분양",
-   "updated": "2026-12-24 09:23",
-   "hours": 2.3,
+   "updated": "2026-12-25 07:31",
+   "hours": 0.7,
    "stale": false
   },
   {
    "name": "LH 임대",
-   "updated": "2026-12-24 08:22",
-   "hours": 3.3,
+   "updated": "2026-12-25 07:47",
+   "hours": 0.5,
    "stale": false
   },
   {
    "name": "SH 임대",
-   "updated": "2026-12-24 10:59",
-   "hours": 0.7,
+   "updated": "2026-12-25 07:58",
+   "hours": 0.3,
    "stale": false
   },
   {
    "name": "GH 임대",
    "updated": "2026-12-24 11:00",
-   "hours": 0.7,
+   "hours": 21.3,
    "stale": false
   },
   {
    "name": "공공지원 민간임대",
    "updated": "2026-12-24 11:15",
-   "hours": 0.5,
+   "hours": 21.0,
    "stale": false
   },
   {
    "name": "LH 주거복지·신혼희망",
    "updated": "2026-12-24 07:56",
-   "hours": 3.8,
+   "hours": 24.3,
    "stale": false
   }
  ],
@@ -52,7 +52,7 @@
   "failed": []
  },
  "crosscheck": {
-  "summary": "[검증·공고문] 공고문 59건 대조 · 기준표 314줄 · 분양가 206/206 일치 · 불일치 공고 0건",
+  "summary": "[검증·공고문] 공고문 59건 대조 · 기준표 320줄 · 분양가 220/220 일치 · 불일치 공고 0건",
   "mismatches": []
  },
  "golden": {
@@ -84,10 +84,10 @@
   "parse_moved_changes": 0,
   "coverage_missing": 0,
   "verify_scope_fails": 0,
-  "pay_audit_read": "280/296",
-  "lh_data_at": "2026-12-24 08:22",
-  "cross_rule_checks": 234662,
-  "market_at": "2026-12-24",
+  "pay_audit_read": "284/300",
+  "lh_data_at": "2026-12-25 07:47",
+  "cross_rule_checks": 240543,
+  "market_at": "2026-12-25",
   "supply_type_at": "2026-12-24",
   "invariants_at": "2026-12-24"
  }
