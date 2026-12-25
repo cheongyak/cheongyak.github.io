@@ -4953,7 +4953,7 @@ function wsRegion(L, p, type){   // 내가 노릴 수 있는 지역 몫 (%) — 
   if (!Q || type === 'multichild' || !on('residence_v2')) return null;
   const ri = residenceItem(L, p); if (!ri || ri.s !== 'ok') return null;
   const area = L.residence.area ? (L.residence.area.sigungu || L.residence.area.name) : '해당지역';
-  if (/^해당지역/.test(ri.v)) return { pct:100, text: area + ' 거주자 몫(' + Q['해당'] + '%) 먼저, 떨어져도 나머지 몫에서 다시 경쟁' };
+  if (/^해당지역/.test(ri.v)) return { pct:100, text: area + ' 거주자 몫(' + Q['해당'] + '%)' + (Q['해당'] < 100 ? ' 먼저, 떨어져도 나머지 몫에서 다시 경쟁' : '에서 먼저 뽑아요') };
   /* 몫이 0% 면 '0세대'가 아니라 먼저 뽑는 지역 신청이 모자라 남는 물량만 받는다 (leftover — 물량을 셀 수 없어 세대 수를 보이지 않음).
      근거: 2026000621·617·611 <표1> 「② 기타지역(수도권) 0%」 「해당지역 거주자 신청 결과 미달된 물량은 기타지역(수도권) 거주자에게 공급합니다」 (2026-12-25) */
   const first = area + (Q['경기'] != null ? '·경기' : '');
@@ -4973,8 +4973,9 @@ function wsPlan(L, p, r){
   // 단계별 물량: 공공은 소수점 이하 올림, 추첨(마지막)은 잔여물량
   let left = u, units = stages.map((x, k) => { if (u == null) return null; const m = /(\d+)%/.exec(x[1]);
     const v = k === stages.length - 1 || !m ? left : Math.min(left, pub ? Math.ceil(u * m[1] / 100) : Math.round(u * m[1] / 100)); left -= v; return Math.max(0, v); });
-  const reg = wsRegion(L, p, r.type), f = reg ? reg.pct / 100 : 1, left0 = !!(reg && reg.leftover);   // 몫 0% — 남는 물량만이라 세대 수를 세지 않음
-  const steps = stages.slice(i).map((x, k) => ({ n:i + k + 1, name:x[0], kind: M[x[0]] || 'lottery', units: left0 || units[i + k] == null ? null : Math.round(units[i + k] * f) })).filter(x => x.units !== 0);
+  const reg = wsRegion(L, p, r.type), left0 = !!(reg && reg.leftover), f = reg && !left0 ? reg.pct / 100 : 1;   // 몫 0% — 남는 물량만이라 세대 수를 세지 않음
+  const steps = stages.slice(i).map((x, k) => ({ n:i + k + 1, name:x[0], kind: M[x[0]] || 'lottery', units: units[i + k] == null ? null : Math.round(units[i + k] * f) })).filter(x => x.units !== 0)
+    .map(x => left0 ? Object.assign(x, { units:null }) : x);   // 0세대 단계는 먼저 거르고, 몫 0% 면 세대 수만 지운다
   const reach = u == null || left0 ? null : steps.reduce((a, s) => a + (s.units || 0), 0);
   const kids = p.kidsMinor, rank = r.type === 'newlywed' ? (kids > 0 || p.pregnant ? 1 : kids == null && p.pregnant == null ? null : 2) : null;
   return { steps, reach, reg, rank, kind: steps.length ? steps[0].kind : 'lottery', u };
