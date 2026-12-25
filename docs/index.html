@@ -1050,13 +1050,14 @@ function regionScore(L, p){
     other: quota && quota['기타'] > 0 ? '기타지역 몫(' + quota['기타'] + '%)에서 해당지역에서 떨어진 신청자와 함께 가점 순으로 뽑아요.' : '해당지역 신청자를 먼저 뽑고, 남은 물량에서 기타지역 신청자를 가점 순으로 뽑아요.',
     equal:'이 공고는 지역별 우선 순서가 없어요.',
     unknown:'일반공급은 지역 순서(해당지역 → 기타지역)를 먼저 보고, 같은 순서 안에서 가점을 비교해요. 사는 곳을 넣으면 내 순서를 알려드려요.', out:'' }[tier];
-  const warn = tier === 'other' || tier === 'gyeonggi' ? (quota
+  const next = !!quota && ((tier === 'gyeonggi' ? (quota['경기'] || 0) : 0) + (quota['기타'] || 0)) > 0;   // 내 몫이 0% 면 '다음 몫'이 없다 (2026-12-25)
+  const warn = tier === 'other' || tier === 'gyeonggi' ? (next
       ? '해당지역에서 떨어진 신청자도 다음 몫에서 함께 겨뤄요. ' + (cmpLabel === '해당지역 당첨선' ? '비교한 점수는 해당지역 당첨선이라 참고만 하세요.' : '')
       : '해당지역 신청자로 가점제 물량이 다 차면 기타지역 차례는 오지 않아요. ' + (cmpLabel === '해당지역 당첨선' ? '비교한 점수는 해당지역 당첨선이라, 넘어도 당첨을 기대하기 어려울 수 있어요.' : '')) : '';
   const band = ratio ? '전용 ' + (ratio.upto == null ? ratio.over + '㎡ 초과' : ratio.over ? ratio.over + '㎡ 초과 ' + ratio.upto + '㎡ 이하' : ratio.upto + '㎡ 이하') : '';   // 공고문 표의 면적 구간 그대로
   const ratioTxt = ratio ? (ratio.score === 0 ? '이 주택형(' + band + ')은 가점제 물량이 없고 1순위를 모두 추첨으로 뽑아요.'
       : '이 주택형(' + band + ')은 1순위 물량의 가점제 ' + ratio.score + '% · 추첨제 ' + ratio.lottery + '%예요. 추첨제 물량은 가점과 상관없이 뽑아요.') + (L.scoreRatio && L.scoreRatio.law ? ' (공고문 표를 읽지 못해 법령 기준으로 추정 — 모집공고문 확인)' : '') : '';   // 기능 score_ratio_law
-  return { tier, short, order, warn: warn.trim(), t, cmpLabel, ratio, ratioTxt, lotteryOnly: !!(ratio && ratio.score === 0),
+  return { tier, short, order, warn: warn.trim(), next, t, cmpLabel, ratio, ratioTxt, lotteryOnly: !!(ratio && ratio.score === 0),
     ratioSrc: ratio ? src(null, ['모집공고문 전용면적별 가점제·추첨제 적용비율', L.noticePdf]) + nq(L, '가점제·추첨제 비율') : '' };   /* 근거 문장 (2026-10-10) */
 }
 /* 일반공급을 가점제·추첨제 물량으로 나눠 보여주기 (기능: score_lottery_split, 2026-10-01 사용자 요청) — '당첨선 미만'만 보이면 신청하면 안 되는 것처럼 읽혀서,
@@ -1078,7 +1079,7 @@ function splitRows(L, p, RS, sc, gap){
   const mine = gap == null ? '비교할 당첨 가점 기록이 없어 ① 가능성은 비교하지 못했어요. 떨어져도 ② 추첨제에서 한 번 더 기회가 있어요.'
     : gap >= 0 ? `내 가점이 최근 당첨선 이상이라 ① 가점제에서 먼저 노려볼 수 있고, 떨어져도 ② 추첨제에서 한 번 더 기회가 있어요.`
     : `내 가점이 최근 당첨선보다 ${-gap}점 낮아서, ① 가점제보다는 ② 추첨제${r ? ' ' + r.lottery + '%' : ''}에서 당첨을 노리게 돼요.`;
-  const tail = later ? `<div class="small st-warn">${RS.tier === 'gyeonggi' ? '경기 몫' : '기타지역'}은 ①② 모두 해당지역 신청자를 먼저 뽑아요. ${L.residence && L.residence.quota ? '해당지역에서 떨어진 신청자와 다음 몫에서 함께 겨뤄요.' : '해당지역 신청자로 물량이 다 차면 차례가 오지 않아요.'}${/해당지역/.test(RS.cmpLabel) ? ' 가점 비교는 해당지역 당첨선이라 참고만 하세요.' : ''}</div>` : '';
+  const tail = later ? `<div class="small st-warn">${RS.tier === 'gyeonggi' ? '경기 몫' : '기타지역'}은 ①② 모두 해당지역 신청자를 먼저 뽑아요. ${RS.next ? '해당지역에서 떨어진 신청자와 다음 몫에서 함께 겨뤄요.' : '해당지역 신청자로 물량이 다 차면 차례가 오지 않아요.'}${/해당지역/.test(RS.cmpLabel) ? ' 가점 비교는 해당지역 당첨선이라 참고만 하세요.' : ''}</div>` : '';
   return `<div class="splitq"><div class="small sq-lead">${lead}</div>
     <div class="sq-steps"><div class="sq">${s1}</div><div class="sq-arrow small muted" aria-hidden="true">↓ 떨어지면 자동으로</div><div class="sq">${s2}</div></div>
     <div class="small sq-mine">${mine}</div>${tail}
@@ -4953,8 +4954,14 @@ function wsRegion(L, p, type){   // 내가 노릴 수 있는 지역 몫 (%) — 
   const ri = residenceItem(L, p); if (!ri || ri.s !== 'ok') return null;
   const area = L.residence.area ? (L.residence.area.sigungu || L.residence.area.name) : '해당지역';
   if (/^해당지역/.test(ri.v)) return { pct:100, text: area + ' 거주자 몫(' + Q['해당'] + '%) 먼저, 떨어져도 나머지 몫에서 다시 경쟁' };
-  if (/^기타경기/.test(ri.v) && Q['경기'] != null) return { pct:(Q['경기'] || 0) + (Q['기타'] || 0), text:'경기 몫(' + Q['경기'] + '%)부터, 떨어지면 기타지역 몫(' + (Q['기타'] || 0) + '%)에서 다시 경쟁' };
-  if (/^기타/.test(ri.v) && Q['기타'] != null) return { pct:Q['기타'], text:'기타지역 거주자라 기타지역 몫(' + Q['기타'] + '%)만 노릴 수 있어요' };
+  /* 몫이 0% 면 '0세대'가 아니라 먼저 뽑는 지역 신청이 모자라 남는 물량만 받는다 (leftover — 물량을 셀 수 없어 세대 수를 보이지 않음).
+     근거: 2026000621·617·611 <표1> 「② 기타지역(수도권) 0%」 「해당지역 거주자 신청 결과 미달된 물량은 기타지역(수도권) 거주자에게 공급합니다」 (2026-12-25) */
+  const first = area + (Q['경기'] != null ? '·경기' : '');
+  if (/^기타경기/.test(ri.v) && Q['경기'] != null) { const pct = (Q['경기'] || 0) + (Q['기타'] || 0);
+    if (!pct) return { pct:0, leftover:true, text:'경기·기타지역 몫이 0%라, ' + area + ' 거주자 신청이 모자라 남는 물량만 받을 수 있어요' };
+    return { pct, text:'경기 몫(' + Q['경기'] + '%)' + (Q['기타'] > 0 ? '부터, 떨어지면 기타지역 몫(' + Q['기타'] + '%)에서 다시 경쟁' : '에서 경쟁 (기타지역 몫 0%)') }; }
+  if (/^기타/.test(ri.v) && Q['기타'] != null) return Q['기타'] > 0 ? { pct:Q['기타'], text:'기타지역 거주자라 기타지역 몫(' + Q['기타'] + '%)만 노릴 수 있어요' }
+    : { pct:0, leftover:true, text:'기타지역 몫이 0%라, 먼저 뽑는 지역(' + first + ') 신청이 모자라 남는 물량만 받을 수 있어요' };
   return null;
 }
 function wsPlan(L, p, r){
@@ -4966,9 +4973,9 @@ function wsPlan(L, p, r){
   // 단계별 물량: 공공은 소수점 이하 올림, 추첨(마지막)은 잔여물량
   let left = u, units = stages.map((x, k) => { if (u == null) return null; const m = /(\d+)%/.exec(x[1]);
     const v = k === stages.length - 1 || !m ? left : Math.min(left, pub ? Math.ceil(u * m[1] / 100) : Math.round(u * m[1] / 100)); left -= v; return Math.max(0, v); });
-  const reg = wsRegion(L, p, r.type), f = reg ? reg.pct / 100 : 1;
-  const steps = stages.slice(i).map((x, k) => ({ n:i + k + 1, name:x[0], kind: M[x[0]] || 'lottery', units: units[i + k] == null ? null : Math.round(units[i + k] * f) })).filter(x => x.units !== 0);
-  const reach = u == null ? null : steps.reduce((a, s) => a + (s.units || 0), 0);
+  const reg = wsRegion(L, p, r.type), f = reg ? reg.pct / 100 : 1, left0 = !!(reg && reg.leftover);   // 몫 0% — 남는 물량만이라 세대 수를 세지 않음
+  const steps = stages.slice(i).map((x, k) => ({ n:i + k + 1, name:x[0], kind: M[x[0]] || 'lottery', units: left0 || units[i + k] == null ? null : Math.round(units[i + k] * f) })).filter(x => x.units !== 0);
+  const reach = u == null || left0 ? null : steps.reduce((a, s) => a + (s.units || 0), 0);
   const kids = p.kidsMinor, rank = r.type === 'newlywed' ? (kids > 0 || p.pregnant ? 1 : kids == null && p.pregnant == null ? null : 2) : null;
   return { steps, reach, reg, rank, kind: steps.length ? steps[0].kind : 'lottery', u };
 }

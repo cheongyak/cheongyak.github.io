@@ -1701,6 +1701,19 @@ def main() -> None:
         add(id=f"region-{ri:02d}", fn="region", listing=None, raw=raw,
             profile={"homeSido": sido, "homeSigun": gun, "areaSince": asince, "sidoOwnSince": ssince, "sidoSince": ssince},
             expect={"s": "ok", "v": v, "pct": pct, "few": False}, basis=f"{GN[nid]['verified_from']} — {why}")
+    # 17-3b) 기타지역 몫 0% (2026-12-25 밤 자동 개선 — 몫이 0% 라 '노릴 수 있는 몫 0세대'로 보이던 것). 규칙(2026000621 <표1>): '① 해당 주택건설지역(의정부시) 100%
+    #  ② 기타지역(수도권) 0% … 해당지역 거주자 신청 결과 미달된 물량은 기타지역(수도권) 거주자에게 공급' → 기타지역 거주자도 신청은 되지만(ok·'기회가 적어요') 몫이 없어
+    #  남는 물량만 받는다: pct 0, 세대 수는 셀 수 없음(reach None — 신혼부부 특별공급 19세대 중 '0세대'가 아님). 해당지역 거주자는 전체(100).
+    for nid, sido, gun, v, pct, few, reach, why in [
+        ("2026000621", "경기", "의정부시", "해당지역", 100, False, 19, "의정부시 거주(거주기간 요건 없음) → 해당지역 100%, 신혼부부 19세대 전체"),
+        ("2026000621", "경기", "수원시", "기타지역", 0, True, None, "경기 수원 → 기타지역 몫 0% — 해당지역 미달 물량만"),
+        ("2026000621", "서울", "", "기타지역", 0, True, None, "서울 → 기타지역(수도권) 몫 0% — 해당지역 미달 물량만"),
+    ]:
+        raw = {**rraw[nid], "residence": GN[nid]["fields"]["residence"]}
+        ri += 1
+        add(id=f"region-{ri:02d}", fn="region", listing=None, raw=raw,
+            profile={"homeSido": sido, "homeSigun": gun, "areaSince": "2015-01-01", "sidoOwnSince": "2015-01-01", "sidoSince": "2015-01-01"},
+            expect={"s": "ok", "v": v, "pct": pct, "few": few, "reach": reach}, basis=f"{GN[nid]['verified_from']} — {why}")
 
     # ---------- 18) SH 임대 자격 (기능 sh_judge, 2026-10-06 SH 2단계) ----------
     # 공고 조건은 tests/judge/sh_notices.json — 정답 데이터(tests/golden/sh_rental.json terms, 공고문 원문을 직접 읽은 값)에서 만든 것(파서 결과 아님).
