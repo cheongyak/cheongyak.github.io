@@ -6174,13 +6174,16 @@ function lhRentTable(N){
   if (!R.length) return '<p class="small" style="margin:0">공고문에서 임대조건 표를 읽지 못했어요. 공고문을 확인하세요.</p>';
   const by = {};
   R.forEach(r => { const k = (r.complex ? r.complex + ' ' : '') + (r.type_unsure ? '주택형은 공고문 확인' : r.type); (by[k] = by[k] || []).push(r); });   /* type_unsure: 공급 주택형과 맞지 않는 이름(app/lh_terms.tidy_rents) — 금액은 공고문 표의 값 */
-  return `<div class="rtable">${Object.entries(by).map(([k, rows]) => `<div class="rrow"><b>${esc(k)}</b>${rows.map(r => `<div class="small" style="display:flex;flex-direction:column;margin-top:4px">${r.group ? `<span class="muted">${esc(r.group)}</span>` : ''}<span>보증금 ${Math.round(r.deposit).toLocaleString()}원 · 월 ${Math.round(r.rent).toLocaleString()}원</span></div>`).join('')}</div>`).join('')}</div>`;
+  return `<div class="rtable">${Object.entries(by).map(([k, rows]) => `<div class="rrow"><b>${esc(k)}</b>${rows.map(r => `<div class="small" style="display:flex;flex-direction:column;margin-top:4px">${r.group ? `<span class="muted">${esc(r.group)}</span>` : ''}<span>${r.jeonse ? `전세보증금 ${Math.round(r.deposit).toLocaleString()}원 <span class="muted">· 월 임대료 없음</span>` : `보증금 ${Math.round(r.deposit).toLocaleString()}원 · 월 ${Math.round(r.rent).toLocaleString()}원`}</span></div>`).join('')}</div>`).join('')}</div>`;
 }
 const lhRentFrom = N => { const R = (N.rents || []).filter(r => !/가군|상한|주거급여/.test(r.group || '')); if (!R.length) return '';
-  const d = Math.min(...R.map(r => r.deposit)), m = Math.min(...R.map(r => r.rent)); return `보증금 ${lhMan(d)}~ · 월 ${lhMan(m)}~`; };
+  const d = Math.min(...R.map(r => r.deposit)), m = Math.min(...R.map(r => r.rent));
+  if (R.every(r => r.jeonse)) return `전세보증금 ${lhMan(d)}${R.length > 1 ? '~' : ''}`;   /* 기능 gh_rents: 월 임대료가 없는 장기전세 표 */
+  return `보증금 ${lhMan(d)}~ · 월 ${lhMan(m)}~`; };
 /* 상세 타일용 짧은 금액: 보증금 2,587만 / 월 21만 (억 이상은 1.2억) */
 const rShort = v => v >= 1e8 ? (Math.round(v / 1e7) / 10) + '억' : Math.round(v / 1e4).toLocaleString() + '만';
 const rMin = N => { const R = (N.rents || []).filter(r => !/가군|상한|주거급여/.test(r.group || '')); if (!R.length) return '';
+  if (R.every(r => r.jeonse)) return rShort(Math.min(...R.map(r => r.deposit))) + (R.length > 1 ? '~' : '') + '<br><small style="font-weight:600">전세</small>';
   return rShort(Math.min(...R.map(r => r.deposit))) + '~<br><small style="font-weight:600">월 ' + rShort(Math.min(...R.map(r => r.rent))) + '~</small>'; };
 const rAreaRange = N => { const a = (N.units || []).map(u => u.area).filter(x => x); if (!a.length) return ''; const lo = Math.min(...a), hi = Math.max(...a); return (lo === hi ? lo : lo + '~' + hi) + '㎡'; };
 function vRental(){
@@ -6314,7 +6317,8 @@ function vRDetail(){
   const sumCard = `<section class="card" id="rsec-sum"><h2 style="margin:0">공고 한눈에</h2>
     <div class="rows">${(N.schedule || []).map(s => `<div class="row small"><span>${esc(s.complex || '접수')}${s.rank1 ? ' (1순위)' : ''}</span><span>${ghTime(N, s) ? esc(ghTime(N, s)) : esc((s.apply_start || '').slice(5).replace('-', '.')) + (s.apply_end && s.apply_end !== s.apply_start ? '~' + esc(s.apply_end.slice(5).replace('-', '.')) : '')}</span></div>${s.docs_target ? `<div class="row small muted"><span>서류 제출 대상 발표</span><span>${esc(s.docs_target.slice(5).replace('-', '.'))}</span></div>` : ''}${s.winner ? `<div class="row small muted"><span>당첨자 발표</span><span>${esc(s.winner)}</span></div>` : ''}`).join('') || '<span class="small muted">일정은 공고문 확인</span>'}</div>
     ${(N.units || []).length ? `<div class="rows" style="margin-top:4px">${N.units.map(u => `<div class="row small"><span>${esc(u.complex || '')} ${esc(u.type || '')}</span><span>${u.area ? '전용 ' + u.area + '㎡' : ''}${u.now_households != null ? (u.area ? ' · ' : '') + u.now_households + '세대' : ''}</span></div>`).join('')}</div>` : ''}
-    ${rIsPVT(N) ? pvtMoney(N) : rIsSH(N) || rIsGH(N) ? `${ghExtraHtml(N, 'sum') || '<p class="small" style="margin:4px 0 0">보증금·월 임대료와 주택 목록은 공고문을 확인하세요.</p>'}
+    ${rIsPVT(N) ? pvtMoney(N) : rIsSH(N) || rIsGH(N) ? `${on('gh_rents') && rIsGH(N) && (N.rents || []).length ? `<h3 style="margin:6px 0 0;font-size:15px">보증금·월 임대료</h3>${lhRentTable(N)}
+      <span class="small muted">출처: GH 모집공고문 임대조건 표(계약금 + 잔금 = 보증금이 맞는 줄만 읽었어요) · 공고일 기준이고 계약 때 바뀔 수 있어요.${(N.rents || []).some(r => !r.jeonse) ? ' 보증금과 월 임대료는 서로 바꿀 수 있어요(전환).' : ''} 세대수·주택 목록은 공고문을 확인하세요.</span>${ghExtraHtml(N, 'sum') || ''}` : ghExtraHtml(N, 'sum') || '<p class="small" style="margin:4px 0 0">보증금·월 임대료와 주택 목록은 공고문을 확인하세요.</p>'}
     <span class="small muted">${(N.schedule || []).some(x => x.apply_start) ? '접수 기간 ' : '접수 기간 · 공고문 확인 '}${pdf}</span></section>` : `<h3 style="margin:6px 0 0;font-size:15px">보증금·월 임대료</h3>${lhRentTable(N)}
     <span class="small muted">${rIsLOC(N) && on('local_rental_read') && N.read ? `접수 기간·보증금·월세 출처: ${esc(N.inst || '공급기관')} 모집공고문 「${esc(N.read.file || '')}」(누리집 공지사항) · 단지·공급 호수·당첨자 발표: 국토교통부 마이홈포털 공공주택 모집공고${N.myhome_url ? ` · <a href="${esc(N.myhome_url)}" target="_blank" rel="noopener">마이홈포털 공고</a>` : ''}.` : rIsLOC(N) ? `일정·단지·보증금·월세 출처: 국토교통부 마이홈포털 공공주택 모집공고(${esc(N.inst || '')})${N.myhome_url ? ` · <a href="${esc(N.myhome_url)}" target="_blank" rel="noopener">마이홈포털 공고</a>` : ''}.` : `일정·주택형 출처: LH 청약플러스 공고 · 보증금·월세 ${pdf} (임대조건 표).`} 계약 때 바뀔 수 있고 보증금과 월세는 서로 바꿀 수 있어요(전환). 임대조건은 당첨 뒤 내는 금액이고 신청 자격과는 따로예요.</span></section>`}`;
   const fold = (t, body) => body ? `<details class="rfold"><summary>${t}</summary>${body.replace(/^\s*<section class="card">(<h2[^>]*>[^<]*<\/h2>)?/, '<div class="rfold-in">').replace(/<\/section>\s*$/, '</div>')}</details>` : '';

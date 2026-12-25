@@ -162,6 +162,25 @@ def apply_center(c, row: dict) -> tuple[list[dict], str, Optional[dict]]:
     return files, f"GH주택청약센터 공고 {h['pbancNo']} '{h['title'][:30]}' 공고문 {len(files)}개", h
 
 
+def notice_pdfs(files: list[dict]) -> list[dict]:
+    """공고문 PDF 모두 (이름에 '공고', 서식·명단·안내문 제외) — 단지별 공고문이 여럿인 공고(GH-65477 안산·구리 정정: 2개)"""
+    return [f for f in files if str(f.get("name", "")).lower().endswith(".pdf") and re.search(r"공고", f["name"]) and not re.search(r"명단|서식|양식|신청서|목록|안내문", f["name"])][:6]
+
+
+def read_all_pdfs(c, pdfs: list[dict]) -> tuple[Optional[str], str]:
+    """공고문 PDF 여러 개를 모두 읽어 '═══ 파일 이름 ═══' 줄로 나눠 한 글로. 하나라도 못 읽으면 None (반쪽 글로 임대조건을 싣지 않으려고)."""
+    from app.lh_rental import pdf_to_text
+    parts = []
+    for f in pdfs:
+        p = c.get(f["url"])
+        t, m = pdf_to_text(p.content) if p.status_code == 200 and p.content[:4] == b"%PDF" else (None, f"PDF 아님(HTTP {p.status_code})")
+        if not t:
+            return None, f"공고문 {len(pdfs)}개 중 '{f['name'][:30]}' {m}"
+        parts.append(f"═══ {f['name']} ═══\n{t}")
+    t = "\n\n".join(parts)
+    return t, f"PDF 읽음 {len(t)}자(공고문 {len(pdfs)}/{len(pdfs)}개)"
+
+
 def body_text(page: str, title: str) -> Optional[str]:
     """게시글 본문 글 — 제목 다음 '조회수 : N' 뒤부터 '이전글 :' 앞까지 (GH-65394 안양냉천: 첨부 없이 'GH주택청약센터를 참고' 한 문장뿐)."""
     t = re.sub(r"<script.*?</script>|<style.*?</style>|<!--.*?-->", " ", page, flags=re.S)
@@ -285,6 +304,17 @@ def main() -> int:
                 elif not files and feature_on("gh_apply") and (prev.get(nid) or {}).get("apply_center"):
                     center, files = prev[nid]["apply_center"], [{"name": f["name"], "url": f["url"]} for f in prev[nid].get("files") or []]
                 text, msg = None, "공고문 PDF 없음"
+                many = notice_pdfs(files) if feature_on("gh_rents") else []
+                if tp.exists() and len(many) > 1 and tp.read_text(encoding="utf-8").count("\n═══ ") + 1 < len(many) and not tp.read_text(encoding="utf-8").startswith("═══ "):
+                    # 공고문 PDF 가 여럿인데 예전에 하나만 읽어 둔 글(GH-65477): 모두 다시 읽어 바꾼다. 쪽 경계 파일은 글이 달라져 지운다
+                    t2, m2 = read_all_pdfs(c, many)
+                    if t2:
+                        tp.write_text(t2, encoding="utf-8")
+                        from app.notice_pdf import pages_path
+                        pages_path(tp).unlink(missing_ok=True)
+                        log.append(f"[공고문] {nid} {m2} — 하나만 읽어 둔 글을 바꿈")
+                    else:
+                        log.append(f"[공고문] {nid} 다시 읽기 실패: {m2}")
                 if tp.exists():
                     text, msg = tp.read_text(encoding="utf-8"), "이전 글"
                     from app.notice_pdf import pages_path, save_pages
@@ -296,6 +326,10 @@ def main() -> int:
                                 save_pages(tp, pdf_to_text(p.content)[0])
                         except Exception:
                             pass
+                elif len(many) > 1:
+                    text, msg = read_all_pdfs(c, many)
+                    if text:
+                        tp.write_text(text, encoding="utf-8")
                 elif (f := pick_pdf(files)):
                     p = c.get(f["url"])
                     if p.status_code == 200 and p.content[:4] == b"%PDF":
@@ -311,6 +345,16 @@ def main() -> int:
                 if not text and feature_on("notice_alt"):   # 기능 notice_alt (2026-12-22): HWPX → 옛 .hwp → 그림 PDF 글자 인식(참고용) → 첨부가 없으면 게시글 본문
                     text, msg, ocr_n, body = alt_text(c, files, x["no"], msg, tp)
                 rec = notice_record(x, files, text)
+                if text and feature_on("gh_rents"):   # 기능 gh_rents: 공고문 임대조건 표(검산 통과한 줄만). 공고문 PDF 가 여럿인데 다 못 읽은 글이면 싣지 않는다
+                    from app.gh_terms import parse_gh_rents
+                    whole = len(many) <= 1 or text.startswith("═══ ")
+                    rows, bad = parse_gh_rents(text, x["title"]) if whole else ([], f"공고문 {len(many)}개 중 하나만 읽은 글")
+                    rec["rents"] = rows
+                    if bad:
+                        rec["rents_note"] = bad
+                        log.append(f"[임대조건] {nid} 못 읽음: {bad}")
+                    elif rows:
+                        log.append(f"[임대조건] {nid} {len(rows)}줄 (검산: 계약금 + 잔금 = 보증금)")
                 if center:
                     rec["apply_center"] = {k: center.get(k) for k in ("pbancNo", "title", "posted", "close", "kind", "type", "previewYn")}   # 공고문 출처: GH주택청약센터
                 if not text and feature_on("notice_alt"):
