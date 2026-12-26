@@ -203,7 +203,7 @@
    "effort": "S",
    "status": "open",
    "first_seen": "2026-11-04",
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-26",
    "tries": 0,
    "pr": null,
    "success_check": null,
@@ -1130,7 +1130,7 @@
     "how": "python -m tools.qa.improve_signals 출력 (계약금 못 읽은 공고가 접수 전에 올라온 날) · pytest tests/test_improve_signals.py",
     "expect": "pay-missed:<공고번호> 신호가 보이고 접수가 끝나면 사라짐 · 시험 8개 통과"
    },
-   "notes": "[루프 규칙] PR, 8단계(같은 손 확인 3번 이상) · 12-22 운영자 합침(기록 손 세션 v1.99.2, release 브랜치 있음)"
+   "notes": "[루프 규칙] PR, 8단계(같은 손 확인 3번 이상) · 12-22 운영자 합침(기록 손 세션 v1.99.2, release 브랜치 있음) · 12-26: 시험 8 통과, pay-audit missed 8건 모두 지금 공고 목록 밖이라 신호 없음(맞음). 접수 중 공고에 신호가 실제로 뜬 날이 아직 없어 효과 확인 보류"
   },
   {
    "key": "audit:2026000569:세대주 요건",
@@ -1144,7 +1144,7 @@
    "effort": "S",
    "status": "in_pr",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-26",
    "tries": 0,
    "pr": 244,
    "success_check": {
@@ -1163,16 +1163,16 @@
    "reach": 2,
    "confidence": 3,
    "effort": "S",
-   "status": "merged",
+   "status": "merged_effective",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-26",
    "tries": 1,
    "pr": 232,
    "success_check": {
     "how": "합친 뒤 수집된 docs/listings.json 의 residence (640·645·646·628) · run-log 정답 불일치",
     "expect": "640·645·646 quota 해당 30/경기 20/기타 50·gyeonggi 6개월 2026-06-17, 628 quota 50/50, 정답 불일치 0"
    },
-   "notes": "네 공고 같은 원인이라 PR 하나로 · 12-22 운영자 합침(기록 손 세션 v1.99.2, release 브랜치 있음)"
+   "notes": "네 공고 같은 원인이라 PR 하나로 · 12-22 운영자 합침(기록 손 세션 v1.99.2, release 브랜치 있음) · 12-26 효과 확인: docs/listings.json 값이 기대와 같음(640·645·646 30/20/50·경기 6개월, 628 50/50, 616 인천50/서울·경기50, 642 양주 먼저 경기50/서울·인천50), run-log 정답·공고문 불일치 0"
   },
   {
    "key": "audit:2026000645:지역 배정(경기 몫)",
@@ -1184,16 +1184,16 @@
    "reach": 2,
    "confidence": 3,
    "effort": "S",
-   "status": "merged",
+   "status": "merged_effective",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-26",
    "tries": 1,
    "pr": 232,
    "success_check": {
     "how": "합친 뒤 수집된 docs/listings.json 의 residence (640·645·646·628) · run-log 정답 불일치",
     "expect": "640·645·646 quota 해당 30/경기 20/기타 50·gyeonggi 6개월 2026-06-17, 628 quota 50/50, 정답 불일치 0"
    },
-   "notes": "네 공고 같은 원인이라 PR 하나로 · 12-22 운영자 합침(기록 손 세션 v1.99.2, release 브랜치 있음)"
+   "notes": "네 공고 같은 원인이라 PR 하나로 · 12-22 운영자 합침(기록 손 세션 v1.99.2, release 브랜치 있음) · 12-26 효과 확인: docs/listings.json 값이 기대와 같음(640·645·646 30/20/50·경기 6개월, 628 50/50, 616 인천50/서울·경기50, 642 양주 먼저 경기50/서울·인천50), run-log 정답·공고문 불일치 0"
   },
   {
    "key": "audit:2026000646:지역 배정(경기 몫)",
@@ -1205,16 +1205,16 @@
    "reach": 2,
    "confidence": 3,
    "effort": "S",
-   "status": "merged",
+   "status": "merged_effective",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-26",
    "tries": 1,
    "pr": 232,
    "success_check": {
     "how": "합친 뒤 수집된 docs/listings.json 의 residence (640·645·646·628) · run-log 정답 불일치",
     "expect": "640·645·646 quota 해당 30/경기 20/기타 50·gyeonggi 6개월 2026-06-17, 628 quota 50/50, 정답 불일치 0"
    },
-   "notes": "네 공고 같은 원인이라 PR 하나로 · 12-22 운영자 합침(기록 손 세션 v1.99.2, release 브랜치 있음)"
+   "notes": "네 공고 같은 원인이라 PR 하나로 · 12-22 운영자 합침(기록 손 세션 v1.99.2, release 브랜치 있음) · 12-26 효과 확인: docs/listings.json 값이 기대와 같음(640·645·646 30/20/50·경기 6개월, 628 50/50, 616 인천50/서울·경기50, 642 양주 먼저 경기50/서울·인천50), run-log 정답·공고문 불일치 0"
   },
   {
    "key": "audit:2026000628:지역 배정 비율",
@@ -1226,16 +1226,16 @@
    "reach": 2,
    "confidence": 3,
    "effort": "S",
-   "status": "merged",
+   "status": "merged_effective",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-26",
    "tries": 1,
    "pr": 232,
    "success_check": {
     "how": "합친 뒤 수집된 docs/listings.json 의 residence (640·645·646·628) · run-log 정답 불일치",
     "expect": "640·645·646 quota 해당 30/경기 20/기타 50·gyeonggi 6개월 2026-06-17, 628 quota 50/50, 정답 불일치 0"
    },
-   "notes": "네 공고 같은 원인이라 PR 하나로 · 12-22 운영자 합침(기록 손 세션 v1.99.2, release 브랜치 있음)"
+   "notes": "네 공고 같은 원인이라 PR 하나로 · 12-22 운영자 합침(기록 손 세션 v1.99.2, release 브랜치 있음) · 12-26 효과 확인: docs/listings.json 값이 기대와 같음(640·645·646 30/20/50·경기 6개월, 628 50/50, 616 인천50/서울·경기50, 642 양주 먼저 경기50/서울·인천50), run-log 정답·공고문 불일치 0"
   },
   {
    "key": "audit:2026000616:다자녀 지역 배정",
@@ -1247,16 +1247,16 @@
    "reach": 1,
    "confidence": 3,
    "effort": "S",
-   "status": "merged",
+   "status": "merged_effective",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-26",
    "tries": 1,
    "pr": 237,
    "success_check": {
     "how": "합친 뒤 수집이 돈 다음 docs/listings.json 의 2026000616·642 mc_quota 에 buckets(50/50, 642 first 양주시)",
     "expect": "616: 인천 50/서울·경기 50 · 642: 경기 50(양주시 먼저)/서울·인천 50 · 다음 주간 대조에 같은 꼴 앱 오류 없음"
    },
-   "notes": " · 세 공고 같은 함수(parse_mc_quota)라 PR 하나로, 628·531·644 도 함께 고쳐짐"
+   "notes": " · 세 공고 같은 함수(parse_mc_quota)라 PR 하나로, 628·531·644 도 함께 고쳐짐 · 12-26 효과 확인: docs/listings.json 값이 기대와 같음(640·645·646 30/20/50·경기 6개월, 628 50/50, 616 인천50/서울·경기50, 642 양주 먼저 경기50/서울·인천50), run-log 정답·공고문 불일치 0"
   },
   {
    "key": "audit:2026000642:다자녀 지역 배정",
@@ -1268,16 +1268,16 @@
    "reach": 1,
    "confidence": 3,
    "effort": "S",
-   "status": "merged",
+   "status": "merged_effective",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-26",
    "tries": 1,
    "pr": 237,
    "success_check": {
     "how": "합친 뒤 수집이 돈 다음 docs/listings.json 의 2026000616·642 mc_quota 에 buckets(50/50, 642 first 양주시)",
     "expect": "616: 인천 50/서울·경기 50 · 642: 경기 50(양주시 먼저)/서울·인천 50 · 다음 주간 대조에 같은 꼴 앱 오류 없음"
    },
-   "notes": " · 세 공고 같은 함수(parse_mc_quota)라 PR 하나로, 628·531·644 도 함께 고쳐짐"
+   "notes": " · 세 공고 같은 함수(parse_mc_quota)라 PR 하나로, 628·531·644 도 함께 고쳐짐 · 12-26 효과 확인: docs/listings.json 값이 기대와 같음(640·645·646 30/20/50·경기 6개월, 628 50/50, 616 인천50/서울·경기50, 642 양주 먼저 경기50/서울·인천50), run-log 정답·공고문 불일치 0"
   },
   {
    "key": "audit:2026000648:다자녀 경기 몫 안의 순서",
@@ -1289,16 +1289,16 @@
    "reach": 1,
    "confidence": 3,
    "effort": "S",
-   "status": "merged",
+   "status": "merged_effective",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-23",
+   "last_seen": "2026-12-26",
    "tries": 1,
    "pr": 237,
    "success_check": {
     "how": "합친 뒤 수집이 돈 다음 docs/listings.json 의 2026000616·642 mc_quota 에 buckets(50/50, 642 first 양주시)",
     "expect": "616: 인천 50/서울·경기 50 · 642: 경기 50(양주시 먼저)/서울·인천 50 · 다음 주간 대조에 같은 꼴 앱 오류 없음"
    },
-   "notes": " · 세 공고 같은 함수(parse_mc_quota)라 PR 하나로, 628·531·644 도 함께 고쳐짐"
+   "notes": " · 세 공고 같은 함수(parse_mc_quota)라 PR 하나로, 628·531·644 도 함께 고쳐짐 · 12-26 효과 확인: docs/listings.json 값이 기대와 같음(640·645·646 30/20/50·경기 6개월, 628 50/50, 616 인천50/서울·경기50, 642 양주 먼저 경기50/서울·인천50), run-log 정답·공고문 불일치 0"
   },
   {
    "key": "manual:residence-gita-spaced-head",
