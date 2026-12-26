@@ -4,6 +4,19 @@
 2026-09-29 12:55 이전 항목은 규칙을 만들기 전 작업을 커밋 기록으로 정리한 것이라 백업 브랜치가 없어요.
 그 시점으로 되돌릴 때는 해당 커밋 번호로 `git revert` 를 써요.
 
+## 2026-12-26 10:06 · 애드센스 5차 재요청 전 정리 — /rental/ 전체 색인 제외, /analysis/ 루트, 예치금 가이드·운영자·문의 페이지, 애드센스 연동 점검 v1.105.0
+- 요청: 운영자 '애드센스 5차 재요청(12월 29일 가능)을 앞두고 아직 반영 안 된 4가지를 수정 … 화면·기능은 깨지면 안 되고, 승인 후 되돌리기 쉽게 설정/플래그로 분리'
+- 원인·변경:
+  1. **/rental/ 색인 제외** — 원인: `rental_noindex` 는 11-27 에 '본문이 얇은 임대 공고만' 빼는 스위치로 만들어져, 자격 기준을 읽은 공고 33쪽(SH-315155·SH-315491 등)은 설계대로 noindex 없이 sitemap 에 남아 있었음(고장이 아니라 범위가 좁았음). GitHub Pages 는 X-Robots-Tag 같은 응답 머리를 넣을 수 없어 HTML 메타로만 가능. 변경: 새 스위치 `rental_noindex_all` — 켜면 /rental/ 아래 모든 페이지(모아 보기·기관별 목록 6쪽·공고 75쪽)에 `<meta name="robots" content="noindex, follow">` 를 달고 sitemap 에서 뺌. 페이지·앱 안 링크는 그대로. 끄면 예전(얇은 공고만)으로
+  2. **/analysis/ 루트** — 원인: 폴더에 앱이 읽는 index.json 만 있어 GitHub Pages 가 폴더 주소에 그 JSON 을 내보냄. 변경: 새 스위치 `analysis_root` — 폴더 주소에 사람이 읽는 리포트 목록 페이지(index.html, 심사 동안 noindex·sitemap 제외)를 둠. index.json 은 앱이 쓰므로 그대로 두고 robots.txt 에 `Disallow: /analysis/index.json` 추가. `Disallow: /analysis/` 는 넣지 않음 — 폴더를 막으면 검색엔진이 하위 페이지의 noindex 를 읽지 못해 오히려 주소가 색인에 남을 수 있음
+  3. **콘텐츠 보강** — `deposit_more`: /guide/deposit/ 에 지역별 기준·가상 사례 4건·자주 틀리는 사례 7건·신청 전 확인 순서 추가(1,735자 → 4,000자대, 공백 제외 3,000자 이상). 금액은 「주택공급에 관한 규칙」 별표 2 그대로(앱의 ACCOUNT_DEPOSIT 과 같은지 시험으로 고정). `trust_more`: /about/operator/ 에 데이터 수집·검증 방법·업데이트 주기·정정 원칙(441자 → 2,000자대), /contact/ 문의·오류 제보 페이지 새로 만듦(404 였음), 운영자 소개에서 링크
+  4. **애드센스 연동 점검** — 확인 결과 저장소의 모든 페이지(740쪽) `<head>` 에 계정 확인 메타 태그(google-adsense-account)가 하나씩 있고, 광고 스크립트(adsbygoogle.js)를 고정으로 넣은 페이지는 첫 화면을 포함해 없음(첫 화면 앱은 features.ads 가 켜지고 adsense_client 가 있을 때만 스크립트를 불러옴 — 지금은 둘 다 꺼짐·빈 값). 즉 연동 방식은 이미 '메타 태그 + ads.txt' 로 같음. 바꾼 것 없이 이 상태를 시험으로 고정(색인 대상 전 페이지 메타 1개·고정 스크립트 0개·ads false). `"ads": false`·ads.txt 그대로
+- 파일: tools/seo_pages.py, tools/build_static.py, docs/config.json, docs/robots.txt, tests/test_adsense_review5_20261226.py, docs/sitemap.xml, docs/rental/**(33쪽), docs/analysis/index.html, docs/guide/deposit/index.html, docs/about/operator/index.html, docs/contact/index.html, docs/changelog.json, VERSIONS.md, FEATURES.md, HANDOFF.md, WORK.md
+- 확인: pytest 통과(새 시험 8건), 정적 페이지 검사(tools.qa.seo_static) 통과 — 깨진 링크 0·sitemap 빠짐 0, regress 1,365쪽 오류 0. sitemap 74 → 42개(/rental/ 33개 빠지고 /contact/ 1개 더함, /notice/·/analysis/ 0). 스위치 네 개를 한 커밋에 올림(같은 파일을 함께 고쳐 나누지 못함 — 스위치는 따로 끌 수 있음). 배포 주소 확인은 다음 항목
+- 기능: rental_noindex_all · analysis_root · trust_more · deposit_more
+- 버전: v1.105.0
+- 백업: backup/20261226-1006
+
 ## 2026-12-26 08:23 · 아침 자동 고치기 12-26 — 올린 것 없음 (기록만)
 - 요청: 아침 자동 고치기
 - 변경: 코드 변경 없음. 예약 수집(05:30·06:50)이 또 안 돌아 07:22 청약 수집을 손으로 시작(07:44 성공), 임대 수집 5개를 하나씩 손 실행(LH 는 첫 번째 ConnectTimeout 실패 뒤 두 번째 성공, SH·GH·민간임대·지방 공사 성공)

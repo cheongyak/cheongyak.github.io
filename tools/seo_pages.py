@@ -31,8 +31,18 @@ GUIDES = ROOT / "tools" / "guides"
 KEEP_DAYS = 365   # 마감 공고 페이지 보관 (archive/past.json 의 1년 보관 규칙과 같게)
 SITEMAP_CLOSED_DAYS = 30   # 기능 sitemap_recent: 마감 공고는 마지막 일정(당첨자 발표·접수 마감) 뒤 이 날수까지만 sitemap 에
 NOINDEX = '<meta name="robots" content="noindex, follow">'   # 기능 rental_noindex
+def RENTAL_ALL() -> bool:
+    """기능 rental_noindex_all (2026-12-26 운영자: 애드센스 5차 재요청 전 — /rental/ 전부를 검색엔진에서 빼기). 켜면 /rental/ 아래 모든 페이지(모아 보기·기관별 목록·공고)에
+    noindex, follow 를 달고 sitemap 에서 뺀다. 끄면 예전처럼 본문이 얇은 공고만(기능 rental_noindex). config.json 에 적혀 있을 때만 켜진 것으로 본다(없으면 꺼짐)."""
+    try:
+        return json.loads((DOCS / "config.json").read_text(encoding="utf-8")).get("features", {}).get("rental_noindex_all") is True
+    except Exception:
+        return False
+
+
 SITEMAP_SKIP: set = set()   # build_all 이 채운다 — sitemap 에서 뺄 공고 페이지 경로
-CONTENT_DATE = "2026-12-13"   # 가이드·신뢰 페이지 글을 고친 날 (sitemap lastmod) — 글을 고치면 함께 바꾼다
+CONTENT_DATE = "2026-12-13"
+CONTENT_DATES = {"guide/deposit/": "2026-12-26"}   # 글마다 따로 고친 날 (없으면 CONTENT_DATE) — 2026-12-26 예치금 가이드 보강   # 가이드·신뢰 페이지 글을 고친 날 (sitemap lastmod) — 글을 고치면 함께 바꾼다
 MARK_A, MARK_B = "<!--seo:start-->", "<!--seo:end-->"
 
 APPLY_URL = "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo={0}&pblancNo={0}"
@@ -106,6 +116,42 @@ SCORE_EXTRA = (
     "같은 사람이 혼인해 배우자와 자녀 1명이 생기면 부양가족이 2명이 되어 15점이 되고, 합계는 36점이 돼요.</p>"
     "<p><b>자주 틀리는 점:</b> 무주택기간을 청약통장 가입일부터 세는 경우, 부모님을 등본에 올린 지 3년이 안 됐는데 부양가족으로 넣는 경우, 배우자가 따로 사는데 빼 버리는 경우가 많아요. "
     "가점을 잘못 넣어 당첨되면 부적격 처리되고 일정 기간 청약이 제한될 수 있어 청약홈의 가점 계산 화면으로 한 번 더 확인하는 게 좋아요.</p></section>")
+DEPOSIT_MORE = (   # 기능 deposit_more (2026-12-26 운영자: /guide/deposit/ 가 가이드 중 가장 짧음 — 지역별 기준·사례·자주 틀리는 사례 보강). 금액은 별표 2 그대로
+    '<section class="card doc"><h2>지역별로 다시 보면</h2>'
+    "<p>별표 2는 신청자가 사는 곳을 세 묶음으로 나눠요. 아래 금액은 공고일 현재 통장에 들어 있어야 하는 금액이에요.</p>"
+    '<ul class="doclist">'
+    "<li><b>서울특별시·부산광역시에 사는 사람</b> — 전용 85㎡ 이하 300만원, 102㎡ 이하 600만원, 135㎡ 이하 1,000만원, 모든 면적 1,500만원</li>"
+    "<li><b>그 밖의 광역시(대구·인천·광주·대전·울산)에 사는 사람</b> — 85㎡ 이하 250만원, 102㎡ 이하 400만원, 135㎡ 이하 700만원, 모든 면적 1,000만원</li>"
+    "<li><b>특별시와 광역시가 아닌 지역(경기도의 시·군 등)에 사는 사람</b> — 85㎡ 이하 200만원, 102㎡ 이하 300만원, 135㎡ 이하 400만원, 모든 면적 500만원</li></ul>"
+    "<p>면적은 '그 면적 이하의 주택에 신청할 수 있다'는 뜻이에요. 그래서 큰 면적 칸의 금액을 채우면 그보다 작은 면적에는 모두 신청할 수 있어요. "
+    "같은 단지 안에서도 주택형마다 전용면적이 다르니, 신청하려는 주택형의 전용면적을 공고문 공급대상 표에서 먼저 확인하세요.</p></section>"
+    '<section class="card doc"><h2>사례로 보는 예치금 (가상 사례)</h2>'
+    '<ul class="doclist">'
+    "<li><b>대전에 사는 지훈 씨, 통장에 300만원</b> — 대전은 '그 밖의 광역시'예요. 85㎡ 이하 기준 250만원은 넘지만 102㎡ 이하 기준 400만원에는 모자라요. 어느 지역 단지에 신청하든 전용 85㎡ 이하 주택형까지만 예치금 조건을 채워요.</li>"
+    "<li><b>수원에 사는 서연 씨, 통장에 500만원</b> — 수원은 특별시·광역시가 아닌 지역이에요. 모든 면적 기준 500만원을 채웠으니, 서울 단지든 경기 단지든 면적과 관계없이 예치금 조건을 채워요.</li>"
+    "<li><b>서울에 사는 민수 씨, 통장에 600만원</b> — 서울 기준으로 102㎡ 이하까지 신청할 수 있어요. 전용 114㎡ 주택형은 135㎡ 이하 기준 1,000만원이 필요해서 400만원이 모자라요.</li>"
+    "<li><b>경기도에서 서울로 이사한 하윤 씨, 통장에 200만원</b> — 경기도에 살 때는 85㎡ 이하 기준 200만원을 채웠지만, 공고일 현재 주민등록이 서울이면 300만원이 필요해요. 다음 공고가 나오기 전에 100만원을 더 넣어 두어야 해요.</li></ul>"
+    "<p>사례의 이름과 금액은 설명을 위해 지어낸 것이에요. 예치금은 조건 가운데 하나일 뿐이고, 가입기간(수도권 1년·수도권 밖 6개월·투기과열지구·청약과열지역 2년)도 따로 채워야 1순위가 돼요.</p></section>"
+    '<section class="card doc"><h2>자주 틀리는 사례</h2>'
+    '<ul class="doclist">'
+    "<li><b>단지가 있는 지역의 기준을 본다</b> — 예치금은 집이 지어지는 곳이 아니라 공고일 현재 내 주민등록상 거주지 기준이에요(별표 2 비고). 인천에 살면서 서울 단지에 신청해도 인천 기준을 봐요.</li>"
+    "<li><b>공고가 난 뒤에 돈을 넣는다</b> — 순위는 입주자모집공고일 현재로 판단해요. 공고가 나온 뒤에 넣은 돈은 그 공고의 1순위 판단에 쓰이지 않아요.</li>"
+    "<li><b>작은 면적 금액만 채우고 큰 면적에 신청한다</b> — 전용 85㎡를 넘는 주택형은 102㎡ 이하·135㎡ 이하·모든 면적 칸의 금액이 필요해요. 주택형 이름의 숫자(예: 84A, 101B)가 전용면적이에요.</li>"
+    "<li><b>이사한 뒤 기준이 올라간 것을 놓친다</b> — 그 밖의 지역에서 광역시로, 광역시에서 서울·부산으로 옮기면 같은 면적이라도 필요한 금액이 커져요.</li>"
+    "<li><b>예치금만 채우면 1순위라고 생각한다</b> — 가입기간이 지나야 하고, 투기과열지구·청약과열지역에서는 세대주일 것, 과거 5년 안에 당첨자가 나온 세대가 아닐 것, 2주택 이상 소유 세대가 아닐 것도 함께 봐요(제28조제1항).</li>"
+    "<li><b>공공분양에도 이 표를 적용한다</b> — 공공분양(국민주택)은 예치금이 아니라 가입기간과 납입 횟수로 1순위를 보고(제27조제1항), 당첨자는 납입 인정 금액 등으로 정해요.</li>"
+    "<li><b>특별공급은 통장이 필요 없다고 생각한다</b> — 민영주택의 여러 특별공급은 가입 6개월이 지나고 예치금을 채워야 해요(제48조). 유형마다 다르니 공고문의 특별공급 신청자격 표를 확인하세요.</li></ul></section>"
+    '<section class="card doc"><h2>신청 전 확인 순서</h2>'
+    '<ol class="doclist">'
+    "<li>공고일 현재 내 주민등록상 주소가 세 묶음 중 어디인지 확인해요.</li>"
+    "<li>신청할 주택형의 전용면적을 공고문에서 확인하고, 표에서 필요한 금액을 찾아요.</li>"
+    "<li>공고일 현재 통장 잔액이 그 금액 이상인지, 가입기간이 지났는지 확인해요.</li>"
+    "<li>공고문 첫 부분에서 투기과열지구·청약과열지역인지, 1순위 가입기간을 늘려 공고했는지 확인해요.</li>"
+    "<li>청약홈에서 청약통장 순위확인서를 발급해 실제 순위를 확인해요.</li></ol>"
+    "<p>2순위로 신청할 때는 예치금 기준을 보지 않고 공고일 현재 청약통장에 가입되어 있으면 돼요(제11조). 다만 1순위에서 모집 세대가 다 차면 2순위까지 차례가 오지 않으니, 관심 있는 면적의 예치금은 미리 채워 두는 편이 좋아요.</p>"
+    "<p>청약패스 앱에 사는 지역과 통장 잔액·가입일을 넣으면 공고마다 예치금과 가입기간 조건을 채우는지 판정해 보여 줘요. 판정은 참고용이고, 공고마다 다른 조건은 모집공고문이 우선해요.</p></section>"
+)
+
 DEPOSIT_EXTRA = (
     '<section class="card doc"><h2>예치금 표 읽는 법</h2>'
     "<p>예치금은 공고가 난 단지의 위치가 아니라 <b>내가 공고일 현재 주민등록상 사는 지역</b>을 기준으로 봐요. 표에서 내 거주 지역 열과, 신청하려는 주택의 전용면적 행이 만나는 칸의 금액 이상이 "
@@ -1440,6 +1486,8 @@ def rental_build(write) -> list:
         allr[org] = ns
         for n in ns:
             t, d, b, h, c = rental_page(org, n)
+            if RENTAL_ALL() and NOINDEX not in h:   # 기능 rental_noindex_all: 심사 동안 임대 공고 페이지 전부 색인 제외 (페이지·링크는 그대로)
+                h += NOINDEX
             if NOINDEX in h:
                 SITEMAP_SKIP.add(f"rental/{org}/{rent_slug(n)}/")
             out.append(write(f"rental/{org}/{rent_slug(n)}/", t, d, b, h, c, TODAY))
@@ -1449,7 +1497,9 @@ def rental_build(write) -> list:
                 + ps(RENT_ORG_INTRO.get(org, "") if feature("rental_rich") else "")
                 + (f'<ul class="doclist linklist">{li}</ul>' if ns or not feature("rental_rich") else ps("지금은 모인 공고가 없어요. 새 공고가 올라오면 이 페이지에 실려요."))
                 + rent_list_extra(org, ns, srcs[org]))
-        out.append(write(f"rental/{org}/", f"{label} 임대주택 공고 모아 보기", f"{label} 임대주택 공고 {len(ns)}건 — 자격·임대조건·일정", body, "", [("/", "홈"), ("/rental/", "임대 공고"), (None, label)], TODAY))
+        if RENTAL_ALL():
+            SITEMAP_SKIP.add(f"rental/{org}/")
+        out.append(write(f"rental/{org}/", f"{label} 임대주택 공고 모아 보기", f"{label} 임대주택 공고 {len(ns)}건 — 자격·임대조건·일정", body, NOINDEX if RENTAL_ALL() else "", [("/", "홈"), ("/rental/", "임대 공고"), (None, label)], TODAY))
     tot = sum(len(v) for v in allr.values())
     body = ("<h1>임대 공고 모아 보기</h1>"
             + ps(f"LH·SH·GH·지방 공사의 공공임대와 공공지원 민간임대 공고 {tot}건을 기관별로 모았어요. 행복주택·국민임대·영구임대·매입임대·전세임대처럼 유형마다 신청 자격과 임대료 구조가 달라요.",
@@ -1458,7 +1508,9 @@ def rental_build(write) -> list:
             + rent_open_list(allr)
             + rent_list_extra(None, [n for v in allr.values() for n in v], [x for v in srcs.values() for x in v])
             + (ps("제도 설명: " + " · ".join(x for x in (glink("public-rental", "공공임대 기본"), glink("private-rental", "공공지원 민간임대")) if x)) if feature("rental_rich") else ""))
-    out.append(write("rental/", "임대 공고 모아 보기 — LH·SH·GH·지방 공사·민간임대", f"공공임대·공공지원 민간임대 공고 {tot}건의 자격·임대조건·일정", body, "", [("/", "홈"), (None, "임대 공고")], TODAY))
+    if RENTAL_ALL():
+        SITEMAP_SKIP.add("rental/")
+    out.append(write("rental/", "임대 공고 모아 보기 — LH·SH·GH·지방 공사·민간임대", f"공공임대·공공지원 민간임대 공고 {tot}건의 자격·임대조건·일정", body, NOINDEX if RENTAL_ALL() else "", [("/", "홈"), (None, "임대 공고")], TODAY))
     return out
 
 
@@ -1535,6 +1587,7 @@ def about_pages(eng: dict) -> list[tuple]:
         f"청약패스는 {('운영자 ' + e(who) + josa(who, '이', '가') + ' ') if who else '운영자 한 사람이 '}개인으로 만들고 운영하는 청약 정보 서비스예요. 청약홈(한국부동산원)·LH·국토교통부 같은 공공기관이나 건설사·분양대행사와 관계가 없고, 특정 단지 홍보나 분양 대가를 받지 않아요.",
         "청약 공고문은 수십 쪽 분량이라 내가 넣을 수 있는지, 당첨되면 얼마가 필요한지, 시세와 비교해 어떤지를 한눈에 알기 어려워요. 청약패스는 공고문과 공공 데이터를 매일 모아 이 세 가지를 공고마다 정리하려고 만들었어요.",
         "판정 규칙은 법령과 모집공고문 원문으로 검증하고, 틀린 곳을 알려 주시면 원문과 대조해 고친 뒤 정정 기록을 남겨요."))
+          + (OPERATOR_MORE(judge) if feature("trust_more") else "")
           + sec(None, "연락처", ps(f"문의·오류 제보: {mailto}", "개인정보 관련 문의는 <a href=\"/privacy/\">개인정보처리방침</a>의 개인정보 보호책임자에게 하실 수 있어요."))
           + sec(None, "더 알아보기", '<ul class="doclist linklist"><li><a href="/about/policy/">판정·편집 원칙과 정정 기록</a></li><li><a href="/about/sources/">데이터 출처</a></li><li><a href="/story/">만든 이유</a></li><li><a href="/terms/">이용약관</a></li></ul>'))
     pol = ("<h1>판정·편집 원칙</h1>"
@@ -1567,9 +1620,57 @@ def about_pages(eng: dict) -> list[tuple]:
                ("청약패스 판정 엔진", "위 자료와 사용자가 넣은 조건으로 자격·가점·필요 자금을 계산해요. 계산 결과는 참고용 추정이에요.")]) + "</ul>")
            + sec(None, "갱신과 보관", ps("청약 공고는 매일 새벽 다시 모으고, 공고 페이지도 그때 다시 만들어요. 마감된 공고는 1년 동안 결과(경쟁률·당첨 가점)와 함께 보관한 뒤 지워요.",
                                          "자료가 늦게 갱신되거나 수집이 멈추면 화면에 '데이터 갱신 지연'을 알리고, 검증에서 다른 값이 나오면 '데이터 확인 필요'를 붙여요.")))
-    return [("about/operator/", "운영자 소개", "청약패스 운영자 소개, 연락처, 서비스 독립성", op, [("/", "홈"), ("/about/", "이용 안내"), (None, "운영자 소개")]),
+    extra_pages = []
+    if feature("trust_more"):   # 기능 trust_more (2026-12-26 운영자: /contact/ 가 404 — 문의 안내 페이지)
+        con = ("<h1>문의·오류 제보</h1>" + ps("청약패스에 궁금한 점이 있거나 화면의 내용이 모집공고문과 다르면 알려 주세요. 운영자가 직접 읽고, 원문과 대조해 확인해요.")
+               + sec(None, "연락 방법", ps(f"이메일: {mailto}", "앱의 이용 안내 화면에 있는 '문의하기'로도 보낼 수 있어요. 전화 상담이나 방문 상담은 하지 않아요."))
+               + sec(None, "오류를 알려 주실 때", '<ul class="doclist"><li><b>어느 공고인지</b> — 단지 이름이나 공고 번호(주택관리번호), 또는 보고 계신 페이지 주소</li>'
+                     "<li><b>어느 값이 다른지</b> — 화면에 보인 값과, 모집공고문에 적힌 값(가능하면 공고문의 쪽 번호나 항목 이름)</li>"
+                     "<li><b>언제 보셨는지</b> — 공고는 매일 새벽 다시 모으기 때문에 날짜를 알면 원인을 빨리 찾을 수 있어요</li></ul>"
+                     + ps("주민등록번호·계좌번호·청약통장 번호 같은 개인정보는 적지 마세요. 판정에 넣은 내 조건은 내 기기에만 저장되고 운영자는 볼 수 없으니, 판정이 이상하면 어떤 조건을 넣었는지 간단히 적어 주세요."))
+               + sec(None, "제보를 받으면 이렇게 해요", '<ol class="doclist"><li>모집공고문 원문과 수집한 데이터·화면을 대조해, 데이터가 틀렸는지 표기가 헷갈리는지 가려요.</li>'
+                     "<li>틀린 것이 확인되면 그 공고의 원문 값을 검증 자료에 넣고, 같은 실수가 다시 생기지 않게 검사를 추가한 뒤 고쳐요.</li>"
+                     '<li>판정이나 숫자가 바뀌는 수정은 <a href="/about/policy/">판정·편집 원칙</a>의 정정 기록에 무엇이 어떻게 달라졌는지 남겨요.</li></ol>'
+                     + ps("청약 자격의 최종 판단은 사업주체와 청약홈(한국부동산원)·공급기관이 해요. 개별 신청에 대한 자격 확정이나 법률 상담은 드리지 못해요. 공고문에 적힌 문의처나 청약홈 고객센터에 함께 확인하세요."))
+               + sec(None, "그 밖의 문의", ps('개인정보에 관한 문의·열람·삭제 요청은 <a href="/privacy/">개인정보처리방침</a>의 개인정보 보호책임자에게 하실 수 있어요.',
+                                         "청약패스는 특정 단지의 홍보·분양 대행을 하지 않고, 대가를 받고 공고의 판정이나 등급을 바꾸지 않아요."))
+               + sec(None, "더 알아보기", '<ul class="doclist linklist"><li><a href="/about/operator/">운영자 소개</a></li><li><a href="/about/policy/">판정·편집 원칙과 정정 기록</a></li><li><a href="/about/sources/">데이터 출처</a></li><li><a href="/guide/">청약 가이드</a></li></ul>'))
+        extra_pages.append(("contact/", "문의·오류 제보", "청약패스 문의 방법과 오류 제보 안내 — 제보를 받으면 모집공고문 원문과 대조해 고치고 정정 기록을 남겨요", con, [("/", "홈"), ("/about/", "이용 안내"), (None, "문의·오류 제보")]))
+        op = op.replace('<li><a href="/about/policy/">판정·편집 원칙과 정정 기록</a></li>', '<li><a href="/contact/">문의·오류 제보 안내</a></li><li><a href="/about/policy/">판정·편집 원칙과 정정 기록</a></li>', 1)
+    return extra_pages + [("about/operator/", "운영자 소개", "청약패스 운영자 소개, 데이터 수집·검증 방식, 업데이트 주기, 정정 원칙, 연락처", op, [("/", "홈"), ("/about/", "이용 안내"), (None, "운영자 소개")]),
             ("about/policy/", "판정·편집 원칙", "청약패스 판정·등급 기준, 검증 방법, 편집 원칙과 정정 기록", pol, [("/", "홈"), ("/about/", "이용 안내"), (None, "판정·편집 원칙")]),
             ("about/sources/", "데이터 출처", "청약홈·모집공고문·국토부 실거래가·법령 등 청약패스가 쓰는 데이터와 갱신 주기", src, [("/", "홈"), ("/about/", "이용 안내"), (None, "데이터 출처")])]
+
+
+def OPERATOR_MORE(judge: dict) -> str:
+    """운영자 소개 보강 (기능 trust_more, 2026-12-26 운영자: 데이터 수집·검증 방식, 업데이트 주기, 정정 원칙을 구체적으로). 내용은 /about/policy/·/about/sources/ 와 같은 사실."""
+    tot, ok = judge.get("total"), judge.get("passed")
+    jl = f"(최근 {tot:,}건 중 {ok:,}건 일치)" if isinstance(tot, int) and isinstance(ok, int) else ""
+    return (sec(None, "데이터를 모으는 방법", '<ul class="doclist">'
+                "<li><b>분양 공고</b> — 청약홈(한국부동산원) 분양정보에서 공고·일정·주택형별 분양가·공급 세대수·경쟁률을 매일 새벽 받아요.</li>"
+                "<li><b>모집공고문 원문</b> — 공고마다 붙은 공고문 파일을 받아 거주 요건·세대주 요건·재당첨·전매 제한·계약금 비율·소득·자산 기준 표를 읽어요. 화면에는 읽은 값과 함께 원문 문장을 보여 줘요.</li>"
+                "<li><b>임대 공고</b> — LH·SH·GH·지방 공사·민간임대 공고 게시판에서 일정·임대조건·계층별 자격을 모으고 공고문을 함께 읽어요.</li>"
+                "<li><b>시세</b> — 국토교통부 실거래가의 아파트 매매 거래로 추정 시세를 계산해요. 이 값은 청약패스의 추정이에요.</li>"
+                "<li><b>법령</b> — 국가법령정보센터의 「주택공급에 관한 규칙」 본문과 별표(가점표·예치금 등)를 기준으로 삼아요.</li></ul>"
+                + ps('공고문에서 읽지 못한 값은 지어내지 않아요. 읽지 못했으면 \'공고문 확인\'으로, 법령 기준으로 미루어 본 값은 \'추정\'으로 표시해요. 자세한 출처는 <a href="/about/sources/">데이터 출처</a>에 있어요.'))
+            + sec(None, "검증하는 방법", '<ul class="doclist">'
+                  f"<li><b>판정 검증 사례</b> — 판정 규칙마다 기준 이하·초과, 날짜 하루 전후 같은 경계값 사례를 공고문·법령 표로 따로 계산해 두고 화면 판정과 매일 대조해요{(' ' + jl) if jl else ''}.</li>"
+                  "<li><b>공고문 원문과 앱 수치 대조</b> — 매일 모은 공고문의 소득 기준표·예치금 표·자산 기준·분양가를 앱이 쓰는 수치와 대조해요. 다르면 그 공고에 '데이터 확인 필요'를 붙이고 원문을 직접 읽어 고쳐요.</li>"
+                  "<li><b>원문을 직접 읽은 확인 자료</b> — 공고문 원문을 직접 읽어 확인한 값을 따로 보관하고, 자동으로 읽은 값이 그것과 같은지 매번 검사해요.</li>"
+                  "<li><b>자동 점검</b> — 날짜 순서, 금액 범위, 규제 조합, 시세 근거 건수 같은 항목을 모든 공고에 대해 매 수집마다 검사해요.</li></ul>"
+                  + ps('검증 결과는 앱 이용 안내의 \'데이터 검증 현황\'에 공개해요. 하나라도 다르면 운영자에게 알림이 가고, 다른 일보다 먼저 처리해요. 기준과 등급 계산은 <a href="/about/policy/">판정·편집 원칙</a>에 적어 두었어요.'))
+            + sec(None, "업데이트 주기", '<ul class="doclist">'
+                  "<li><b>분양·임대 공고와 공고 페이지</b> — 매일 새벽 다시 모으고 다시 만들어요. 화면에 마지막 갱신 시각을 보여 줘요.</li>"
+                  "<li><b>법령</b> — 매주 원문을 다시 받아 앱이 쓰는 기준표와 대조해요.</li>"
+                  "<li><b>가이드 글</b> — 법령이나 제도가 바뀌면 고치고, 글마다 고친 날을 적어요.</li>"
+                  "<li><b>마감된 공고</b> — 1년 동안 결과(경쟁률·당첨 가점)와 함께 보관한 뒤 지워요.</li></ul>"
+                  + ps("자료가 늦게 갱신되거나 수집이 멈추면 화면에 '데이터 갱신 지연'을 알려요. 그때는 청약홈과 모집공고문에서 일정을 직접 확인하세요."))
+            + sec(None, "틀린 내용을 고치는 원칙", '<ol class="doclist">'
+                  "<li>제보를 받거나 검증에서 다른 값이 나오면, 모집공고문 원문과 수집한 데이터·화면을 대조해 원인이 데이터인지 표기인지 가려요.</li>"
+                  "<li>원문에서 확인한 값을 검증 자료에 넣고, 같은 오류가 다시 생기지 않게 검사를 추가한 뒤 고쳐요.</li>"
+                  "<li>판정이나 숫자가 바뀌는 수정은 무엇이 어떻게 달라졌는지 정정 기록과 업데이트 내역에 날짜·버전과 함께 남겨요. 조용히 바꾸지 않아요.</li>"
+                  "<li>확인이 끝나지 않은 공고에는 '데이터 확인 필요'를 붙여 두고, 확인되지 않은 값을 확정된 것처럼 보여 주지 않아요.</li></ol>"
+                  + ps("청약패스의 판정과 등급은 참고용이에요. 청약 자격의 최종 판단은 사업주체와 청약홈·공급기관이 하니, 신청 전에 모집공고문 원문을 꼭 확인하세요.")))
 
 
 # ── 첫 화면 (앱이 뜨기 전 일반 HTML) ─────────────────────────────────────────────
@@ -1691,15 +1792,28 @@ def build_all() -> list[tuple[str, str]]:
         shutil.rmtree(ad)
     ANALYSIS_IDS.clear()
     ANALYSIS_IDS.update(nid for nid, r in recs.items() if analysis_ok(r, eng))
+    an_list: list = []
     for nid in sorted(ANALYSIS_IDS):
         t, d, b, h, c = analysis_page(nid, recs[nid], eng, min(upd, TODAY))
         if feature("review_seo"):   # 기능 review_seo (2026-12-13 운영자: 광고 심사 동안 자동 생성 페이지를 검색 노출에서 뺌) — 페이지·링크는 그대로, 색인만 막는다
             h += NOINDEX
             SITEMAP_SKIP.add(f"analysis/{nid}/")
         out.append(write(f"analysis/{nid}/", t, d, b, h, c, min(upd, TODAY)))
+        an_list.append((nid, t))
         if f"notice/{nid}/" in SITEMAP_SKIP:   # 오래된 마감 공고는 공고 페이지와 같이 sitemap 에서 뺀다
             SITEMAP_SKIP.add(f"analysis/{nid}/")
     if ANALYSIS_IDS:   # 앱 상세 화면이 리포트가 있는 공고에만 링크를 보이게
+        # 기능 analysis_root (2026-12-26 운영자: /analysis/ 주소가 index.json 을 그대로 내보내 검색엔진에 JSON 이 노출됨) — 폴더 주소에는 사람이 읽는 목록 페이지를 둔다.
+        #   GitHub Pages 는 index.html 이 있으면 그것을 먼저 내보낸다. 앱이 읽는 index.json 은 그대로 두고 robots.txt 에서 막는다. 심사 동안(review_seo)은 noindex.
+        if feature("analysis_root"):
+            li = "".join(f'<li><a href="/analysis/{e(i)}/"><b>{e(re.sub(r" [—|-] .*$", "", t_))}</b></a></li>' for i, t_ in an_list)
+            body_ = ("<h1>단지 분석 리포트</h1>" + ps(f"접수 예정·접수 중인 분양 공고 {len(an_list)}곳의 분석 리포트예요. 리포트마다 모집공고문과 국토교통부 실거래가를 근거로 분양가·추정 시세·필요 자금·신청 자격의 핵심을 정리했어요.",
+                                               "추정 시세와 등급은 이 서비스의 추정이고 확정 수익이 아니에요. 신청 전에 모집공고문 원문을 꼭 확인하세요.")
+                     + sec(None, "리포트 목록", f'<ul class="doclist linklist">{li}</ul>')
+                     + '<p class="small"><a href="/notice/">청약 공고 모아 보기</a> · <a href="/guide/">청약 가이드</a> · <a href="/about/policy/">판정·편집 원칙</a></p>')
+            if feature("review_seo"):
+                SITEMAP_SKIP.add("analysis/")
+            out.append(write("analysis/", "단지 분석 리포트 모아 보기", f"분양 공고 {len(an_list)}곳의 분양가·추정 시세·필요 자금 분석 리포트", body_, NOINDEX if feature("review_seo") else "", [("/", "홈"), (None, "단지 분석 리포트")], min(upd, TODAY)))
         (ad / "index.json").write_text(json.dumps({"updated": upd, "ids": sorted(ANALYSIS_IDS)}, ensure_ascii=False), encoding="utf-8")
     for nid, r in recs.items():
         t, d, b, h, c = notice_page(nid, r, recs, eng)

@@ -375,6 +375,8 @@ def seo_main(pages: dict) -> None:
         if k in pages:
             t, d, b = pages[k]
             ls = [seo_pages.glink(x) for x in more if seo_pages.glink(x)]
+            if k == "guide/deposit/" and feature("deposit_more"):
+                extra = seo_pages.DEPOSIT_MORE + extra
             pages[k] = (t, d, b + extra + (f'<p class="small">더 자세한 설명: {" · ".join(ls)}</p>' if ls else ""))
     gidx = [(f"guide/{g['slug']}/", g["title"], g["desc"]) for g in guides] + [(k, t, d) for k, (t, d, _) in pages.items() if k.startswith("guide/")]
     if gidx:
@@ -389,7 +391,7 @@ def seo_main(pages: dict) -> None:
         out_p.parent.mkdir(parents=True, exist_ok=True)
         crumbs = [("/", "홈"), ("/guide/", "청약 가이드"), (None, t)] if slug.startswith("guide/") and slug != "guide/" else [("/", "홈"), (None, t)]
         out_p.write_text(page(slug, t, d, body, "", crumbs), encoding="utf-8")
-        lm[slug] = seo_pages.CONTENT_DATE if slug.startswith("guide") else TODAY
+        lm[slug] = seo_pages.CONTENT_DATES.get(slug, seo_pages.CONTENT_DATE) if slug.startswith("guide") else TODAY
     urls = [("", TODAY, "daily", "1.0")] + [(s, lm[s], "weekly" if s.startswith("guide") else "monthly", "0.7" if s.startswith("guide") else "0.5") for s in pages]
     review = seo_pages.feature("review_seo")   # 기능 review_seo: 자동 생성 공고·분석 페이지(/notice/*, /analysis/*)는 sitemap 에 싣지 않는다 (페이지·링크는 그대로)
     for s, m in out:
