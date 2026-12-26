@@ -1,10 +1,16 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "page_cap": 300,
- "notices": 59,
+ "notices": 58,
  "with_problem": 0,
  "kinds": {},
- "errors": [],
+ "errors": [
+  {
+   "notice": "2026000618",
+   "name": "의왕역 한신더휴(조합원 취소분)",
+   "error": "RemoteProtocolError: Server disconnected without sending a response."
+  }
+ ],
  "results": [
   {
    "notice": "2026000652",
@@ -96,7 +102,7 @@
     "residence": {
      "area": "서울특별시",
      "months": 24,
-     "since": null
+     "since": "2024-12-24"
     }
    },
    "fields_merged": {
@@ -108,7 +114,7 @@
     "residence": {
      "area": "서울특별시",
      "months": 24,
-     "since": null
+     "since": "2024-12-24"
     }
    },
    "fields_pdfium": {
@@ -120,7 +126,7 @@
     "residence": {
      "area": "서울특별시",
      "months": 24,
-     "since": null
+     "since": "2024-12-24"
     }
    },
    "pdfium_chars": 218499,
@@ -1980,62 +1986,7 @@
   {
    "notice": "2026000618",
    "name": "의왕역 한신더휴(조합원 취소분)",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000618&pblancNo=2026000618",
-   "attachments": 1,
-   "pdfs": 1,
-   "attachment_list": [
-    {
-     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000618&pblancNo=2026000618&atchmnflSeqNo=2042118&atchmnflSn=5",
-     "bytes": 1105131,
-     "pages": 73,
-     "chars": 163893,
-     "head": "- 1 - ■ 2026.12.03.(목) 공고한 “의왕역 한신더휴(조합원 취소분)” 입주자모집공고를 2026.12.04.(금)자로 아래와 같이 "
-    }
-   ],
-   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000618&pblancNo=2026000618&atchmnflSeqNo=2042118&atchmnflSn=5",
-   "pages": 73,
-   "pages_read": 73,
-   "chars_read": 163965,
-   "empty_pages": [],
-   "chars_per_page_min": 686,
-   "fields": {
-    "need_head": false,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 24,
-    "residence": {
-     "area": "경기도 의왕시",
-     "months": 24,
-     "since": "2024-12-02"
-    }
-   },
-   "fields_merged": {
-    "need_head": false,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 24,
-    "residence": {
-     "area": "경기도 의왕시",
-     "months": 24,
-     "since": "2024-12-02"
-    }
-   },
-   "fields_pdfium": {
-    "need_head": false,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 24,
-    "residence": {
-     "area": "경기도 의왕시",
-     "months": 24,
-     "since": "2024-12-02"
-    }
-   },
-   "pdfium_chars": 160794,
-   "problem": []
+   "error": "RemoteProtocolError: Server disconnected without sending a response."
   },
   {
    "notice": "2026000612",
@@ -3654,63 +3605,6 @@
     }
    },
    "pdfium_chars": 19403,
-   "problem": []
-  },
-  {
-   "notice": "2026910308",
-   "name": "화성 향남 롯데캐슬 시그니처",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910308&pblancNo=2026910308",
-   "attachments": 1,
-   "pdfs": 1,
-   "attachment_list": [
-    {
-     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910308&pblancNo=2026910308&atchmnflSeqNo=2043097&atchmnflSn=1",
-     "bytes": 398490,
-     "pages": 8,
-     "chars": 22744,
-     "head": "화성 향남 롯데캐슬 시그니처 - 1 - 화성 향남 롯데캐슬 시그니처 무순위 사후( ) 입주자모집공고 구글플레이스토어 애플앱스토어 청약 앱 설치 "
-    }
-   ],
-   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910308&pblancNo=2026910308&atchmnflSeqNo=2043097&atchmnflSn=1",
-   "pages": 8,
-   "pages_read": 8,
-   "chars_read": 22751,
-   "empty_pages": [],
-   "chars_per_page_min": 1593,
-   "fields": {
-    "need_head": false,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "residence": {
-     "area": null,
-     "months": 0,
-     "since": null
-    }
-   },
-   "fields_merged": {
-    "need_head": false,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "residence": {
-     "area": null,
-     "months": 0,
-     "since": null
-    }
-   },
-   "fields_pdfium": {
-    "need_head": false,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "residence": {
-     "area": null,
-     "months": 0,
-     "since": null
-    }
-   },
-   "pdfium_chars": 23295,
    "problem": []
   }
  ]
