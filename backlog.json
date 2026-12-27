@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-27",
  "items": [
   {
    "key": "issues:판정 검증 실패",
@@ -203,7 +203,7 @@
    "effort": "S",
    "status": "open",
    "first_seen": "2026-11-04",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "tries": 0,
    "pr": null,
    "success_check": null,
@@ -331,7 +331,7 @@
    "reach": 2,
    "confidence": 2,
    "effort": "S",
-   "status": "merged",
+   "status": "merged_effective",
    "first_seen": "2026-11-07",
    "last_seen": "2026-11-07",
    "tries": 0,
@@ -340,7 +340,7 @@
     "how": "PYTHONPATH=.:/tmp/cy-pytest-env/site python -m pytest -q tests/test_lh_welfare.py; 다음 lh-welfare.yml 실패 실행의 로그",
     "expect": "새 시험 2개 통과 · 실패 실행 로그에 '[목록] 대분류 … HTTP …' 줄"
    },
-   "notes": "PR 은 진단만 고침. 멈춘 데이터는 lh-welfare.yml 을 다시 돌려야 함(운영자/손 세션) · 11-08 17:52 운영자 합침(67c7c824), 기록은 손 세션이 씀"
+   "notes": "PR 은 진단만 고침. 멈춘 데이터는 lh-welfare.yml 을 다시 돌려야 함(운영자/손 세션) · 11-08 17:52 운영자 합침(67c7c824), 기록은 손 세션이 씀 · 12-27 효과 확인: 실패 실행 52035370028 로그에 '[목록] 대분류 13 1쪽 HTTP 0 · 0건'·'응답 앞부분: {\"error\": \"ConnectTimeout\"}' 줄이 남아 원인(LH 연결 시간 초과)을 바로 가릴 수 있었음"
   },
   {
    "key": "issues:수집 멈춤",
@@ -354,7 +354,7 @@
    "effort": "S",
    "status": "gone",
    "first_seen": "2026-11-07",
-   "last_seen": "2026-11-07",
+   "last_seen": "2026-12-27",
    "tries": 0,
    "pr": null,
    "success_check": null,
@@ -1144,7 +1144,7 @@
    "effort": "S",
    "status": "in_pr",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "tries": 0,
    "pr": 244,
    "success_check": {
@@ -1165,7 +1165,7 @@
    "effort": "S",
    "status": "merged_effective",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "tries": 1,
    "pr": 232,
    "success_check": {
@@ -1186,7 +1186,7 @@
    "effort": "S",
    "status": "merged_effective",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "tries": 1,
    "pr": 232,
    "success_check": {
@@ -1207,7 +1207,7 @@
    "effort": "S",
    "status": "merged_effective",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "tries": 1,
    "pr": 232,
    "success_check": {
@@ -1228,7 +1228,7 @@
    "effort": "S",
    "status": "merged_effective",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "tries": 1,
    "pr": 232,
    "success_check": {
@@ -1249,7 +1249,7 @@
    "effort": "S",
    "status": "merged_effective",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "tries": 1,
    "pr": 237,
    "success_check": {
@@ -1270,7 +1270,7 @@
    "effort": "S",
    "status": "merged_effective",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "tries": 1,
    "pr": 237,
    "success_check": {
@@ -1291,7 +1291,7 @@
    "effort": "S",
    "status": "merged_effective",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-27",
    "tries": 1,
    "pr": 237,
    "success_check": {
