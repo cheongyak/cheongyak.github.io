@@ -315,6 +315,9 @@ def parse_social(text: str, posted: str | None = None) -> dict | None:
             loc["others_check"] = "서울에 살지 않아도 서울 소재 직장·학교 등 조건(입주 후 전입)으로 신청할 수 있어요"
     # 자동차
     cars = sorted({_num(x) for x in re.findall(r"([\d,]{4,6}) ?만 ?원 이하 ?공공임대주택 자동차", t)})
+    if not cars:   # 315392·309717 유디하우스 창동: 표 '입주자 자동차가액 기준 비고 / 4,542만원 이하 행복주택 자동차가액 산정기준 적용' (2026-12-28 아침 자동 고치기)
+        if re.search(r"자동차가액 기준 ?(?:비고 ?)?[\d,]{4,6} ?만 ?원 이하 ?행복주택 자동차가액 산정기준", t):   # 표 머리 바로 뒤 금액 + 금액이 둘 이상이면 못 읽음
+            cars = sorted({_num(x) for x in re.findall(r"([\d,]{4,6}) ?만 ?원 이하 ?행복주택 자동차가액 산정기준", t)})
     car = cars[0] if len(cars) == 1 else None
     if car is None:
         issues.append(f"자동차 기준 못 읽음 {cars}")
