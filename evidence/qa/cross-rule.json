@@ -2,15 +2,15 @@
  "date": "2026-12-28",
  "listings": 251,
  "profiles": 42,
- "checks": 289025,
- "conflicts": 36,
+ "checks": 291190,
+ "conflicts": 37,
  "severity": {
-  "CRITICAL": 36,
+  "CRITICAL": 37,
   "HIGH": 0,
   "MEDIUM": 0
  },
  "rules": {
-  "LH-ELIG-002": 16,
+  "LH-ELIG-002": 17,
   "LH-MONO-001": 14,
   "LH-ELIG-001": 6
  },
@@ -26,7 +26,7 @@
    "id": "LH-SH-315688",
    "name": "2026년 3차 청년안심주택(공공임대) 입주자 모집공고",
    "profile": null,
-   "condition": "청년 총자산 33701",
+   "condition": "청년 총자산 53000",
    "actual": "계층 가능",
    "expected": "불가",
    "conflicting_fields": [
@@ -231,7 +231,7 @@
  ],
  "pageErrors": [],
  "_data": {
-  "listings": "4e790522d7fa",
+  "listings": "16425655d595",
   "code": "1994cfefe5ca"
  }
 }
