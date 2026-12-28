@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-28 10:39",
+ "updated": "2026-12-29 07:59",
  "source": "LH 청약플러스 임대 공고 (공공데이터포털 한국토지주택공사 분양임대공고 조회)",
- "count": 18,
+ "count": 19,
  "notices": [
   {
    "id": "2015122300021199",
@@ -4481,6 +4481,236 @@
      "sido": "충북",
      "sigun": "증평군",
      "quote": "신청자격 입주자 모집공고일(2026.12.14.) 현재 증평군에 거주하는 성년자인 무주택세대구성원"
+    }
+   },
+   "api": {
+    "CCR_CNNT_SYS_DS_CD": "03",
+    "SPL_INF_TP_CD": "062",
+    "UPP_AIS_TP_CD": "06",
+    "AIS_TP_CD": "09"
+   },
+   "read": {
+    "tools": [
+     "pypdf",
+     "pdfium",
+     "plumber"
+    ],
+    "conflicts": []
+   }
+  },
+  {
+   "id": "2015122300021242",
+   "name": "군포시 영구임대주택 예비입주자 모집공고(2026.12.28.)",
+   "type": "영구임대",
+   "type_code": "09",
+   "judge_type": true,
+   "region": "경기도",
+   "posted": "2026-12-28",
+   "close": "2027-01-29",
+   "status": "공고중",
+   "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021242&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+   "url_mobile": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021242&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+   "schedule": [
+    {
+     "complex": "산본가야2단지 영구임대주택",
+     "apply_start": "2027-01-25",
+     "apply_end": "2027-01-29",
+     "apply_time": "~",
+     "docs_target": null,
+     "docs_start": null,
+     "docs_end": null,
+     "winner": "2027-06-30",
+     "contract_start": null,
+     "contract_end": null
+    },
+    {
+     "complex": "산본매화1단지 영구임대주택",
+     "apply_start": "2027-01-25",
+     "apply_end": "2027-01-29",
+     "apply_time": "~",
+     "docs_target": null,
+     "docs_start": null,
+     "docs_end": null,
+     "winner": "2027-06-30",
+     "contract_start": null,
+     "contract_end": null
+    }
+   ],
+   "complexes": [
+    {
+     "name": "산본가야2단지 영구임대주택",
+     "address": "경기도 군포시 번영로 353(산본동,가야(주공)아파트)",
+     "households": 900,
+     "area": "26.37~31.59",
+     "move_in": "2020.02",
+     "heating": "지역난방"
+    },
+    {
+     "name": "산본매화1단지 영구임대주택",
+     "address": "경기도 군포시 곡란로 26(산본동,매화아파트)",
+     "households": 1340,
+     "area": "26.37~31.32",
+     "move_in": "2019.08",
+     "heating": "지역난방"
+    }
+   ],
+   "units": [
+    {
+     "complex": "산본가야2단지 영구임대주택",
+     "type": "42.68",
+     "area": 26.37,
+     "supply_area": 42.68,
+     "households": 540,
+     "now_households": 60,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "산본가야2단지 영구임대주택",
+     "type": "51.14",
+     "area": 31.59,
+     "supply_area": 51.13,
+     "households": 360,
+     "now_households": 20,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "산본매화1단지 영구임대주택",
+     "type": "41.74",
+     "area": 26.37,
+     "supply_area": 39.75,
+     "households": 745,
+     "now_households": 60,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    },
+    {
+     "complex": "산본매화1단지 영구임대주택",
+     "type": "49.19",
+     "area": 31.32,
+     "supply_area": 45.17,
+     "households": 595,
+     "now_households": 30,
+     "deposit": null,
+     "rent": null,
+     "money_note": "공고문 참조"
+    }
+   ],
+   "files": [
+    {
+     "kind": "공고문(hwp)",
+     "name": "군포시영구임대예비입주자모집공고문(2026.12.28.).hwpx",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70145499"
+    },
+    {
+     "kind": "공고문(PDF)",
+     "name": "군포시영구임대예비입주자모집공고문(2026.12.28.).pdf",
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70145500"
+    }
+   ],
+   "etc": "1. 본 공고는 군포시 내 영구임대주택 산본매화1, 산본가야2 예비입주자 모집 공고입니다.\n2. 단지별, 주택형별 중복 신청 시 모두 무효 처리됩니다.\n3. 신청 문의는 장시간 접속 지연 및 통화 대기 등의 불편이 있을 수 있사오니 자세한 내용은 모집공고문을 참고하시기 바랍니다.\n4. 신청 접수는 접수 기간 내 군포시 거주지 관할 동 행정복지센터에서 현장 접수만 가능합니다.",
+   "office": {
+    "place": null,
+    "tel": "1588-3385(군포시 행정복지센터 콜센터), 1600-1004(LH 콜센터)"
+   },
+   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70145500",
+   "notice_text": 49985,
+   "rents": [
+    {
+     "complex": "산본 매화1",
+     "type": "26",
+     "group": "가군",
+     "deposit": 2801000,
+     "rent": 55750
+    },
+    {
+     "complex": "산본 매화1",
+     "type": "26",
+     "group": "나군",
+     "deposit": 10295000,
+     "rent": 149070
+    },
+    {
+     "complex": "산본 매화1",
+     "type": "31",
+     "group": "가군",
+     "deposit": 3328000,
+     "rent": 66210
+    },
+    {
+     "complex": "산본 매화1",
+     "type": "31",
+     "group": "나군",
+     "deposit": 11909000,
+     "rent": 167550
+    },
+    {
+     "complex": "산본 가야2",
+     "type": "26",
+     "group": "가군",
+     "deposit": 2808000,
+     "rent": 55850
+    },
+    {
+     "complex": "산본 가야2",
+     "type": "26",
+     "group": "나군",
+     "deposit": 6500000,
+     "rent": 89810
+    },
+    {
+     "complex": "산본 가야2",
+     "type": "31",
+     "group": "가군",
+     "deposit": 3356000,
+     "rent": 66780
+    },
+    {
+     "complex": "산본 가야2",
+     "type": "31",
+     "group": "나군",
+     "deposit": 7772000,
+     "rent": 107380
+    }
+   ],
+   "terms": {
+    "relaxed": false,
+    "homeless_relaxed": false,
+    "homeless_max1": false,
+    "income_basis": "도시근로자 월평균소득",
+    "groups": [
+     {
+      "key": "일반",
+      "name": "일반",
+      "homeless": "household",
+      "income_pct": {
+       "1": 70,
+       "2": 60,
+       "3+": 50
+      },
+      "asset_manwon": 24500,
+      "car_manwon": 4542,
+      "age_min": null,
+      "age_max": null
+     }
+    ],
+    "quotes": {
+     "일반": {
+      "income": "지시설퇴소자) - 월평균 소득 50%이하 : 차목(일반입주자) 2. 월평균 소득기준 우대비율 적용대상(적용비율 가산항목 적용대상) - 가구원수별 가산비율 : 1인 가구 20%p, 2인 가구 10%p - 출생자녀별 가산비율 : 1명 10%p, 2명 이상 20%p ※",
+      "asset": "위 장애인) 2. 총자산 기준 세대구성원 전원이 보유하고 있는 총 자산(부동산, 자동차, 금융자산(부채반영), 일반자산) 가액 합산 기준 ( 24,500 )만원 이하 3. 자동차 기준",
+      "car": "이 보유하고 있는 개별 자동차가액 ( 4,542 )만원 이하 * 총자산 기준과"
+     }
+    },
+    "income_table_100": null,
+    "local": {
+     "name": "군포시",
+     "sido": "경기",
+     "sigun": "군포시",
+     "quote": "신청자격 입주자 모집공고일(2026.12.28.) 현재 군포시에 주민등록이 등재된 성년자인 무주택세대구성원"
     }
    },
    "api": {
