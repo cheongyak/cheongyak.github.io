@@ -1,0 +1,21 @@
+{
+  "id": "2026000534",
+  "name": "천안역 파크드림 리센트",
+  "fields": {
+    "supply_class": {"value": "민영주택", "status": "stated", "quote": "주택유형 해당지역 기타지역 규제지역여부 민영 충청남도 천안시 거주자 ... 비규제지역 / 택지유형 민간택지", "note": ""},
+    "supply_kind": {"value": "일반분양", "status": "stated", "quote": "아파트 지하 6층, 지상 최고 47층 2개동 총 267세대 중 일반분양 267세대", "note": ""},
+    "correction": {"value": null, "status": "not_stated", "quote": "", "note": "정정·변경공고 문구 없음"},
+    "need_head": {"value": false, "status": "stated", "quote": "세대주 요건 - - - 필요 - - - - / 대상자 ■ 입주자모집공고일 현재 천안시에 거주하거나 충청남도, 대전광역시, 세종특별자치시에 거주하는 만19세 이상인 분", "note": "비규제지역, 일반공급 1·2순위 세대주 요건 없음(노부모부양 특공만 세대주 필요)"},
+    "price_cap": {"value": false, "status": "stated", "quote": "비수도권 비투기과열지구 및 비청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택", "note": ""},
+    "residence_duty": {"value": 0, "status": "stated", "quote": "재당첨제한 전매제한 거주의무기간 분양가상한제 택지유형 없음 없음 없음 미적용 민간택지", "note": ""},
+    "rewin_years": {"value": 0, "status": "stated", "quote": "당첨자로 선정되더라도 「주택공급에 관한 규칙」 제54조에 따른 재당첨 제한을 적용받지 않으며", "note": ""},
+    "resale": {"value": "없음", "status": "stated", "quote": "본 주택의 전매제한은 최초 당첨자발표일로부터 적용되며 기간은 아래와 같습니다. 구분 특별공급 일반공급 전매제한기간 없음", "note": ""},
+    "account_months": {"value": 6, "status": "stated", "quote": "1순위 : 입주자저축에 가입하여 가입기간이 6개월이 경과하고 지역별·면적별 예치금액 이상 납입한 분", "note": ""},
+    "deposit_count": {"value": null, "status": "not_stated", "quote": "", "note": "민영주택, 예치금 기준만"},
+    "residence": {"value": {"area": "충청남도 천안시", "months": 0, "since": "2026-12-24", "others": ["충청남도(천안시 제외)", "대전광역시", "세종특별자치시"], "equal": false}, "status": "stated", "quote": "①지역 : 모집공고일 현재 해당지역(천안시) 거주자 → 모집공고일 현재 기타지역(충청남도, 대전광역시, 세종특별자치시) 거주자", "note": "거주기간 요건 없이 공고일(2026-12-24) 현재 거주 기준"},
+    "score_ratio": {"value": [{"over_m2": 60, "upto_m2": 85, "score_pct": 40, "lottery_pct": 60}], "status": "stated", "quote": "전용면적별 1순위 가점제/추첨제 적용비율 구분 가점제 추첨제 전용면적 60㎡ 초과 85㎡ 이하 40% 60%", "note": "84A·84B·84C만 공급"},
+    "pay_ratio": {"value": {"contract_pct": 5, "mid_pct": 60, "balance_pct": 35}, "status": "stated", "quote": "분양가격 계약금(5%) 중도금 (60%) 잔금(35%) 1차(10%) ... 6차(10%)", "note": "계약금: 계약시 500만원 + 계약 후 1개월 이내 나머지. (발코니는 10/10/80 별도)"},
+    "mc_quota": {"value": [{"name": "해당지역(천안시)", "pct": null}, {"name": "기타지역(충청남도·대전·세종)", "pct": null}], "status": "stated", "quote": "①지역 : 모집공고일 현재 해당지역(천안시) 거주자 → 모집공고일 현재 기타지역(충청남도, 대전광역시, 세종특별자치시) 거주자", "note": "비율 배정 없이 해당지역 우선 후 기타지역 순차"},
+    "special_supply": {"value": {"types": {"기관추천": 26, "다자녀가구": 26, "신혼부부": 40, "노부모부양": 8, "생애최초": 19, "신생아": 26}, "special_total": 145, "general_units": 122, "total_units": 267}, "status": "stated", "quote": "총 267세대 중 일반분양 267세대 [특별공급 145세대(기관추천 26세대, 다자녀가구 26세대, 신혼부부 40세대, 노부모부양 8세대, 생애최초 19세대, 신생아 26세대) 포함]", "note": ""}
+  }
+}

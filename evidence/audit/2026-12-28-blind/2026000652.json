@@ -1,0 +1,21 @@
+{
+  "id": "2026000652",
+  "name": "서대문포레스트힐 중앙하이츠",
+  "fields": {
+    "supply_class": {"value": "민영주택", "status": "stated", "quote": "주택유형 ... 민영 ... 투기과열지구/청약과열지역 ... 민간택지", "note": "가로주택정비사업"},
+    "supply_kind": {"value": "일반분양", "status": "stated", "quote": "총 152세대[조합원 73세대, 보류지 2세대] 중 일반분양 77세대", "note": ""},
+    "correction": {"value": null, "status": "not_stated", "quote": "", "note": "정정·변경공고 문구 없음"},
+    "need_head": {"value": true, "status": "stated", "quote": "투기과열지구 및 청약과열지역에서 공급하는 경우 아래 조건을 만족해야 1순위 신청가능 - 세대주일 것", "note": "1순위만. 2순위 세대주 요건 '-'"},
+    "price_cap": {"value": false, "status": "stated", "quote": "수도권 투기과열지구 및 청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택", "note": ""},
+    "residence_duty": {"value": 0, "status": "stated", "quote": "재당첨제한 전매제한 거주의무기간 분양가상한제 ... 10년 3년 없음 미적용", "note": ""},
+    "rewin_years": {"value": 10, "status": "stated", "quote": "당첨된 주택의 구분 적용기간(당첨자 발표일로부터) -투기과열지구에서 공급되는 주택(제1항제6호) 10년", "note": ""},
+    "resale": {"value": {"months": 36, "base": "최초 당첨자발표일(2027-01-13)부터 소유권이전등기일까지(3년 초과 시 3년)"}, "status": "stated", "quote": "본 주택의 전매제한은 최초 당첨자발표일로부터 적용 ... 전매제한기간 소유권이전등기일까지(다만, 그 기간이 3년을 초과하는 경우 3년)", "note": "당첨자발표일 2027.01.13(일정표)"},
+    "account_months": {"value": 24, "status": "stated", "quote": "주택청약종합저축 : 주택청약종합저축에 가입하여 24개월이 경과하고, 지역별·면적별 예치금액 이상인 분", "note": ""},
+    "deposit_count": {"value": null, "status": "not_stated", "quote": "", "note": "민영주택, 예치금 기준만"},
+    "residence": {"value": {"area": "서울특별시(2년 이상 계속 거주자)", "months": 24, "since": "2024-12-24", "others": ["서울특별시(2년 미만 거주자)", "경기도", "인천광역시"], "equal": false}, "status": "stated", "quote": "서울특별시 2년 이상 계속 거주자 (2024.12.24. 이전부터 계속 거주) / 해당지역 거주자(서울특별시 2년 이상 계속 거주자) → 기타지역 거주자(서울특별시 2년 미만 거주자 및 경기도, 인천광역시 거주자)", "note": "공고일 2026-12-24"},
+    "score_ratio": {"value": [{"over_m2": 0, "upto_m2": 60, "score_pct": 40, "lottery_pct": 60}, {"over_m2": 60, "upto_m2": 85, "score_pct": 70, "lottery_pct": 30}], "status": "stated", "quote": "전용면적 60㎡ 이하 40% 60% / 전용면적 60㎡ 초과 85㎡ 이하 70% 30%", "note": "36G·59A는 60㎡ 이하, 61B~84P는 60~85㎡"},
+    "pay_ratio": {"value": {"contract_pct": 10, "mid_pct": 60, "balance_pct": 30}, "status": "stated", "quote": "공급금액 계약금(10%) 중도금(60%) 잔금(30%)", "note": "계약금: 계약시 2,000만원 + 30일 이내 나머지. 중도금 6회 각 10%. (발코니·옵션 표는 계약금 20%/잔금 80%로 별도)"},
+    "mc_quota": {"value": [{"name": "서울특별시 2년 이상 계속 거주자", "pct": 50}, {"name": "서울 2년 미만·경기·인천 거주자", "pct": 50}], "status": "stated", "quote": "①지역 : 서울특별시 2년 이상 계속 거주자 50% → 서울특별시 2년 미만 계속 거주자 및 경기도·인천광역시 거주자 50%", "note": ""},
+    "special_supply": {"value": {"types": {"기관추천": 7, "다자녀가구": 8, "신혼부부": 12, "노부모부양": 2, "생애최초": 6, "신생아": 7}, "special_total": 42, "general_units": 35, "total_units": 77}, "status": "stated", "quote": "일반분양 77세대 [특별공급 42세대(기관추천 7세대, 다자녀가구 8세대, 신혼부부 12세대, 노부모부양 2세대, 생애최초 6세대, 신생아 7세대) 포함]", "note": "단지 총 152세대(조합원 73, 보류지 2)"}
+  }
+}
