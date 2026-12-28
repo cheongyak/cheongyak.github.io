@@ -139,7 +139,12 @@ def seo_page(slug: str, title: str, desc: str, body: str, head: str = "", crumbs
     """기능 seo_content 의 정적 페이지 틀: '베타' 띠를 빼고(참고용 안내는 유지) 이동 경로·신뢰 페이지 링크를 모든 페이지 아래에 둔다."""
     url = f"{SITE}/{slug}" if slug else SITE + "/"
     nav = " · ".join(f'<a href="{h}">{t}</a>' for h, t in SEO_NAV)
-    foot = " · ".join(f'<a href="{h}">{t}</a>' for h, t in SEO_FOOT)
+    links = list(SEO_FOOT)
+    if feature("contact_links") and feature("trust_more"):   # /contact/ 페이지는 trust_more 가 만든다
+        # 기능 contact_links (2026-12-29 운영자: /contact/ 가 sitemap 에는 있는데 다른 페이지에서 가는 링크가 없음) — 모든 정적 페이지 아래 신뢰 링크 줄에, '데이터 출처' 다음
+        i = next((k for k, (h, _) in enumerate(links) if h == "/about/sources/"), len(links) - 1)
+        links.insert(i + 1, ("/contact/", "문의·오류 제보"))
+    foot = " · ".join(f'<a href="{h}">{t}</a>' for h, t in links)
     if slug in SITE_ID_SLUGS and feature("site_identity"):
         head += site_jsonld()
     crumb = ""
@@ -332,6 +337,10 @@ def main() -> None:
         "guide/score/": ("청약 가점 계산표", "무주택기간·부양가족·청약통장 가입기간 가점표(84점)와 계산 예시 — 주택공급에 관한 규칙 별표 1 법령 원문", guide_score()),
         "guide/deposit/": ("청약통장 1순위 조건과 예치금", "민영주택 지역·면적별 예치금 표와 1순위 가입기간 조건 — 주택공급에 관한 규칙 별표 2·제27조·제28조 법령 원문", guide_deposit()),
     }
+    if feature("trust_review"):   # 기능 trust_review (2026-12-29 운영자): 신뢰 페이지에 최종 검토일 — 가이드의 '글 고친 날'과 같은 자리(제목 바로 아래)·같은 모양
+        t_, d_, b_ = pages["story/"]
+        from tools.seo_pages import reviewed as _reviewed
+        pages["story/"] = (t_, d_, _reviewed(b_))
     # 업데이트 소식은 이용 안내 메뉴(기능: about_menu)를 켜면 공개하지 않는다 — 기록(docs/changelog.json·VERSIONS.md·WORK.md)은 내부에서 관리 (2026-10-01 사용자 요청)
     if feature("about_menu"):
         del pages["updates/"]

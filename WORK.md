@@ -4,6 +4,17 @@
 2026-09-29 12:55 이전 항목은 규칙을 만들기 전 작업을 커밋 기록으로 정리한 것이라 백업 브랜치가 없어요.
 그 시점으로 되돌릴 때는 해당 커밋 번호로 `git revert` 를 써요.
 
+## 2026-12-29 06:20 · 신뢰성 보강 — /contact/ 내부 링크(전 페이지), 신뢰 페이지 최종 검토일, 데이터 출처 보강 v1.105.2
+- 요청: 운영자 '애드센스 5차 재검토 요청 전 가볍고 안전한 신뢰성 보강 2가지만 … 지금 정상 반영된 설정은 절대 건드리지 마'
+- 변경: ① **`contact_links`** — 모든 정적 페이지 아래 신뢰 링크 줄(tools/build_static.py `seo_page` 의 공통 틀)에 '데이터 출처' 바로 다음 `문의·오류 제보`(/contact/) 링크. 첫 화면은 앱이 뜨기 전 HTML(seo-pre)의 링크 줄과 앱 화면 아래 안내 줄(siteFoot) 두 곳 ② **`trust_review`** — /about/operator/·/contact/·/about/sources/·/story/ 제목 바로 아래 `최종 검토일: 2026-12-29`(가이드의 '글 고친 날' 줄과 같은 자리·같은 모양 `muted small`; 날짜는 실제로 내용을 코드와 대조한 오늘). /about/sources/ 에 네 단락 추가: 출처별 갱신 주기 · 수집이나 읽기에 실패하면 · 추정 시세를 계산하는 기준과 한계 · 틀린 내용을 발견하면(/contact/ 링크)
+- 근거(추측 없이 코드·동작 기준): 갱신 시각 = .github/workflows 예약(collect 05:30·예비 06:50·08:50, lh 06:40, sh 06:50, gh 06:57, 지방·민간 07시쯤, notice-retry 2시간마다, law-probe·history 매주) · 실패 처리 = app/pipeline.py(0건이면 지난 결과 유지·다시 받기, 실거래 실패 시 '○월 ○일 조회값'·MARKET_FAIL_NOTE)와 화면 문구('공고문 확인'·'추정'·'공고문 미수집'·'데이터 확인 필요'·'차이 발견 · 확인 중'·'검증 미완료 · 확인 중'·staleNote 1.5일) · 시세 = app/market.py estimate_market 의 순서와 app/rules.py 숫자(글의 숫자는 rules 값을 그대로 가져와 찍음 — 코드가 바뀌면 글도 같이 바뀜)
+- 건드리지 않은 것(시험으로 확인): `ads: false`·`adsense_client: ""`, /rental/ 전체 noindex·sitemap 제외, /analysis/ 루트 HTML·robots.txt, sitemap 42개 주소, canonical, title·description 중복 없음
+- 파일: tools/build_static.py, tools/seo_pages.py, docs/index.html(앱 아래 안내 줄 한 곳 + 첫 화면 HTML), docs/config.json, tests/test_trust_links_20261229.py, docs/changelog.json, VERSIONS.md, FEATURES.md, HANDOFF.md, WORK.md + 다시 만든 정적 페이지(docs/about·contact·story·guide·privacy·terms·analysis·notice·rental·archive, sitemap.xml)
+- 확인: pytest 844 통과(새 시험 6건), judge_check 1079/1079, regress 1,365쪽 오류 0, 정적 페이지 검사 통과. 브라우저(390px)에서 앱 아래 안내 줄에 '문의·오류 제보'가 보이고 스위치를 끄면 사라짐, 화면 오류 0. 정적 페이지 753쪽 전부에 /contact/ 링크. /about/sources/ 본문 공백 제외 578자 → 2,161자
+- 기능: contact_links · trust_review
+- 버전: v1.105.2
+- 백업: backup/20261229-0620
+
 ## 2026-12-28 10:00 · 주간 원문 대조 2026-12-28
 - 요청: 예약 작업 '청약패스 주간 공고문 원문 대조'
 - 변경: 지난 대조 뒤 새 공고 11건(민영 5·무순위 4·불법행위 재공급 2, 원문 없음 0)을 공고문만 본 검토자 2명과 대조. 앱 오류 0, 같은 뜻 25칸, 세대수 11건 모두 같음. 정답 데이터 44칸 추가. 608·613·652 다자녀 지역 배정은 앱이 '확인 필요'로 표시(못 읽음, 정직한 표시) — 고칠지 운영자 결정 대기. 코드 변경 없음
