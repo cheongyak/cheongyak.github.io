@@ -1,16 +1,10 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-28",
  "page_cap": 300,
  "notices": 58,
  "with_problem": 0,
  "kinds": {},
- "errors": [
-  {
-   "notice": "2026000618",
-   "name": "의왕역 한신더휴(조합원 취소분)",
-   "error": "RemoteProtocolError: Server disconnected without sending a response."
-  }
- ],
+ "errors": [],
  "results": [
   {
    "notice": "2026000652",
@@ -1986,7 +1980,62 @@
   {
    "notice": "2026000618",
    "name": "의왕역 한신더휴(조합원 취소분)",
-   "error": "RemoteProtocolError: Server disconnected without sending a response."
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000618&pblancNo=2026000618",
+   "attachments": 1,
+   "pdfs": 1,
+   "attachment_list": [
+    {
+     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000618&pblancNo=2026000618&atchmnflSeqNo=2042118&atchmnflSn=5",
+     "bytes": 1105131,
+     "pages": 73,
+     "chars": 163893,
+     "head": "- 1 - ■ 2026.12.03.(목) 공고한 “의왕역 한신더휴(조합원 취소분)” 입주자모집공고를 2026.12.04.(금)자로 아래와 같이 "
+    }
+   ],
+   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000618&pblancNo=2026000618&atchmnflSeqNo=2042118&atchmnflSn=5",
+   "pages": 73,
+   "pages_read": 73,
+   "chars_read": 163965,
+   "empty_pages": [],
+   "chars_per_page_min": 686,
+   "fields": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 10,
+    "account_months": 24,
+    "residence": {
+     "area": "경기도 의왕시",
+     "months": 24,
+     "since": "2024-12-02"
+    }
+   },
+   "fields_merged": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 10,
+    "account_months": 24,
+    "residence": {
+     "area": "경기도 의왕시",
+     "months": 24,
+     "since": "2024-12-02"
+    }
+   },
+   "fields_pdfium": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 10,
+    "account_months": 24,
+    "residence": {
+     "area": "경기도 의왕시",
+     "months": 24,
+     "since": "2024-12-02"
+    }
+   },
+   "pdfium_chars": 160794,
+   "problem": []
   },
   {
    "notice": "2026000612",
