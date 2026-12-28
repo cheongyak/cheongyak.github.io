@@ -499,7 +499,10 @@ def parse_youth_safe(text: str) -> dict | None:
         bm = re.search(r"신생아 가구 ● 공고일로부터 최근 2년 이내 출산한 자녀가 있는 가구 \((20\d\d)\.(\d{2})\.(\d{2})\. 이후 태어난 자녀 및 태아\)", ns)
         wm = re.search(r"혼인 7년 이내\((20\d\d)\.\s?(\d{2})\.\s?(\d{2})\.\s?~", ns)
         km = set(re.findall(r"6세 이하 자녀[^()]{0,20}\((20\d\d)\.(\d{2})\.(\d{2})\. 이후 출생한 자녀 및 태아\)", ns))
-        exempt = bool(re.search(r"보호대상 한부모가족, 차상위계층은 소득·자산\s?검증\s?불필요", ns))
+        # 315688(2026-12-28 3차): '수급자(…), 지원대상 한부모가족, 차상위계층은 소득·자산검증 불필요' — 법 이름 바뀜(보호대상 → 지원대상) (2026-12-29 아침 자동 고치기)
+        exm = re.search(r"(보호|지원)대상 한부모가족, 차상위계층은 소득·자산\s?검증\s?불필요", ns)
+        exempt = bool(exm)
+        sp_name = f"{exm.group(1)}대상 한부모가족" if exm else "보호대상 한부모가족"
         base = dict(homeless="household", income_pct=income_pct, dual_add=(dual - pct) if (dual and income_pct) else None,
                     asset_manwon=_num(am.group(1)) if am else None, car_manwon=car,
                     age_min=int(ag.group(1)) if ag else None, age_max=int(ag.group(2)) if ag else None)
@@ -510,9 +513,9 @@ def parse_youth_safe(text: str) -> dict | None:
         if car is None:
             issues.append("신혼부부Ⅱ 자동차 기준 못 읽음")
         groups.append(dict(key="신생아가구", name="신생아가구", born_from=_date(*bm.groups()) if bm else None, **base))
-        groups.append(dict(key="지원대상한부모", name="보호대상 한부모가족", exempt=True, homeless="household",
+        groups.append(dict(key="지원대상한부모", name=sp_name, exempt=True, homeless="household",
                            income_pct="excluded", asset_manwon="excluded", car_manwon="excluded", age_min=base["age_min"], age_max=base["age_max"])
-                      if exempt else dict(key="지원대상한부모", name="보호대상 한부모가족", exempt=False, **base))
+                      if exempt else dict(key="지원대상한부모", name=sp_name, exempt=False, **base))
         groups.append(dict(key="신혼부부·한부모", name="신혼부부·예비신혼부부·6세 이하 자녀 가구", wed_from=_date(*wm.groups()) if wm else None,
                            kid6_from=_date(*km.pop()) if len(km) == 1 else None, **base))
         if re.search(r"혼인가구\(5순위\)", ns):
