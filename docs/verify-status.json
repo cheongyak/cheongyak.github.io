@@ -1,55 +1,49 @@
 {
- "at": "2026-12-28 09:09",
- "ok": false,
+ "at": "2026-12-28 09:29",
+ "ok": true,
  "collect_run": "2026-12-28 · 공고 219건",
  "banner": null,
- "flagged": {
-  "SH-315262": [
-   "자동 검증(임대 공고문 못 읽음): 청년 공고문의 총자산 금액이 잘못 적혀 있어요('2억5,4000만 원') — 정확한 기준은 운영기관에 확인"
-  ]
- },
+ "flagged": {},
  "pending": [],
  "coverage_missing": 0,
  "observe": [],
- "warnings": [
-  "LH 주거복지·신혼희망 데이터가 46시간째 갱신되지 않음 (마지막 2026-12-26 10:52)"
- ],
+ "warnings": [],
  "freshness": [
   {
    "name": "분양",
    "updated": "2026-12-28 08:19",
-   "hours": 0.8,
+   "hours": 1.2,
    "stale": false
   },
   {
    "name": "LH 임대",
    "updated": "2026-12-28 08:51",
-   "hours": 0.3,
+   "hours": 0.6,
    "stale": false
   },
   {
    "name": "SH 임대",
    "updated": "2026-12-28 08:38",
-   "hours": 0.5,
+   "hours": 0.9,
    "stale": false
   },
   {
    "name": "GH 임대",
    "updated": "2026-12-28 07:51",
-   "hours": 1.3,
+   "hours": 1.6,
    "stale": false
   },
   {
    "name": "공공지원 민간임대",
    "updated": "2026-12-28 07:52",
-   "hours": 1.3,
+   "hours": 1.6,
    "stale": false
   },
   {
    "name": "LH 주거복지·신혼희망",
-   "updated": "2026-12-26 10:52",
-   "hours": 46.3,
-   "stale": true
+   "updated": "2026-12-28 09:14",
+   "hours": 0.3,
+   "stale": false
   }
  ],
  "judge": {
@@ -84,7 +78,7 @@
   "lh_invariant_violations": 0,
   "lh_judge_qa_fails": 0,
   "lh_screen_fails": 0,
-  "lh_unread": 1,
+  "lh_unread": 0,
   "lh_pdf_merged_wrong": 0,
   "pay_audit_bad": 0,
   "parse_moved_changes": 0,
@@ -94,7 +88,7 @@
   "lh_data_at": "2026-12-28 08:51",
   "cross_rule_checks": 257552,
   "market_at": "2026-12-28",
-  "supply_type_at": "2026-12-27",
-  "invariants_at": "2026-12-27"
+  "supply_type_at": "2026-12-28",
+  "invariants_at": "2026-12-28"
  }
 }
