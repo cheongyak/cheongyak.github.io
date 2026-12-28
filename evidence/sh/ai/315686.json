@@ -1,0 +1,43 @@
+{
+ "id": "315686",
+ "prompt_v": 1,
+ "model": "claude-session",
+ "at": "2026-12-29 08:04",
+ "answer": {
+  "groups": [
+   {
+    "name": "3순위 일반",
+    "homeless": "self",
+    "homeless_quote": "공고일현재(2026.12.28.)무주택자(본인)인미혼(현재혼인상태가아님)대학생,취업준비생,청년으로서",
+    "income_pct": null,
+    "income_quote": null,
+    "asset_manwon": 25100,
+    "asset_quote": "(총자산25,100만원이하,개별자동차4,542만원이하)",
+    "car_manwon": 4542,
+    "car_quote": "(총자산25,100만원이하,개별자동차4,542만원이하)",
+    "age_min": null,
+    "age_max": null,
+    "age_quote": null
+   },
+   {
+    "name": "2순위 일반",
+    "homeless": "self",
+    "homeless_quote": "공고일현재(2026.12.28.)무주택자(본인)인미혼(현재혼인상태가아님)대학생,취업준비생,청년으로서",
+    "income_pct": {
+     "1": 120,
+     "2": 110,
+     "3+": 100
+    },
+    "income_quote": "기준 1인가구(+20%p) 2인가구(+10%p) 3인가구 전년도도시근로자 가구당월평균소득(원) 50%이하 2,669,354 3,519,762 4,084,215 100%이하 4,576,036 6,452,897 8,168,429",
+    "asset_manwon": 34500,
+    "asset_quote": "(총자산34,500만원이하,개별자동차4,542만원이하)",
+    "car_manwon": 4542,
+    "car_quote": "(총자산34,500만원이하,개별자동차4,542만원이하)",
+    "age_min": null,
+    "age_max": null,
+    "age_quote": null
+   }
+  ]
+ },
+ "sha": "a2fd4c94f61e34bc"
+}
