@@ -1,70 +1,21 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "listings": 251,
  "profiles": 42,
  "checks": 291190,
- "conflicts": 37,
+ "conflicts": 0,
  "severity": {
-  "CRITICAL": 37,
+  "CRITICAL": 0,
   "HIGH": 0,
   "MEDIUM": 0
  },
- "rules": {
-  "LH-ELIG-002": 17,
-  "LH-MONO-001": 14,
-  "LH-ELIG-001": 6
- },
+ "rules": {},
  "states": {
   "NORMAL": 128,
   "WARNING": 96,
   "UNKNOWN": 27
  },
- "examples": [
-  {
-   "rule_id": "LH-ELIG-002",
-   "severity": "CRITICAL",
-   "id": "LH-SH-315688",
-   "name": "2026년 3차 청년안심주택(공공임대) 입주자 모집공고",
-   "profile": null,
-   "condition": "청년 총자산 53000",
-   "actual": "계층 가능",
-   "expected": "불가",
-   "conflicting_fields": [
-    "totalAsset",
-    "terms.asset_manwon"
-   ],
-   "evidence": "공고문 자산 기준"
-  },
-  {
-   "rule_id": "LH-MONO-001",
-   "severity": "CRITICAL",
-   "id": "LH-SH-315688",
-   "name": "2026년 3차 청년안심주택(공공임대) 입주자 모집공고",
-   "profile": null,
-   "condition": "청년 모름 asset",
-   "actual": "가능",
-   "expected": "확인 필요",
-   "conflicting_fields": [
-    "asset"
-   ],
-   "evidence": "불확실성 전파"
-  },
-  {
-   "rule_id": "LH-ELIG-001",
-   "severity": "CRITICAL",
-   "id": "LH-SH-315688",
-   "name": "2026년 3차 청년안심주택(공공임대) 입주자 모집공고",
-   "profile": null,
-   "condition": "청년 소득 월 25000000",
-   "actual": "계층 가능",
-   "expected": "불가",
-   "conflicting_fields": [
-    "hhIncomeYear",
-    "terms.income_pct"
-   ],
-   "evidence": "공고문 소득 기준표"
-  }
- ],
+ "examples": [],
  "unknown": [
   {
    "id": "2026000648-059.0000A",
