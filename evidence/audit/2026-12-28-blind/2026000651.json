@@ -1,0 +1,21 @@
+{
+  "id": "2026000651",
+  "name": "영등포자이 디그니티(조합원 취소분)",
+  "fields": {
+    "supply_class": {"value": "민영주택", "status": "stated", "quote": "주택유형 ... 민영 ... 투기과열지구 / 청약과열지역 ... 민간택지", "note": "재개발 정비사업(양평제12구역), 준공(2026.03.26 사용승인) 후 분양"},
+    "supply_kind": {"value": "조합원 취소분 등 잔여", "status": "stated", "quote": "총 707세대 일반분양 아파트 189세대 중 조합원 취소분 일반분양 4세대 및 부대복리시설", "note": "청약통장 쓰는 일반공급 1·2순위 방식(무순위 아님), 특별공급 없음"},
+    "correction": {"value": null, "status": "not_stated", "quote": "", "note": "정정·변경공고 문구 없음"},
+    "need_head": {"value": true, "status": "stated", "quote": "투기과열지구 및 청약과열지역에서 공급하는 경우 아래 조건을 만족해야 1순위 신청가능 - 세대주일 것", "note": "1순위만. 2순위는 세대주 요건 '-'(만19세 이상 누구나)"},
+    "price_cap": {"value": false, "status": "stated", "quote": "수도권 투기과열지구 및 청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택", "note": ""},
+    "residence_duty": {"value": 0, "status": "stated", "quote": "재당첨제한 전매제한 거주의무기간 분양가상한제 ... 10년 3년 미적용 미적용", "note": "거주의무기간 '미적용'"},
+    "rewin_years": {"value": 10, "status": "stated", "quote": "당첨된 주택의 구분 적용기간(당첨자 발표일로부터) -투기과열지구에서 공급되는 주택(제1항제6호) 10년", "note": ""},
+    "resale": {"value": {"months": 36, "base": "최초 당첨자발표일 2027-01-12부터 소유권이전등기일까지(3년 초과 시 3년)"}, "status": "stated", "quote": "본 주택의 전매제한은 최초 당첨자발표일로(2027.01.12.)부터 적용 ... 전매제한기간 소유권이전등기일까지(다만, 그 기간이 3년을 초과하는 경우 3년)", "note": "상한 3년. 이미 사용승인된 주택이라 소유권이전등기가 빠르면 실제 기간은 더 짧을 수 있음"},
+    "account_months": {"value": 24, "status": "stated", "quote": "1순위 : 입주자저축에 가입하여 가입기간이 24개월이 경과하고 지역별·면적별 예치금액 이상 납입한 분", "note": ""},
+    "deposit_count": {"value": null, "status": "not_stated", "quote": "", "note": "민영주택 — 예치금 기준만 있고 납입 횟수 요건 없음"},
+    "residence": {"value": {"area": "서울특별시(2년 이상 계속 거주자)", "months": 24, "since": "2024-12-23", "others": ["서울특별시(2년 미만 거주자)", "경기도", "인천광역시"], "equal": false}, "status": "stated", "quote": "①지역 : 해당지역 거주자(서울특별시 2년 이상 계속 거주자) → 기타지역 거주자(서울특별시 2년 미만 거주자 및 경기도, 인천광역시 거주자) / (2024.12.23. 이전부터 계속 거주)", "note": "공고일 2026-12-23"},
+    "score_ratio": {"value": [{"over_m2": 0, "upto_m2": 60, "score_pct": 40, "lottery_pct": 60}, {"over_m2": 60, "upto_m2": 85, "score_pct": 70, "lottery_pct": 30}], "status": "stated", "quote": "전용면적 60㎡ 이하 40% 60% / 전용면적 60㎡ 초과 85㎡ 이하 70% 30%", "note": "59A·59C(59.99㎡)는 60㎡ 이하, 84A·84B는 60~85㎡. 각 주택형 1세대"},
+    "pay_ratio": {"value": {"contract_pct": 10, "mid_pct": 0, "balance_pct": 90}, "status": "stated", "quote": "공급금액(분양대금) 및 발코니 확장 대금, 추가선택품목 대금은 계약금 10％, 잔금 90%로 나누어 납부", "note": "중도금 없음(준공 후 분양)"},
+    "mc_quota": {"value": null, "status": "not_stated", "quote": "", "note": "특별공급 없음"},
+    "special_supply": {"value": {"types": [], "special_none": true, "total_units": 4}, "status": "stated", "quote": "신청자격 일반공급 1순위 2순위 / 합 계 4 4", "note": "일반공급 4세대만(59A·59C·84A·84B 각 1)"}
+  }
+}

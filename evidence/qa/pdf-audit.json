@@ -1,11 +1,388 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-31",
  "page_cap": 300,
- "notices": 59,
- "with_problem": 0,
- "kinds": {},
+ "notices": 56,
+ "with_problem": 1,
+ "kinds": {
+  "글자가 거의 없는 쪽 N개 (스캔 이미지·표 그림 추정)": 1
+ },
  "errors": [],
  "results": [
+  {
+   "notice": "2026820016",
+   "name": "안산신길2 A-1블록 신혼희망타운(공공분양)(본청약)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026820016&pblancNo=2026820016",
+   "attachments": 0,
+   "pdfs": 1,
+   "attachment_list": [
+    {
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70216201",
+     "bytes": 1205849,
+     "pages": 36,
+     "chars": 137492,
+     "head": "- 1 - 안산신길안산신길안산신길안산신길안산신길안산신길안산신길안산신길안산신길안산신길안산신길안산신길안산신길안산신길안산신길22222222222222",
+     "via": "LH청약플러스"
+    }
+   ],
+   "chosen": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70216201",
+   "pages": 36,
+   "pages_read": 36,
+   "chars_read": 137527,
+   "empty_pages": [],
+   "chars_per_page_min": 1011,
+   "fields": {
+    "price_cap": true,
+    "residence_duty": 3,
+    "rewin_years": 10,
+    "account_months": 6,
+    "deposit_count": 6,
+    "residence": {
+     "area": "안산시",
+     "months": 12,
+     "since": "2025-12-30"
+    },
+    "pub_limits_kind": "town"
+   },
+   "fields_merged": {
+    "price_cap": true,
+    "residence_duty": 3,
+    "rewin_years": 10,
+    "account_months": 6,
+    "deposit_count": 6,
+    "residence": {
+     "area": "안산시",
+     "months": 12,
+     "since": "2025-12-30"
+    },
+    "pub_limits_kind": "town"
+   },
+   "fields_pdfium": {
+    "price_cap": true,
+    "residence_duty": 3,
+    "rewin_years": 10,
+    "account_months": 6,
+    "deposit_count": 6,
+    "residence": {
+     "area": "안산시",
+     "months": 12,
+     "since": "2025-12-30"
+    },
+    "pub_limits_kind": "town"
+   },
+   "pdfium_chars": 135708,
+   "problem": []
+  },
+  {
+   "notice": "2026000656",
+   "name": "고양창릉지구 S-2블록 공공분양주택",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000656&pblancNo=2026000656",
+   "attachments": 0,
+   "pdfs": 1,
+   "attachment_list": [
+    {
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70220456",
+     "bytes": 1422645,
+     "pages": 46,
+     "chars": 161080,
+     "head": "- 1 - 고양창릉지구 고양창릉지구 고양창릉지구 고양창릉지구 고양창릉지구 고양창릉지구 고양창릉지구 고양창릉지구 고양창릉지구 고양창릉지구 고양창릉",
+     "via": "LH청약플러스"
+    }
+   ],
+   "chosen": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70220456",
+   "pages": 46,
+   "pages_read": 46,
+   "chars_read": 161125,
+   "empty_pages": [],
+   "chars_per_page_min": 1114,
+   "fields": {
+    "need_head": false,
+    "price_cap": true,
+    "residence_duty": 3,
+    "rewin_years": 10,
+    "account_months": 12,
+    "deposit_count": 12,
+    "residence": {
+     "area": "고양시",
+     "months": 12,
+     "since": "2025-12-30"
+    },
+    "pub_limits_kind": null,
+    "schedule": {
+     "special": [
+      "2027-01-25",
+      "2027-01-25"
+     ],
+     "general": [
+      "2027-01-26",
+      "2027-01-27"
+     ]
+    }
+   },
+   "fields_merged": {
+    "need_head": false,
+    "price_cap": true,
+    "residence_duty": 3,
+    "rewin_years": 10,
+    "account_months": 12,
+    "deposit_count": 12,
+    "residence": {
+     "area": "고양시",
+     "months": 12,
+     "since": "2025-12-30"
+    },
+    "pub_limits_kind": null,
+    "schedule": {
+     "special": [
+      "2027-01-25",
+      "2027-01-25"
+     ],
+     "general": [
+      "2027-01-26",
+      "2027-01-27"
+     ]
+    }
+   },
+   "fields_pdfium": {
+    "need_head": false,
+    "price_cap": true,
+    "residence_duty": 3,
+    "rewin_years": 10,
+    "account_months": 12,
+    "deposit_count": 12,
+    "residence": {
+     "area": "고양시",
+     "months": 12,
+     "since": "2025-12-30"
+    },
+    "pub_limits_kind": null,
+    "schedule": {
+     "special": [
+      "2027-01-25",
+      "2027-01-25"
+     ],
+     "general": [
+      "2027-01-26",
+      "2027-01-27"
+     ]
+    }
+   },
+   "pdfium_chars": 160306,
+   "problem": []
+  },
+  {
+   "notice": "2026000655",
+   "name": "고양창릉지구 S-2블록 지분적립형 분양주택",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000655&pblancNo=2026000655",
+   "attachments": 0,
+   "pdfs": 1,
+   "attachment_list": [
+    {
+     "url": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70219469",
+     "bytes": 1600802,
+     "pages": 58,
+     "chars": 167877,
+     "head": "- 1 - 고양창릉고양창릉고양창릉고양창릉고양창릉고양창릉고양창릉고양창릉고양창릉고양창릉고양창릉고양창릉고양창릉고양창릉고양창릉고양창릉고양창릉고양창릉고양",
+     "via": "LH청약플러스"
+    }
+   ],
+   "chosen": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70219469",
+   "pages": 58,
+   "pages_read": 58,
+   "chars_read": 167934,
+   "empty_pages": [],
+   "chars_per_page_min": 1035,
+   "fields": {
+    "price_cap": true,
+    "residence_duty": 5,
+    "rewin_years": 10,
+    "account_months": 12,
+    "deposit_count": 12,
+    "residence": {
+     "area": null,
+     "months": 0,
+     "since": null
+    },
+    "schedule": {
+     "special": [
+      "2027-01-25",
+      "2027-01-25"
+     ],
+     "general": [
+      "2027-01-26",
+      "2027-01-27"
+     ]
+    }
+   },
+   "fields_merged": {
+    "price_cap": true,
+    "residence_duty": 5,
+    "rewin_years": 10,
+    "account_months": 12,
+    "deposit_count": 12,
+    "residence": {
+     "area": null,
+     "months": 0,
+     "since": null
+    },
+    "schedule": {
+     "special": [
+      "2027-01-25",
+      "2027-01-25"
+     ],
+     "general": [
+      "2027-01-26",
+      "2027-01-27"
+     ]
+    }
+   },
+   "fields_pdfium": {
+    "price_cap": true,
+    "residence_duty": 5,
+    "rewin_years": 10,
+    "account_months": 12,
+    "deposit_count": 12,
+    "residence": {
+     "area": null,
+     "months": 0,
+     "since": null
+    },
+    "schedule": {
+     "special": [
+      "2027-01-25",
+      "2027-01-25"
+     ],
+     "general": [
+      "2027-01-26",
+      "2027-01-27"
+     ]
+    }
+   },
+   "pdfium_chars": 167016,
+   "problem": []
+  },
+  {
+   "notice": "2026000647",
+   "name": "구리갈매역세권 S-1블록 우미 린 더 시그니처",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000647&pblancNo=2026000647",
+   "attachments": 1,
+   "pdfs": 1,
+   "attachment_list": [
+    {
+     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000647&pblancNo=2026000647&atchmnflSeqNo=2080093&atchmnflSn=2",
+     "bytes": 1404141,
+     "pages": 77,
+     "chars": 156322,
+     "head": "- 1 - ※ 단지 주요정보 (분양문의) 031-528-1007 주택유형 해당지역 기타경기 기타지역 규제지역여부 민영 경기도 구리시 2년 이상 "
+    }
+   ],
+   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000647&pblancNo=2026000647&atchmnflSeqNo=2080093&atchmnflSn=2",
+   "pages": 77,
+   "pages_read": 77,
+   "chars_read": 156398,
+   "empty_pages": [],
+   "chars_per_page_min": 542,
+   "fields": {
+    "need_head": false,
+    "price_cap": true,
+    "residence_duty": 3,
+    "rewin_years": 10,
+    "account_months": 24,
+    "ext": 0.074,
+    "residence": {
+     "area": "경기도 구리시",
+     "months": 24,
+     "since": "2024-12-30"
+    }
+   },
+   "fields_merged": {
+    "need_head": false,
+    "price_cap": true,
+    "residence_duty": 3,
+    "rewin_years": 10,
+    "account_months": 24,
+    "ext": 0.074,
+    "residence": {
+     "area": "경기도 구리시",
+     "months": 24,
+     "since": "2024-12-30"
+    }
+   },
+   "fields_pdfium": {
+    "need_head": false,
+    "price_cap": true,
+    "residence_duty": 3,
+    "rewin_years": 10,
+    "account_months": 24,
+    "ext": 0.074,
+    "residence": {
+     "area": "경기도 구리시",
+     "months": 24,
+     "since": "2024-12-30"
+    }
+   },
+   "pdfium_chars": 156908,
+   "problem": []
+  },
+  {
+   "notice": "2026000636",
+   "name": "진위역 서희스타힐스 더 파크뷰(조합원 취소분)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000636&pblancNo=2026000636",
+   "attachments": 1,
+   "pdfs": 1,
+   "attachment_list": [
+    {
+     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000636&pblancNo=2026000636&atchmnflSeqNo=2062088&atchmnflSn=8",
+     "bytes": 1394419,
+     "pages": 67,
+     "chars": 131679,
+     "head": "- 1 - ※ 단지 주요정보 (분양문의) 1800-6366 주택유형 해당지역 기타지역 규제지역여부 민영 경기도 평택시 6개월 이상 계속 거주자 "
+    }
+   ],
+   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000636&pblancNo=2026000636&atchmnflSeqNo=2062088&atchmnflSn=8",
+   "pages": 67,
+   "pages_read": 67,
+   "chars_read": 131745,
+   "empty_pages": [],
+   "chars_per_page_min": 447,
+   "fields": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "account_months": 12,
+    "residence": {
+     "area": "경기도 평택시",
+     "months": 6,
+     "since": "2026-06-28"
+    }
+   },
+   "fields_merged": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "account_months": 12,
+    "residence": {
+     "area": "경기도 평택시",
+     "months": 6,
+     "since": "2026-06-28"
+    }
+   },
+   "fields_pdfium": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "account_months": 12,
+    "residence": {
+     "area": "경기도 평택시",
+     "months": 6,
+     "since": "2026-06-28"
+    }
+   },
+   "pdfium_chars": 132694,
+   "problem": []
+  },
   {
    "notice": "2026000652",
    "name": "서대문포레스트힐 중앙하이츠",
@@ -96,7 +473,7 @@
     "residence": {
      "area": "서울특별시",
      "months": 24,
-     "since": null
+     "since": "2024-12-24"
     }
    },
    "fields_merged": {
@@ -108,7 +485,7 @@
     "residence": {
      "area": "서울특별시",
      "months": 24,
-     "since": null
+     "since": "2024-12-24"
     }
    },
    "fields_pdfium": {
@@ -120,7 +497,7 @@
     "residence": {
      "area": "서울특별시",
      "months": 24,
-     "since": null
+     "since": "2024-12-24"
     }
    },
    "pdfium_chars": 218499,
@@ -2038,322 +2415,6 @@
    "problem": []
   },
   {
-   "notice": "2026000612",
-   "name": "용인반도체클러스터 동일하이빌 파크밸리 2단지(D1-2블록)",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000612&pblancNo=2026000612",
-   "attachments": 1,
-   "pdfs": 1,
-   "attachment_list": [
-    {
-     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000612&pblancNo=2026000612&atchmnflSeqNo=2037190&atchmnflSn=3",
-     "bytes": 8458368,
-     "pages": 76,
-     "chars": 183515,
-     "head": "- 1 - 본 아파트 입주자모집공고의 내용을 충분히 숙지한 후 청약 및 계약에 응하시기를 바라며 미숙지로 인한 착오행위 등에 대해 청약자 및 계"
-    }
-   ],
-   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000612&pblancNo=2026000612&atchmnflSeqNo=2037190&atchmnflSn=3",
-   "pages": 76,
-   "pages_read": 76,
-   "chars_read": 183590,
-   "empty_pages": [],
-   "chars_per_page_min": 520,
-   "fields": {
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 12,
-    "residence": {
-     "area": "경기도 용인시",
-     "months": 0,
-     "since": null
-    }
-   },
-   "fields_merged": {
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 12,
-    "residence": {
-     "area": "경기도 용인시",
-     "months": 0,
-     "since": null
-    }
-   },
-   "fields_pdfium": {
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "residence": {
-     "area": "경기도 용인시",
-     "months": 0,
-     "since": null
-    }
-   },
-   "pdfium_chars": 186338,
-   "tool_diff": {
-    "account_months": [
-     12,
-     null
-    ]
-   },
-   "filled_by_second_tool": [
-    "account_months"
-   ],
-   "problem": []
-  },
-  {
-   "notice": "2026000592",
-   "name": "경북도청 푸르지오 퍼스티온",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000592&pblancNo=2026000592",
-   "attachments": 1,
-   "pdfs": 1,
-   "attachment_list": [
-    {
-     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000592&pblancNo=2026000592&atchmnflSeqNo=2024049&atchmnflSn=7",
-     "bytes": 1181529,
-     "pages": 76,
-     "chars": 164260,
-     "head": "- 1 - 1 공통 유의사항 ■ 한국부동산원 청약홈 콜센터는 청약홈 홈페이지(www.applyhome.co.kr) 이용안내 및 기본적인 청약자격"
-    }
-   ],
-   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000592&pblancNo=2026000592&atchmnflSeqNo=2024049&atchmnflSn=7",
-   "pages": 76,
-   "pages_read": 76,
-   "chars_read": 164335,
-   "empty_pages": [],
-   "chars_per_page_min": 337,
-   "fields": {
-    "need_head": false,
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 6,
-    "ext": 0.0793,
-    "residence": {
-     "area": "경상북도 예천군",
-     "months": 0,
-     "since": null
-    }
-   },
-   "fields_merged": {
-    "need_head": false,
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 6,
-    "ext": 0.0793,
-    "residence": {
-     "area": "경상북도 예천군",
-     "months": 0,
-     "since": null
-    }
-   },
-   "fields_pdfium": {
-    "need_head": false,
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 6,
-    "ext": 0.0793,
-    "residence": {
-     "area": "경상북도 예천군",
-     "months": 0,
-     "since": null
-    }
-   },
-   "pdfium_chars": 161835,
-   "problem": []
-  },
-  {
-   "notice": "2026000588",
-   "name": "일광 THE S",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000588&pblancNo=2026000588",
-   "attachments": 1,
-   "pdfs": 1,
-   "attachment_list": [
-    {
-     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000588&pblancNo=2026000588&atchmnflSeqNo=2037290&atchmnflSn=1",
-     "bytes": 988757,
-     "pages": 54,
-     "chars": 113729,
-     "head": "- 1 - ※ 단지 주요정보 (분양문의) 051-746-1010 주택유형 해당지역 기타지역 규제지역여부 민영 부산광역시 1년 이상 계속 거주자 "
-    }
-   ],
-   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000588&pblancNo=2026000588&atchmnflSeqNo=2037290&atchmnflSn=1",
-   "pages": 54,
-   "pages_read": 54,
-   "chars_read": 113782,
-   "empty_pages": [],
-   "chars_per_page_min": 342,
-   "fields": {
-    "need_head": false,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "account_months": 6,
-    "residence": {
-     "area": "부산광역시",
-     "months": 12,
-     "since": "2025-11-27"
-    }
-   },
-   "fields_merged": {
-    "need_head": false,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "account_months": 6,
-    "residence": {
-     "area": "부산광역시",
-     "months": 12,
-     "since": "2025-11-27"
-    }
-   },
-   "fields_pdfium": {
-    "need_head": false,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "account_months": 6,
-    "residence": {
-     "area": "부산광역시",
-     "months": 12,
-     "since": "2025-11-27"
-    }
-   },
-   "pdfium_chars": 113891,
-   "problem": []
-  },
-  {
-   "notice": "2026000574",
-   "name": "송도 대광로제비앙 모아엘가",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000574&pblancNo=2026000574",
-   "attachments": 1,
-   "pdfs": 1,
-   "attachment_list": [
-    {
-     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000574&pblancNo=2026000574&atchmnflSeqNo=2014088&atchmnflSn=8",
-     "bytes": 2116753,
-     "pages": 63,
-     "chars": 160694,
-     "head": "인천송도국제도시[ RC2BL]- 1 - ※ 단지 주요정보 분양문의( ) 1551-3300 주택유형 해당지역 기타지역 규제지역여부 민영 인천광역시"
-    }
-   ],
-   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000574&pblancNo=2026000574&atchmnflSeqNo=2014088&atchmnflSn=8",
-   "pages": 63,
-   "pages_read": 63,
-   "chars_read": 160756,
-   "empty_pages": [],
-   "chars_per_page_min": 948,
-   "fields": {
-    "need_head": false,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "account_months": 12,
-    "residence": {
-     "area": "인천광역시",
-     "months": 0,
-     "since": null
-    }
-   },
-   "fields_merged": {
-    "need_head": false,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "account_months": 12,
-    "residence": {
-     "area": "인천광역시",
-     "months": 0,
-     "since": null
-    }
-   },
-   "fields_pdfium": {
-    "need_head": false,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "residence": {
-     "area": "인천광역시",
-     "months": 0,
-     "since": null
-    }
-   },
-   "pdfium_chars": 165130,
-   "tool_diff": {
-    "account_months": [
-     12,
-     null
-    ]
-   },
-   "filled_by_second_tool": [
-    "account_months"
-   ],
-   "problem": []
-  },
-  {
-   "notice": "2026000573",
-   "name": "세종스마트시티 엘 수자인(행정중심복합도시 5-1생활권 L11블록, 꽃나루마을 28단지)",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000573&pblancNo=2026000573",
-   "attachments": 1,
-   "pdfs": 1,
-   "attachment_list": [
-    {
-     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000573&pblancNo=2026000573&atchmnflSeqNo=2026041&atchmnflSn=6",
-     "bytes": 1461247,
-     "pages": 89,
-     "chars": 188975,
-     "head": "- 1 - ※ 단지 주요정보 (분양문의) 1866-2122 주택유형 해당지역 기타지역 규제지역여부 민영 세종특별자치시 1년 이상 계속 거주자 ("
-    }
-   ],
-   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000573&pblancNo=2026000573&atchmnflSeqNo=2026041&atchmnflSn=6",
-   "pages": 89,
-   "pages_read": 89,
-   "chars_read": 189063,
-   "empty_pages": [],
-   "chars_per_page_min": 382,
-   "fields": {
-    "need_head": false,
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 6,
-    "residence": {
-     "area": "세종특별자치시",
-     "months": 12,
-     "since": "2025-11-27"
-    }
-   },
-   "fields_merged": {
-    "need_head": false,
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 6,
-    "residence": {
-     "area": "세종특별자치시",
-     "months": 12,
-     "since": "2025-11-27"
-    }
-   },
-   "fields_pdfium": {
-    "need_head": false,
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 6,
-    "residence": {
-     "area": "세종특별자치시",
-     "months": 12,
-     "since": "2025-11-27"
-    }
-   },
-   "pdfium_chars": 188050,
-   "problem": []
-  },
-  {
    "notice": "2026000572",
    "name": "세종스마트시티 엘 수자인(행정중심복합도시 5-1생활권 L8블록, 꽃나루마을 26단지)",
    "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000572&pblancNo=2026000572",
@@ -2411,126 +2472,6 @@
     }
    },
    "pdfium_chars": 179572,
-   "problem": []
-  },
-  {
-   "notice": "2026000571",
-   "name": "세종스마트시티 엘 수자인(행정중심복합도시 5-1생활권 L7블록, 꽃나루마을 24단지)",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000571&pblancNo=2026000571",
-   "attachments": 1,
-   "pdfs": 1,
-   "attachment_list": [
-    {
-     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000571&pblancNo=2026000571&atchmnflSeqNo=2026043&atchmnflSn=5",
-     "bytes": 1566245,
-     "pages": 94,
-     "chars": 202745,
-     "head": "- 1 - ※ 정정 내용 : 최초 입주자모집공고 내용 중 84DT2, 84DT3, 84DT4, 84DT1A, 84DT1B 타입의 발코니 확장비가"
-    }
-   ],
-   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000571&pblancNo=2026000571&atchmnflSeqNo=2026043&atchmnflSn=5",
-   "pages": 94,
-   "pages_read": 94,
-   "chars_read": 202838,
-   "empty_pages": [],
-   "chars_per_page_min": 280,
-   "fields": {
-    "need_head": false,
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 6,
-    "residence": {
-     "area": "세종특별자치시",
-     "months": 12,
-     "since": "2025-11-27"
-    }
-   },
-   "fields_merged": {
-    "need_head": false,
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 6,
-    "residence": {
-     "area": "세종특별자치시",
-     "months": 12,
-     "since": "2025-11-27"
-    }
-   },
-   "fields_pdfium": {
-    "need_head": false,
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 6,
-    "residence": {
-     "area": "세종특별자치시",
-     "months": 12,
-     "since": "2025-11-27"
-    }
-   },
-   "pdfium_chars": 201882,
-   "problem": []
-  },
-  {
-   "notice": "2026000570",
-   "name": "세종스마트시티 엘 수자인(행정중심복합도시 5-1생활권 L6블록, 꽃나루마을 16단지)",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000570&pblancNo=2026000570",
-   "attachments": 1,
-   "pdfs": 1,
-   "attachment_list": [
-    {
-     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000570&pblancNo=2026000570&atchmnflSeqNo=2026046&atchmnflSn=6",
-     "bytes": 1385378,
-     "pages": 91,
-     "chars": 191939,
-     "head": "- 1 - ※ 정정 내용 : 최초 입주자모집공고 내용 중 84DT2, 84DT3, 84DT4, 84DT1A, 84DT1B 타입의 발코니 확장비가"
-    }
-   ],
-   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000570&pblancNo=2026000570&atchmnflSeqNo=2026046&atchmnflSn=6",
-   "pages": 91,
-   "pages_read": 91,
-   "chars_read": 192029,
-   "empty_pages": [],
-   "chars_per_page_min": 617,
-   "fields": {
-    "need_head": false,
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 6,
-    "residence": {
-     "area": "세종특별자치시",
-     "months": 12,
-     "since": "2025-11-27"
-    }
-   },
-   "fields_merged": {
-    "need_head": false,
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 6,
-    "residence": {
-     "area": "세종특별자치시",
-     "months": 12,
-     "since": "2025-11-27"
-    }
-   },
-   "fields_pdfium": {
-    "need_head": false,
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 6,
-    "residence": {
-     "area": "세종특별자치시",
-     "months": 12,
-     "since": "2025-11-27"
-    }
-   },
-   "pdfium_chars": 190861,
    "problem": []
   },
   {
@@ -2628,64 +2569,183 @@
    "problem": []
   },
   {
-   "notice": "2026000568",
-   "name": "사천선인지구 S4블록(한림풀에버)",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000568&pblancNo=2026000568",
+   "notice": "2026910333",
+   "name": "더샵 천안라크원",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910333&pblancNo=2026910333",
    "attachments": 1,
    "pdfs": 1,
    "attachment_list": [
     {
-     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000568&pblancNo=2026000568&atchmnflSeqNo=2016034&atchmnflSn=5",
-     "bytes": 1119119,
-     "pages": 56,
-     "chars": 135607,
-     "head": "- 1 - ※ 단지 주요정보 (분양문의) 055-854-9600 주택유형 해당지역 기타지역 규제지역여부 민영 사천시 거주자 경상남도, 부산광역시"
+     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910333&pblancNo=2026910333&atchmnflSeqNo=2076999&atchmnflSn=5",
+     "bytes": 371339,
+     "pages": 13,
+     "chars": 29807,
+     "head": "- 1 - ※ 단지 주요정보 분양문의( ) 1600-6833 주택유형 규제지역여부 무순위 사후 자격요건( ) 민영 비규제지역 무순위 사후 입주자"
     }
    ],
-   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000568&pblancNo=2026000568&atchmnflSeqNo=2016034&atchmnflSn=5",
-   "pages": 56,
-   "pages_read": 56,
-   "chars_read": 135662,
+   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910333&pblancNo=2026910333&atchmnflSeqNo=2076999&atchmnflSn=5",
+   "pages": 13,
+   "pages_read": 13,
+   "chars_read": 29819,
    "empty_pages": [],
-   "chars_per_page_min": 324,
+   "chars_per_page_min": 409,
    "fields": {
     "need_head": false,
-    "price_cap": true,
+    "price_cap": false,
     "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 6,
+    "rewin_years": 0,
     "residence": {
-     "area": "사천시",
+     "area": null,
      "months": 0,
      "since": null
     }
    },
    "fields_merged": {
     "need_head": false,
-    "price_cap": true,
+    "price_cap": false,
     "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 6,
+    "rewin_years": 0,
     "residence": {
-     "area": "사천시",
+     "area": null,
      "months": 0,
      "since": null
     }
    },
    "fields_pdfium": {
     "need_head": false,
-    "price_cap": true,
+    "price_cap": false,
     "residence_duty": 0,
-    "rewin_years": 10,
-    "account_months": 6,
+    "rewin_years": 0,
     "residence": {
-     "area": "사천시",
+     "area": null,
      "months": 0,
      "since": null
     }
    },
-   "pdfium_chars": 135020,
+   "pdfium_chars": 28606,
    "problem": []
+  },
+  {
+   "notice": "2026910329",
+   "name": "구미 파크원 데시앙",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910329&pblancNo=2026910329",
+   "attachments": 1,
+   "pdfs": 1,
+   "attachment_list": [
+    {
+     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910329&pblancNo=2026910329&atchmnflSeqNo=2065005&atchmnflSn=2",
+     "bytes": 292367,
+     "pages": 10,
+     "chars": 18304,
+     "head": "- 1 - ※ 단지 주요정보 (분양문의) 054-443-1355 주택유형 규제지역여부 무순위(사후) 자격요건 민영 비규제지역 무순위(사후) 입주"
+    }
+   ],
+   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910329&pblancNo=2026910329&atchmnflSeqNo=2065005&atchmnflSn=2",
+   "pages": 10,
+   "pages_read": 10,
+   "chars_read": 18313,
+   "empty_pages": [],
+   "chars_per_page_min": 683,
+   "fields": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "ext": 0.156,
+    "residence": {
+     "area": null,
+     "months": 0,
+     "since": null
+    }
+   },
+   "fields_merged": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "ext": 0.156,
+    "residence": {
+     "area": null,
+     "months": 0,
+     "since": null
+    }
+   },
+   "fields_pdfium": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "ext": 0.156,
+    "residence": {
+     "area": null,
+     "months": 0,
+     "since": null
+    }
+   },
+   "pdfium_chars": 18096,
+   "problem": []
+  },
+  {
+   "notice": "2026910322",
+   "name": "청계 노르웨이숲(15차)",
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910322&pblancNo=2026910322",
+   "attachments": 1,
+   "pdfs": 1,
+   "attachment_list": [
+    {
+     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910322&pblancNo=2026910322&atchmnflSeqNo=2048129&atchmnflSn=4",
+     "bytes": 1199252,
+     "pages": 16,
+     "chars": 27216,
+     "head": "- 1 - ※ 해당 주택건설지역인 서울특별시 중구는 ‘25.10.16. 투기과열지구로 지정되었으나, 본 주택은 ‘25.10.15. 이전 최초 입"
+    }
+   ],
+   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910322&pblancNo=2026910322&atchmnflSeqNo=2048129&atchmnflSn=4",
+   "pages": 16,
+   "pages_read": 16,
+   "chars_read": 27231,
+   "empty_pages": [
+    12,
+    16
+   ],
+   "chars_per_page_min": 15,
+   "fields": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "residence": {
+     "area": null,
+     "months": 0,
+     "since": null
+    }
+   },
+   "fields_merged": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "residence": {
+     "area": null,
+     "months": 0,
+     "since": null
+    }
+   },
+   "fields_pdfium": {
+    "need_head": false,
+    "price_cap": false,
+    "residence_duty": 0,
+    "rewin_years": 0,
+    "residence": {
+     "area": null,
+     "months": 0,
+     "since": null
+    }
+   },
+   "pdfium_chars": 26419,
+   "problem": [
+    "글자가 거의 없는 쪽 2개 (스캔 이미지·표 그림 추정): [12, 16]"
+   ]
   },
   {
    "notice": "2026930054",
@@ -3540,177 +3600,6 @@
     }
    },
    "pdfium_chars": 18205,
-   "problem": []
-  },
-  {
-   "notice": "2026910310",
-   "name": "계양신도시 카이브 유보라(AC3BL)",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910310&pblancNo=2026910310",
-   "attachments": 1,
-   "pdfs": 1,
-   "attachment_list": [
-    {
-     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910310&pblancNo=2026910310&atchmnflSeqNo=2043036&atchmnflSn=3",
-     "bytes": 149376,
-     "pages": 10,
-     "chars": 20685,
-     "head": "- 1 - ※ 단지 주요정보 (분양문의) 1800-0320 주택유형 규제지역여부 무순위(사후) 자격요건 민영 비규제지역 무순위(사후) 입주자모집"
-    }
-   ],
-   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910310&pblancNo=2026910310&atchmnflSeqNo=2043036&atchmnflSn=3",
-   "pages": 10,
-   "pages_read": 10,
-   "chars_read": 20694,
-   "empty_pages": [],
-   "chars_per_page_min": 1445,
-   "fields": {
-    "need_head": false,
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "residence": {
-     "area": null,
-     "months": 0,
-     "since": null
-    }
-   },
-   "fields_merged": {
-    "need_head": false,
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "residence": {
-     "area": null,
-     "months": 0,
-     "since": null
-    }
-   },
-   "fields_pdfium": {
-    "need_head": false,
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "residence": {
-     "area": null,
-     "months": 0,
-     "since": null
-    }
-   },
-   "pdfium_chars": 19616,
-   "problem": []
-  },
-  {
-   "notice": "2026910309",
-   "name": "계양신도시 카이브 유보라(AC4BL)",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910309&pblancNo=2026910309",
-   "attachments": 1,
-   "pdfs": 1,
-   "attachment_list": [
-    {
-     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910309&pblancNo=2026910309&atchmnflSeqNo=2043047&atchmnflSn=3",
-     "bytes": 148440,
-     "pages": 10,
-     "chars": 20475,
-     "head": "- 1 - ※ 단지 주요정보 (분양문의) 1800-0320 주택유형 규제지역여부 무순위(사후) 자격요건 민영 비규제지역 무순위(사후) 입주자모집"
-    }
-   ],
-   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910309&pblancNo=2026910309&atchmnflSeqNo=2043047&atchmnflSn=3",
-   "pages": 10,
-   "pages_read": 10,
-   "chars_read": 20484,
-   "empty_pages": [],
-   "chars_per_page_min": 1445,
-   "fields": {
-    "need_head": false,
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "residence": {
-     "area": null,
-     "months": 0,
-     "since": null
-    }
-   },
-   "fields_merged": {
-    "need_head": false,
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "residence": {
-     "area": null,
-     "months": 0,
-     "since": null
-    }
-   },
-   "fields_pdfium": {
-    "need_head": false,
-    "price_cap": true,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "residence": {
-     "area": null,
-     "months": 0,
-     "since": null
-    }
-   },
-   "pdfium_chars": 19403,
-   "problem": []
-  },
-  {
-   "notice": "2026910308",
-   "name": "화성 향남 롯데캐슬 시그니처",
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910308&pblancNo=2026910308",
-   "attachments": 1,
-   "pdfs": 1,
-   "attachment_list": [
-    {
-     "url": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910308&pblancNo=2026910308&atchmnflSeqNo=2043097&atchmnflSn=1",
-     "bytes": 398490,
-     "pages": 8,
-     "chars": 22744,
-     "head": "화성 향남 롯데캐슬 시그니처 - 1 - 화성 향남 롯데캐슬 시그니처 무순위 사후( ) 입주자모집공고 구글플레이스토어 애플앱스토어 청약 앱 설치 "
-    }
-   ],
-   "chosen": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910308&pblancNo=2026910308&atchmnflSeqNo=2043097&atchmnflSn=1",
-   "pages": 8,
-   "pages_read": 8,
-   "chars_read": 22751,
-   "empty_pages": [],
-   "chars_per_page_min": 1593,
-   "fields": {
-    "need_head": false,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "residence": {
-     "area": null,
-     "months": 0,
-     "since": null
-    }
-   },
-   "fields_merged": {
-    "need_head": false,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "residence": {
-     "area": null,
-     "months": 0,
-     "since": null
-    }
-   },
-   "fields_pdfium": {
-    "need_head": false,
-    "price_cap": false,
-    "residence_duty": 0,
-    "rewin_years": 0,
-    "residence": {
-     "area": null,
-     "months": 0,
-     "since": null
-    }
-   },
-   "pdfium_chars": 23295,
    "problem": []
   }
  ]

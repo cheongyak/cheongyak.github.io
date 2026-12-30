@@ -1,50 +1,50 @@
 {
- "date": "2026-12-25 08:15",
- "golden_notices": 68,
+ "date": "2026-12-31 07:54",
+ "golden_notices": 69,
  "stat": {
   "pypdf": {
-   "ok": 729,
+   "ok": 738,
    "wrong": 0,
-   "missing": 60,
-   "rent_ok": 198,
+   "missing": 61,
+   "rent_ok": 199,
    "rent_wrong": 0,
    "rent_missing": 0,
-   "notices": 68
+   "notices": 69
   },
   "pdfium": {
-   "ok": 730,
+   "ok": 739,
    "wrong": 0,
-   "missing": 59,
-   "rent_ok": 198,
+   "missing": 60,
+   "rent_ok": 199,
    "rent_wrong": 0,
    "rent_missing": 0,
-   "notices": 68
+   "notices": 69
   },
   "plumber": {
-   "ok": 673,
+   "ok": 678,
    "wrong": 8,
-   "missing": 108,
-   "rent_ok": 184,
+   "missing": 113,
+   "rent_ok": 185,
    "rent_wrong": 0,
    "rent_missing": 14,
-   "notices": 68
+   "notices": 69
   },
   "merged": {
-   "ok": 732,
+   "ok": 741,
    "wrong": 0,
-   "missing": 57,
-   "rent_ok": 198,
+   "missing": 58,
+   "rent_ok": 199,
    "rent_wrong": 0,
    "rent_missing": 0,
-   "notices": 68
+   "notices": 69
   }
  },
  "merged_wrong": 0,
  "coverage": {
-  "pypdf": 17,
-  "pdfium": 17,
-  "plumber": 17,
-  "notices": 17
+  "pypdf": 13,
+  "pdfium": 13,
+  "plumber": 13,
+  "notices": 13
  },
  "wrong": [
   "plumber 2015122300020453 일반.asset_manwon: 읽음 34500 ≠ 정답 'excluded'",
@@ -73,6 +73,6 @@
  ],
  "conflicts": [],
  "_data": {
-  "lh": "74b925b2d2e9"
+  "lh": "54f74af2a40a"
  }
 }

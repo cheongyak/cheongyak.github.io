@@ -382,13 +382,15 @@
 
 	<script>
 		
+
+		
 		/* 팝업 닫으면 다신보지않기 */
-		function closeStopInfo6() {
+/* 		function closeStopInfo6() {
 			if ($("#stop_info6 #today_show6").is(":checked")) {
 				localStorage.setItem("anyidNoticeHidden", "Y");
 			}
 			$("#stop_info6").hide(); //popclose 오류로인한 코드 변경
-		}
+		} */
 		
 		var strReqUri = "/WEB-INF/jsp/ghhmw/sr/SR7150M01.jsp";
 		strReqUri = strReqUri.toUpperCase();
@@ -451,8 +453,11 @@
 
 </head>
 <body>
+
+
 <!--  SR-10090 : 팝업 미게시처리 -->
 <!-- 이미지 팝업 index 이미지 팝업과 함께 작업 popOpen($('button[data-modal="stop_info6"]')); -->
+<!-- [SR-12695] Any-ID 설명 팝업 제거  -->
 
 <!-- 웹접근성 네비게이션///// -->
 <div class="navi_tab">
@@ -1640,14 +1645,16 @@ document.querySelectorAll('a').forEach(function(link) {
 		}
 
 		//1.정상적인 경우
-		location.href = "/oidc/auth" + "?endPoint=" + encodeURIComponent(endPoint);
+		//location.href = "/oidc/auth" + "?endPoint=" + encodeURIComponent(endPoint);
 
-		//2.정부통합로인은 제외시키며 netfunnel 사용
-		  //anyLoginForm.jsp 의 anyidC.LOAD_MODULE수정
-		  //.$net.href('/loginWait'); 로 변경
+		//2.netfunnel 사용
+		$net.href('/loginWait');
 
-		//3.GH주택청약센터 로그인만 사용
-		//$net.href('/login/newlogin.do');
+		//3.정부통합로인은 제외시키며 netfunnel 사용
+		//anyLoginForm.jsp 의 anyidC.LOAD_MODULE수정
+
+		//4.GH주택청약센터 로그인만 사용
+		//$net.href('/login/login.do');
 	}
 
 	function cleanLoginConfirmQuery() {

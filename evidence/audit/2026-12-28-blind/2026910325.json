@@ -1,0 +1,21 @@
+{
+  "id": "2026910325",
+  "name": "더샵 트리센트(조합원 자격상실 세대분)",
+  "fields": {
+    "supply_class": {"value": "민영주택", "status": "stated", "quote": "주택유형 규제지역여부 무순위(사후) 자격요건 민영주택 비규제지역 무순위(사후)", "note": "사업주체 문현마루지역주택조합"},
+    "supply_kind": {"value": "무순위(사후접수)", "status": "unclear", "quote": "더샵 트리센트(조합원 자격상실 세대분) 무순위(사후) 입주자모집공고 / 최초 입주자모집공고 시 1순위 및 2순위 청약 마감된 주택형으로, 예비입주자를 대상으로 추가입주자를 선정하고 남은 미계약 세대를 공급", "note": "제목은 '조합원 자격상실 세대분'인데 본문은 '예비입주자 선정 후 남은 미계약 세대'라 적음. 접수 방식은 무순위(사후). 잔여 2세대(84㎡)"},
+    "correction": {"value": null, "status": "not_stated", "quote": "", "note": "정정·변경 문구 없음"},
+    "need_head": {"value": false, "status": "stated", "quote": "무순위(사후) 입주자모집공고일 현재 부산광역시·울산광역시·경상남도에 거주하는 무주택세대구성원", "note": "무주택세대구성원, 통장 무관"},
+    "price_cap": {"value": false, "status": "stated", "quote": "재당첨제한 전매제한 거주의무기간 분양가상한제 / 없음 최초 당첨자발표일(2026.12.01.)로부터 6개월 없음 미적용", "note": ""},
+    "residence_duty": {"value": 0, "status": "stated", "quote": "거주의무기간 ... 없음", "note": "단지 주요정보 표"},
+    "rewin_years": {"value": 0, "status": "stated", "quote": "재당첨제한 ... 없음 / 청약통장을 사용하지 않는 청약으로 청약 당첨(예비입주자 선정 포함) 시 당첨자로 명단관리 되지 않아 재당첨 제한 등 제한을 받지 않습니다", "note": ""},
+    "resale": {"value": {"months": 6, "base": "최초 입주자모집공고의 당첨자발표일 2026-12-01"}, "status": "stated", "quote": "본 아파트의 전매제한은 최초 입주자모집공고의 당첨자발표일(2026.12.01.)로부터 6개월간 적용됩니다.", "note": ""},
+    "account_months": {"value": 0, "status": "stated", "quote": "청약통장 가입여부와 무관하게 신청가능", "note": "무순위라 통장 요건 없음"},
+    "deposit_count": {"value": 0, "status": "stated", "quote": "청약통장 가입여부와 무관하게 신청가능", "note": "민영·무순위, 납입 요건 없음"},
+    "residence": {"value": {"area": "부산광역시·울산광역시·경상남도", "months": 0, "since": "2026-12-22", "others": [], "equal": true}, "status": "stated", "quote": "본 주택의 무순위(사후) 입주자모집공고일은 2026.12.22.(화)이며(청약자격 요건 중 나이, 거주요건 등의 판단기준일) / 부산광역시·울산광역시·경상남도에 거주하는 무주택세대구성원", "note": "해당·기타 구분 없이 세 시·도 거주자 대상 무작위 추첨. 거주기간 요건 문구 없음(공고일 현재 거주)"},
+    "score_ratio": {"value": [{"over_m2": 60, "upto_m2": 85, "score_pct": 0, "lottery_pct": 100}], "status": "stated", "quote": "한국부동산원 입주자 선정 프로그램에 의해 주택형별 무작위 추첨으로 무순위(사후) 당첨자 선정", "note": "가점제 없음, 전량 무작위 추첨(84㎡만 공급)"},
+    "pay_ratio": {"value": {"contract_pct": 5, "mid_pct": 60, "balance_pct": 35}, "status": "stated", "quote": "공급금액 계약금(5%) 중도금(60%) 잔금(35%)", "note": "계약금 1차 10,000,000 + 2차 31,150,000"},
+    "mc_quota": {"value": null, "status": "not_stated", "quote": "", "note": "특별공급 없음(무순위)"},
+    "special_supply": {"value": {"types": [], "special_none": true, "total_units": 2}, "status": "stated", "quote": "총 803세대 중 일반분양 103세대 중 잔여 2세대", "note": "무순위 공고로 특별공급 항목 없음"}
+  }
+}
