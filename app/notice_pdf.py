@@ -1047,8 +1047,10 @@ def _parse_equity_total_limits(text: str) -> Optional[dict]:
         return None
     seg = f[gi: gi + 1200]
     six = r"((?:\d{1,2},\d{3},\d{3}){6})"
+    # 맞벌이 괄호: 527 '140%본인및배우자가모두소득이있는경우()'(뒤섞임) · 655 '140%(본인및배우자가모두소득이있는경우)'(제자리)
+    dual = r"%(?:본인및배우자가모두소득이있는경우\(\)|\(본인및배우자가모두소득이있는경우\))"
     def row(label, a, b):
-        m = re.search(label + r"도시근로자가구당월평균소득액의" + a + "%" + six + r"도시근로자가구당월평균소득액의" + b + r"%본인및배우자가모두소득이있는경우\(\)" + six, seg)
+        m = re.search(label + r"도시근로자가구당월평균소득액의" + a + "%" + six + r"도시근로자가구당월평균소득액의" + b + dual + six, seg)
         if not m:
             return None
         x, y = [[int(v.replace(",", "")) for v in re.findall(r"\d{1,2},\d{3},\d{3}", g)] for g in (m.group(1), m.group(2))]
@@ -1056,14 +1058,16 @@ def _parse_equity_total_limits(text: str) -> Optional[dict]:
                 and all(abs(v - round(b0 * int(b) / 100)) <= 1 for v, b0 in zip(y, _PUB_BASE100))):
             return None
         return x, y
-    pri, el = row(r"우선공급순위자\(1\)\(30%\)", "100", "140"), row(r"추첨공급\(20%\)", "100", "200")
-    base = re.search(r"차감한금액이백만원이하(\d{3})청년계층은신청자", f)
+    # 2026000655 고양창릉 S-2 지분적립형(2026-12-31 아침 자동 고치기): 순위 칸 '우선공급(1순위자)(30%)'(제자리) ·
+    #  <표2> '차감한 금액이 362,000천원 이하 (청년 계층은 신청자 본인 …' · <표3> '차감한 금액이 397,000천원 이하 ※ 청년 특별공급의 경우'
+    pri, el = row(r"(?:우선공급순위자\(1\)|우선공급\(1순위자\))\(30%\)", "100", "140"), row(r"추첨공급\(20%\)", "100", "200")
+    base = re.search(r"차감한금액이백만원이하(\d{3})청년계층은신청자", f) or re.search(r"차감한금액이(\d{3}),000천원이하\(청년계층은신청자본인", f)
     if not (pri and el and base):
         return None
     amt = lambda r: {**{str(n): [r[0][0], r[1][0]] for n in (1, 2, 3)}, **{str(n): [r[0][n - 3], r[1][n - 3]] for n in range(4, 9)}}
     out = {"kind": "total", "eligible": {"base": [100, 200], "one": 100, "two": [100, 200]}, "priority": {"base": [100, 140], "one": 100, "two": [100, 140]},
            "total_asset": int(base.group(1)) * 100, "area_max": None, "amounts": {"elig": amt(el), "pri": amt(pri)}}
-    rel = re.findall(r"차감한금액이\+\+\+①②③④⑤천원이하(\d{3}),000청년특별공급의경우", f)
+    rel = re.findall(r"차감한금액이\+\+\+①②③④⑤천원이하(\d{3}),000청년특별공급의경우", f) or re.findall(r"차감한금액이(\d{3}),000천원이하※청년특별공급의경우", f)
     if len(rel) == 2 and int(base.group(1)) < int(rel[0]) < int(rel[1]):
         out["total_asset_relax"] = [int(rel[0]) * 100, int(rel[1]) * 100]
     return out
@@ -2089,8 +2093,17 @@ def notice_facts(text: str, prices_man: Optional[dict] = None) -> dict:
     t = re.sub(r"[ \t]+", " ", text)
     flat = re.sub(r"\s+", "", text)
     rows = {}
-    for m in re.finditer(r"도시근로자 가구당 월평균소득(?:액)?의 (\d{2,3})%\s*(?:\([^)]{0,40}\))?\s*((?:[\d,]{7,11}\s+){5}[\d,]{7,11})", t):
+    # 표 머리가 '구 분 1인(청년) 3인 이하 4인 5인 6인 7인 8인' 인 7칸 표 — 첫 칸(1인 청년)을 빼고 3인 이하~8인만 대조한다.
+    # 머리글로 확인되지 않는 7칸 줄은 어느 칸이 빠졌는지 모르니 읽지 않는다(추측 금지).
+    # (2026000655 고양창릉 S-2 지분적립형 <표6> 출산가구 소득기준 완화 — 앞 6칸을 그대로 읽어 거짓 '공고문 대조' 8건, 2026-12-31 아침 자동 고치기)
+    heads = [(h.start(), re.findall(r"(\d)인", h.group(0))) for h in re.finditer(r"구 ?분 (?:\d인(?:\([^)]{0,6}\))?\*?(?: 이하)? ){5,6}\d인", t)]
+    for m in re.finditer(r"도시근로자 가구당 월평균소득(?:액)?의 (\d{2,3})%\s*(?:\([^)]{0,40}\))?\s*((?:[\d,]{7,11}\s+){5}[\d,]{7,11})(?:\s+([\d,]{7,11})(?![\d,]))?", t):
         nums = [int(x.replace(",", "")) for x in m.group(2).split()]
+        if m.group(3):
+            hd = [c for p, c in heads if p < m.start()]
+            if not (hd and hd[-1] == ["1", "3", "4", "5", "6", "7", "8"]):
+                continue
+            nums = nums[1:] + [int(m.group(3).replace(",", ""))]
         if all(1_000_000 <= v <= 60_000_000 for v in nums):
             rows.setdefault(m.group(1), nums)
     for m in re.finditer(r"(\d{2,3})% 이하\s*((?:~[\d,]{7,11}원\s*){6})", t):   # 민영 표기 '130% 이하 ~9,793,892원 …'

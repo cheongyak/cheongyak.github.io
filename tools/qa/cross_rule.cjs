@@ -138,14 +138,21 @@ const ROOT = join(__dirname, '../..'), DOCS = join(ROOT, 'docs');
         const J = rentalJudge(N, p), T = N.terms, ref = (N.terms && N.terms.ref_date) || N.posted, age = rAge(p.birth, ref), L = { id: 'LH-' + N.id, name: N.name };
         J.groups.forEach((g, gi) => { const G = T.groups[gi]; checks += 6; if (g.s !== 'ok') return;
           // LH-ELIG-001: 가능인데 소득이 그 계층 최대 기준(1인·2인 가산 + 맞벌이(30%p 또는 공고문 dual_add) + 출산 20%p)을 넘음
-          if (G.income_pct && G.income_pct !== 'excluded' && p.hhIncomeYear != null && p.hhIncomeYear !== '' && p.hhSize && !(G.key === '청년' && p.household === 'parents') && G.key !== '대학생') {
+          /* self_basis: SH 청년안심주택 청년 3순위 '1인가구 기준으로 본인 소득과 자산을 심사'(309925·315688) — 세대 소득·세대 총자산이 아니라 본인 소득(income)·본인 총자산(youthAsset)으로 본다 (2026-12-29 315688 거짓 경보 37건) */
+          const selfB = G.key === '청년' && G.self_basis === true;
+          if (selfB && G.income_pct && G.income_pct !== 'excluded' && p.income != null && p.income !== '') {
+            const pct = G.income_pct['1'], base = rIncomeBase(N, 1);
+            if (pct != null && base && Number(p.income) * 10000 / 12 > base * (pct + 20) / 100 + 1) v('LH-ELIG-001', 'CRITICAL', L, G.key + ' 본인 소득 월 ' + Math.round(Number(p.income) * 10000 / 12), '계층 가능', '불가', ['income', 'terms.income_pct'], '공고문 소득 기준표(본인 1인 가구 기준)', null);
+          }
+          if (typeof G.asset_manwon === 'number' && selfB && p.youthAsset != null && p.youthAsset !== '' && Number(p.youthAsset) > G.asset_manwon * 1.2 + 1) v('LH-ELIG-002', 'CRITICAL', L, G.key + ' 본인 총자산 ' + p.youthAsset, '계층 가능', '불가', ['youthAsset', 'terms.asset_manwon'], '공고문 자산 기준(본인)', null);
+          if (G.income_pct && G.income_pct !== 'excluded' && p.hhIncomeYear != null && p.hhIncomeYear !== '' && p.hhSize && !(G.key === '청년' && p.household === 'parents') && !selfB && G.key !== '대학생') {
             const n = Number(p.hhSize), pct = G.income_pct[n === 1 ? '1' : n === 2 ? '2' : '3+'], base = rIncomeBase(N, n);
             if (pct != null && base && Number(p.hhIncomeYear) * 10000 / 12 > base * (pct + 20 + Math.max(30, Number(G.dual_add) || 0)) / 100 + 1)   /* 맞벌이 가산은 공고문 값(SH 신혼·신생아 Ⅱ +70%p)이 30%p 보다 크면 그 값 */ v('LH-ELIG-001', 'CRITICAL', L, G.key + ' 소득 월 ' + Math.round(Number(p.hhIncomeYear) * 10000 / 12), '계층 가능', '불가', ['hhIncomeYear', 'terms.income_pct'], '공고문 소득 기준표', null);
           }
           // LH-ELIG-002: 가능인데 자동차·총자산이 한도(+출산 20%)를 넘음
           if (typeof G.car_manwon === 'number' && p.carValue != null && p.carValue !== '' && Number(p.carValue) > G.car_manwon * 1.2 + 1) v('LH-ELIG-002', 'CRITICAL', L, G.key + ' 자동차 ' + p.carValue, '계층 가능', '불가', ['carValue', 'terms.car_manwon'], '공고문 자산 기준', null);
           if (typeof G.car_manwon === 'number' && G.car_manwon === 0 && Number(p.carValue) > 0) v('LH-ELIG-002', 'CRITICAL', L, G.key + ' 자동차 소유', '계층 가능', '불가(자동차 소유 불가)', ['carValue'], '공고문 대학생 계층', null);
-          if (typeof G.asset_manwon === 'number' && !['대학생'].includes(G.key) && !(G.key === '청년' && p.household === 'parents') && p.realEstate != null && p.carValue != null && townAssetParts(p).total > G.asset_manwon * 1.2 + 1) v('LH-ELIG-002', 'CRITICAL', L, G.key + ' 총자산 ' + townAssetParts(p).total, '계층 가능', '불가', ['totalAsset', 'terms.asset_manwon'], '공고문 자산 기준', null);
+          if (typeof G.asset_manwon === 'number' && !['대학생'].includes(G.key) && !(G.key === '청년' && p.household === 'parents') && !selfB && p.realEstate != null && p.carValue != null && townAssetParts(p).total > G.asset_manwon * 1.2 + 1) v('LH-ELIG-002', 'CRITICAL', L, G.key + ' 총자산 ' + townAssetParts(p).total, '계층 가능', '불가', ['totalAsset', 'terms.asset_manwon'], '공고문 자산 기준', null);
           // LH-ELIG-003: 신청자격 거주 요건 밖인데 가능
           if (T.local && T.local.sido && p.homeSido && p.homeSido !== T.local.sido) v('LH-ELIG-003', 'CRITICAL', L, G.key + ' 거주 ' + p.homeSido, '계층 가능', '불가(' + T.local.name + ' 거주자만)', ['homeSido', 'terms.local'], '공고문 신청자격', null);
           // 사는 시·군 자유 입력('경남 창원시 마산회원구' 등)에서 시·군 낱말을 찾아 비교 — 시·군 낱말이 없으면(구만) 가능이면 안 됨
@@ -162,12 +169,13 @@ const ROOT = join(__dirname, '../..'), DOCS = join(ROOT, 'docs');
           if (own && !T.homeless_relaxed) v('LH-HOME-001', 'CRITICAL', L, G.key + ' 주택 소유', '가능', '불가', ['selfOwn', 'spouseOwn'], '공고문 무주택 요건', null);
           // LH-MONO-001: 모르는 칸이 있는데 가능 (그 기준이 적용되는 경우)
           const unk = [];
-          if (G.income_pct && G.income_pct !== 'excluded' && G.key !== '대학생' && (p.hhSize == null || p.hhSize === '')) unk.push('hhSize');
+          if (G.income_pct && G.income_pct !== 'excluded' && G.key !== '대학생' && !(G.key === '청년' && G.self_basis === true) && (p.hhSize == null || p.hhSize === '')) unk.push('hhSize');   /* self_basis 는 1인 가구 기준 — 가구원 수를 쓰지 않음 */
           if (typeof G.car_manwon === 'number' && (p.carValue == null || p.carValue === '')) unk.push('carValue');
           if ((G.key === '청년' || G.key === '고령자') && !p.birth) unk.push('birth');
           // 2026-10-05 R3~R5: 기본값 0·false 칸은 '입력함'(_set) 표시가 있어야 값으로 본다
           const ent = k => p[k] != null && p[k] !== '' && !((DEFAULT_PROFILE[k] === 0 || DEFAULT_PROFILE[k] === false) && p[k] === DEFAULT_PROFILE[k] && !(p._set || []).includes(k));
-          const ymember = G.key === '청년' && p.household === 'parents' && !G.married_ok;
+          const ymember = selfB || (G.key === '청년' && p.household === 'parents' && !G.married_ok);
+          if (selfB && typeof G.asset_manwon === 'number' && (p.youthAsset == null || p.youthAsset === '')) unk.push('youthAsset');
           if (G.income_pct && G.income_pct !== 'excluded' && !['대학생', '주거급여수급자'].includes(G.key) && (ymember ? !ent('income') : (p.hhIncomeYear == null || p.hhIncomeYear === '') && !ent('income'))) unk.push('income');
           if (typeof G.asset_manwon === 'number' && !['대학생', '주거급여수급자'].includes(G.key) && !ymember && ['realEstate', 'carValue', 'cash', 'liquid', 'deposit'].some(k => !ent(k))) unk.push('asset');
           if (G.homeless === 'household' && !T.homeless_relaxed && p.hhHomes !== '0' && !(Number(p.hhSize) === 1 && p.married === false && p.selfOwn === false && !(p.eldersOnDeed > 0) && p.household !== 'parents')) unk.push('hhHomes');

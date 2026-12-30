@@ -1,8 +1,576 @@
 {
- "updated": "2026-12-25 07:58",
+ "updated": "2026-12-31 08:02",
  "source": "SH 인터넷청약시스템 공고 및 공지 > 주택임대 (서울주택도시개발공사)",
- "count": 20,
+ "count": 22,
  "notices": [
+  {
+   "id": "SH-315678",
+   "org": "SH",
+   "name": "[청년형] 특화형 매입임대주택 입주자 모집 공고(운영기관 : 유니버설하우징협동조합)",
+   "type": "청년 매입임대",
+   "youth": true,
+   "judge_type": true,
+   "region": "서울특별시",
+   "posted": "2026-12-29",
+   "close": "2027-01-06",
+   "status": null,
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?multi_itm_seq=2&seq=315678",
+   "url_mobile": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315678",
+   "schedule": [
+    {
+     "complex": null,
+     "apply_start": "2027-01-05",
+     "apply_end": "2027-01-06",
+     "docs_target": null,
+     "winner": null,
+     "rank1": false,
+     "quote": "서류접수 : E-mail 자 체 심 사 2027.01.05. ~ 2027.01.06."
+    }
+   ],
+   "complexes": [],
+   "units": [],
+   "rents": [],
+   "terms": {
+    "sh": true,
+    "income_basis": "도시근로자 월평균소득",
+    "birth_bonus": "none",
+    "relaxed": false,
+    "homeless_relaxed": false,
+    "groups": [
+     {
+      "key": "청년",
+      "name": "청년(미혼)",
+      "age_min": 19,
+      "age_max": 39,
+      "homeless": "self",
+      "income_household": true,
+      "hh_home_scan": true,
+      "income_pct": {
+       "1": 120,
+       "2": 110,
+       "3+": 100
+      },
+      "asset_manwon": 34500,
+      "car_manwon": 4542
+     }
+    ],
+    "issues": []
+   },
+   "files": [
+    {
+     "kind": "PDF 공고문",
+     "name": "[유니버설하우징 협동조합]SH특화형 매입임대주택(청년) 입주자 모집 공고문_20261229.pdf",
+     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=315678&fileSeq=1&fileTp=A"
+    }
+   ],
+   "notice_pdf": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=315678&fileSeq=1&fileTp=A",
+   "notice_text": 23748,
+   "office": {
+    "place": null,
+    "tel": null
+   }
+  },
+  {
+   "id": "SH-315784",
+   "org": "SH",
+   "name": "2026년 3차 청년안심주택(공공임대) 입주자 모집공고",
+   "type": "청년안심주택",
+   "youth": true,
+   "judge_type": true,
+   "region": "서울특별시",
+   "posted": "2026-12-28",
+   "close": "2027-01-27",
+   "status": null,
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?multi_itm_seq=2&seq=315784",
+   "url_mobile": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315784",
+   "schedule": [
+    {
+     "complex": null,
+     "apply_start": "2027-01-25",
+     "apply_end": "2027-01-27",
+     "docs_target": null,
+     "winner": null,
+     "rank1": false,
+     "quote": "정 ○ 공고일 : 2026.12.28.(월) 청약접수 … 2027. 01.25.(월) ~ 2027. 01.27.(수)"
+    }
+   ],
+   "complexes": [],
+   "units": [],
+   "rents": [],
+   "terms": {
+    "sh": true,
+    "kind": "청년안심주택",
+    "ref_date": "2026-12-28",
+    "income_basis": "도시근로자 월평균소득",
+    "birth_bonus": "table",
+    "prewed_ok": true,
+    "relaxed": false,
+    "homeless_relaxed": false,
+    "groups": [
+     {
+      "key": "청년",
+      "name": "청년 (3순위: 본인 소득·자산 기준)",
+      "age_min": 19,
+      "age_max": 39,
+      "homeless": "self",
+      "self_basis": true,
+      "birth_bonus": "none",
+      "income_pct": {
+       "1": 120
+      },
+      "asset_manwon": 25100,
+      "car_manwon": 4542,
+      "tier_asset": 34500,
+      "tier_note": "2순위(본인·부모 소득 합계 100% 이하·본인·부모 총자산 34,500만원 이하) 또는 1순위(생계·의료·주거급여 수급자·차상위계층 가구·보호대상 한부모가족, 소득·자산 심사 없음)면 신청할 수 있어요 (공고문 확인)"
+     },
+     {
+      "key": "신생아가구",
+      "name": "신생아가구",
+      "born_from": "2024-12-29",
+      "homeless": "household",
+      "income_pct": {
+       "2": 140,
+       "3+": 130
+      },
+      "dual_add": 70,
+      "asset_manwon": 36200,
+      "car_manwon": "none",
+      "age_min": 19,
+      "age_max": 39,
+      "asset_bonus": {
+       "10": 39600,
+       "20": 43100
+      }
+     },
+     {
+      "key": "지원대상한부모",
+      "name": "지원대상 한부모가족",
+      "exempt": true,
+      "homeless": "household",
+      "income_pct": "excluded",
+      "asset_manwon": "excluded",
+      "car_manwon": "excluded",
+      "age_min": 19,
+      "age_max": 39
+     },
+     {
+      "key": "신혼부부·한부모",
+      "name": "신혼부부·예비신혼부부·6세 이하 자녀 가구",
+      "wed_from": "2019-12-29",
+      "kid6_from": "2019-12-29",
+      "homeless": "household",
+      "income_pct": {
+       "2": 140,
+       "3+": 130
+      },
+      "dual_add": 70,
+      "asset_manwon": 36200,
+      "car_manwon": "none",
+      "age_min": 19,
+      "age_max": 39,
+      "asset_bonus": {
+       "10": 39600,
+       "20": 43100
+      }
+     },
+     {
+      "key": "혼인가구",
+      "name": "혼인가구",
+      "homeless": "household",
+      "income_pct": {
+       "2": 140,
+       "3+": 130
+      },
+      "dual_add": 70,
+      "asset_manwon": 36200,
+      "car_manwon": "none",
+      "age_min": 19,
+      "age_max": 39,
+      "asset_bonus": {
+       "10": 39600,
+       "20": 43100
+      }
+     }
+    ],
+    "issues": []
+   },
+   "files": [
+    {
+     "kind": "첨부",
+     "name": "[첨부] 청년안심주택 신청 관련 부모 범위 기준(1).pdf",
+     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=315784&fileSeq=1&fileTp=A"
+    },
+    {
+     "kind": "PDF 공고문",
+     "name": "2026년 제3차 청년안심주택 공고문.pdf",
+     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=315784&fileSeq=3&fileTp=A"
+    }
+   ],
+   "notice_pdf": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=315784&fileSeq=3&fileTp=A",
+   "notice_text": 86884,
+   "office": {
+    "place": null,
+    "tel": null
+   }
+  },
+  {
+   "id": "SH-315686",
+   "org": "SH",
+   "name": "2026년 2차 청년 매입임대주택 입주자 모집공고(2026. 12. 28.)",
+   "type": "청년 매입임대",
+   "youth": true,
+   "judge_type": false,
+   "region": "서울특별시",
+   "posted": "2026-12-28",
+   "close": "2027-01-20",
+   "status": null,
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?multi_itm_seq=2&seq=315686",
+   "url_mobile": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315686",
+   "schedule": [
+    {
+     "complex": null,
+     "apply_start": "2027-01-18",
+     "apply_end": "2027-01-20",
+     "docs_target": null,
+     "winner": null,
+     "rank1": false,
+     "quote": "청약 신청접수: 2027. 1. 18.(월) 10:00 ~ 1. 20."
+    }
+   ],
+   "complexes": [],
+   "units": [],
+   "rents": [],
+   "terms": null,
+   "files": [
+    {
+     "kind": "PDF 공고문",
+     "name": "1_ [모집공고문] 2026년 2차 청년 매입임대주택 입주자모집공고.pdf",
+     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=315686&fileSeq=1&fileTp=A"
+    },
+    {
+     "kind": "첨부",
+     "name": "2_(주택목록)2026년 2차 청년매입임대주택 입주자 모집공고(26_12_28)-홈페이지공고용.pdf",
+     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=315686&fileSeq=2&fileTp=A"
+    },
+    {
+     "kind": "첨부",
+     "name": "3_[첨부] 도면 및 사진(링크).pdf",
+     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=315686&fileSeq=3&fileTp=A"
+    },
+    {
+     "kind": "첨부",
+     "name": "4_[첨부] 청년 매입임대주택 신청 관련 부모 범위 기준.pdf",
+     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=315686&fileSeq=4&fileTp=A"
+    }
+   ],
+   "notice_pdf": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=315686&fileSeq=1&fileTp=A",
+   "notice_text": 55663,
+   "office": {
+    "place": null,
+    "tel": null
+   },
+   "notice_ai": {
+    "groups": [
+     {
+      "name": "3순위 일반",
+      "items": [
+       {
+        "k": "homeless",
+        "label": "무주택",
+        "text": "본인만 무주택(무주택자)",
+        "quote": "공고일현재(2026.12.28.)무주택자(본인)인미혼(현재혼인상태가아님)대학생,취업준비생,청년으로서"
+       },
+       {
+        "k": "asset_manwon",
+        "label": "총자산",
+        "text": "25,100만원 이하",
+        "quote": "(총자산25,100만원이하,개별자동차4,542만원이하)"
+       },
+       {
+        "k": "car_manwon",
+        "label": "자동차",
+        "text": "4,542만원 이하",
+        "quote": "(총자산25,100만원이하,개별자동차4,542만원이하)"
+       }
+      ]
+     },
+     {
+      "name": "2순위 일반",
+      "items": [
+       {
+        "k": "homeless",
+        "label": "무주택",
+        "text": "본인만 무주택(무주택자)",
+        "quote": "공고일현재(2026.12.28.)무주택자(본인)인미혼(현재혼인상태가아님)대학생,취업준비생,청년으로서"
+       },
+       {
+        "k": "income_pct",
+        "label": "소득",
+        "text": "1인 120% 이하 · 2인 110% 이하 · 3인 이상 100% 이하",
+        "quote": "기준 1인가구(+20%p) 2인가구(+10%p) 3인가구 전년도도시근로자 가구당월평균소득(원) 50%이하 2,669,354 3,519,762 4,084,215 100%이하 4,576,036 6,452,897 8,168,429"
+       },
+       {
+        "k": "asset_manwon",
+        "label": "총자산",
+        "text": "34,500만원 이하",
+        "quote": "(총자산34,500만원이하,개별자동차4,542만원이하)"
+       },
+       {
+        "k": "car_manwon",
+        "label": "자동차",
+        "text": "4,542만원 이하",
+        "quote": "(총자산34,500만원이하,개별자동차4,542만원이하)"
+       }
+      ]
+     }
+    ],
+    "need": [
+     "자격"
+    ],
+    "model": "claude-session",
+    "at": "2026-12-29 08:04"
+   }
+  },
+  {
+   "id": "SH-315392",
+   "org": "SH",
+   "name": "[토지지원 사회주택]유니버설디자인하우스_창동 입주자 모집 공고",
+   "type": "사회주택",
+   "youth": false,
+   "judge_type": true,
+   "region": "서울특별시",
+   "posted": "2026-12-28",
+   "close": "2027-01-04",
+   "status": null,
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?multi_itm_seq=2&seq=315392",
+   "url_mobile": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315392",
+   "schedule": [
+    {
+     "complex": null,
+     "apply_start": "2026-12-28",
+     "apply_end": "2027-01-04",
+     "docs_target": null,
+     "winner": null,
+     "rank1": false,
+     "quote": "11 05 입주모집 절차 1) 모집일정 입주신청기간 … 26.12.28.(월) ~ 27.01.04.(월)"
+    }
+   ],
+   "complexes": [],
+   "units": [],
+   "rents": [],
+   "terms": {
+    "sh": true,
+    "kind": "사회주택",
+    "ref_date": "2026-12-28",
+    "income_basis": "도시근로자 월평균소득",
+    "birth_bonus": "none",
+    "relaxed": false,
+    "homeless_relaxed": false,
+    "local": {
+     "sido": "서울",
+     "sigun": null,
+     "name": "서울시",
+     "others_check": "서울에 살지 않아도 서울 소재 직장·학교 등 조건(입주 후 전입)으로 신청할 수 있어요"
+    },
+    "groups": [
+     {
+      "key": "청년",
+      "name": "청년",
+      "age_min": 19,
+      "age_max": 39,
+      "homeless": "self_unclear",
+      "income_pct": {
+       "1": 120,
+       "2": 120,
+       "3+": 120
+      },
+      "asset_manwon": 25100,
+      "car_manwon": 4542,
+      "income_amt": {
+       "1": 4576000,
+       "2": 7039000,
+       "3": 9802000
+      }
+     },
+     {
+      "key": "신혼부부",
+      "name": "신혼부부(혼인 7년 이내·예비)",
+      "homeless": "self_unclear",
+      "income_pct": {
+       "1": 120,
+       "2": 120,
+       "3+": 120
+      },
+      "asset_manwon": 34500,
+      "car_manwon": 4542,
+      "wed_years": 7,
+      "prewed": true,
+      "income_amt": {
+       "1": 4576000,
+       "2": 7039000,
+       "3": 9802000
+      }
+     },
+     {
+      "key": "1인가구",
+      "name": "1인 가구",
+      "homeless": "self_unclear",
+      "income_pct": {
+       "1": 120,
+       "2": 120,
+       "3+": 120
+      },
+      "asset_manwon": 34500,
+      "car_manwon": 4542,
+      "income_amt": {
+       "1": 4576000,
+       "2": 7039000,
+       "3": 9802000
+      }
+     }
+    ],
+    "unknown_groups": [
+     "고령자"
+    ],
+    "issues": [
+     "소득 표가 도시근로자 2025 × 120% 와 다름: 1인 4,576,000원, 2인 7,039,000원, 3인 9,802,000원"
+    ]
+   },
+   "files": [
+    {
+     "kind": "PDF 공고문",
+     "name": "01_창동 모집 공고_20261228.pdf",
+     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=315392&fileSeq=1&fileTp=A"
+    }
+   ],
+   "notice_pdf": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=315392&fileSeq=1&fileTp=A",
+   "notice_text": 5777,
+   "office": {
+    "place": null,
+    "tel": null
+   }
+  },
+  {
+   "id": "SH-315262",
+   "org": "SH",
+   "name": "[토지지원 사회주택]유니버설디자인하우스_장안 입주자 모집 공고",
+   "type": "사회주택",
+   "youth": false,
+   "judge_type": true,
+   "region": "서울특별시",
+   "posted": "2026-12-28",
+   "close": "2027-01-04",
+   "status": null,
+   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?multi_itm_seq=2&seq=315262",
+   "url_mobile": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315262",
+   "schedule": [
+    {
+     "complex": null,
+     "apply_start": "2026-12-28",
+     "apply_end": "2027-01-04",
+     "docs_target": null,
+     "winner": null,
+     "rank1": false,
+     "quote": ". 9 04 입주모집 절차 1) 모집일정 입주신청기간 … 26.12.28.(월) ~ 27.01.04.(월)"
+    }
+   ],
+   "complexes": [],
+   "units": [],
+   "rents": [],
+   "terms": {
+    "sh": true,
+    "kind": "사회주택",
+    "ref_date": "2026-12-28",
+    "income_basis": "도시근로자 월평균소득",
+    "birth_bonus": "none",
+    "relaxed": false,
+    "homeless_relaxed": false,
+    "local": {
+     "sido": "서울",
+     "sigun": null,
+     "name": "서울시",
+     "others_check": "서울에 살지 않아도 서울 소재 직장·학교 등 조건(입주 후 전입)으로 신청할 수 있어요"
+    },
+    "groups": [
+     {
+      "key": "청년",
+      "name": "청년",
+      "age_min": 19,
+      "age_max": 39,
+      "homeless": "self_unclear",
+      "income_pct": {
+       "1": 120,
+       "2": 120,
+       "3+": 120
+      },
+      "asset_manwon": null,
+      "car_manwon": 4563,
+      "income_amt": {
+       "1": 4576036,
+       "2": 6572000,
+       "3": 9152000
+      },
+      "asset_typo": "2억5,4000만 원"
+     },
+     {
+      "key": "신혼부부",
+      "name": "신혼부부(혼인 7년 이내·예비)",
+      "homeless": "self_unclear",
+      "income_pct": {
+       "1": 120,
+       "2": 120,
+       "3+": 120
+      },
+      "asset_manwon": 33700,
+      "car_manwon": 4563,
+      "wed_years": 7,
+      "prewed": true,
+      "income_amt": {
+       "1": 4576036,
+       "2": 6572000,
+       "3": 9152000
+      }
+     },
+     {
+      "key": "1인가구",
+      "name": "1인 가구",
+      "homeless": "self_unclear",
+      "income_pct": {
+       "1": 120,
+       "2": 120,
+       "3+": 120
+      },
+      "asset_manwon": 33700,
+      "car_manwon": 4563,
+      "income_amt": {
+       "1": 4576036,
+       "2": 6572000,
+       "3": 9152000
+      }
+     }
+    ],
+    "unknown_groups": [
+     "고령자"
+    ],
+    "issues": [
+     "소득 표가 도시근로자 2025 × 120% 와 다름: 2인 6,572,000원, 3인 9,152,000원",
+     "청년 총자산 금액 이상(만 단위 1만 이상)"
+    ]
+   },
+   "files": [
+    {
+     "kind": "PDF 공고문",
+     "name": "01_[유니버설디자인하우스_장안] 입주자 모집공고문_26_12_28.pdf",
+     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=315262&fileSeq=1&fileTp=A"
+    }
+   ],
+   "notice_pdf": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=315262&fileSeq=1&fileTp=A",
+   "notice_text": 5962,
+   "office": {
+    "place": null,
+    "tel": null
+   }
+  },
   {
    "id": "SH-315491",
    "org": "SH",
@@ -58,6 +626,38 @@
    "office": {
     "place": null,
     "tel": null
+   },
+   "notice_ai": {
+    "groups": [
+     {
+      "name": "신혼·신생아 매입임대Ⅱ",
+      "items": [
+       {
+        "k": "homeless",
+        "label": "무주택",
+        "text": "세대원 전원 무주택(무주택세대구성원)",
+        "quote": "공고일 현재(2026. 12. 24.) 무주택세대구성원으로서 아래의 일반주택형 미리내집(신혼·신생아 매입임대주택Ⅱ) 세부 신청자격 중 하나에 해당 하고"
+       },
+       {
+        "k": "income_pct",
+        "label": "소득",
+        "text": "2인 140% 이하 · 3인 이상 130% 이하",
+        "quote": "소득 기준 2인 가구 (+10p%) 3인 가구 4인 가구 5인 가구 비고 80%이하 5,279,643 6,534,743 7 ,041,762 7 ,461,588 임대조건 : 시중시세 60% 130%이하 8,212,778 10,618,958"
+       },
+       {
+        "k": "asset_manwon",
+        "label": "총자산",
+        "text": "36,200만원 이하",
+        "quote": "총자산가액 : 36,200만원 이하 (임대의무기간이 6년인 분양전환 공공임대주택의 자산기준)"
+       }
+      ]
+     }
+    ],
+    "need": [
+     "자격"
+    ],
+    "model": "claude-session",
+    "at": "2026-12-25 09:20"
    }
   },
   {
@@ -1168,162 +1768,6 @@
    ],
    "notice_pdf": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313843&fileSeq=1&fileTp=A",
    "notice_text": 40925,
-   "office": {
-    "place": null,
-    "tel": null
-   }
-  },
-  {
-   "id": "SH-313481",
-   "org": "SH",
-   "name": "[청년형] 특화형 매입임대주택(서초구) 입주자 모집 공고(운영기관 : 마을과집 협동조합)",
-   "type": "청년 매입임대",
-   "youth": true,
-   "judge_type": true,
-   "region": "서울특별시",
-   "posted": "2026-11-23",
-   "close": "2026-11-27",
-   "status": null,
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?multi_itm_seq=2&seq=313481",
-   "url_mobile": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=313481",
-   "schedule": [
-    {
-     "complex": null,
-     "apply_start": "2026-11-23",
-     "apply_end": "2026-11-27",
-     "docs_target": null,
-     "winner": null,
-     "rank1": false,
-     "quote": "서류접수 2026.11.23. ~ 2026.11.27."
-    }
-   ],
-   "complexes": [],
-   "units": [],
-   "rents": [],
-   "terms": {
-    "sh": true,
-    "income_basis": "도시근로자 월평균소득",
-    "birth_bonus": "none",
-    "relaxed": false,
-    "homeless_relaxed": false,
-    "groups": [
-     {
-      "key": "청년",
-      "name": "청년(미혼)",
-      "age_min": 19,
-      "age_max": 39,
-      "homeless": "self",
-      "income_household": true,
-      "hh_home_scan": true,
-      "income_pct": {
-       "1": 120,
-       "2": 110,
-       "3+": 100
-      },
-      "asset_manwon": 34500,
-      "car_manwon": 4542
-     }
-    ],
-    "issues": []
-   },
-   "files": [
-    {
-     "kind": "PDF 공고문",
-     "name": "[마을과집]SH특화형 매입임대주택(청년) 입주자 모집 공고문_20261123.pdf",
-     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313481&fileSeq=1&fileTp=A"
-    }
-   ],
-   "notice_pdf": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313481&fileSeq=1&fileTp=A",
-   "notice_text": 24861,
-   "office": {
-    "place": null,
-    "tel": null
-   }
-  },
-  {
-   "id": "SH-313647",
-   "org": "SH",
-   "name": "[토지임대부 사회주택] 옥류서원 입주자 모집 공고문",
-   "type": "사회주택",
-   "youth": false,
-   "judge_type": false,
-   "region": "서울특별시",
-   "posted": "2026-11-23",
-   "close": "2026-11-30",
-   "status": null,
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?multi_itm_seq=2&seq=313647",
-   "url_mobile": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=313647",
-   "schedule": [
-    {
-     "complex": null,
-     "apply_start": "2026-11-23",
-     "apply_end": "2026-11-30",
-     "docs_target": null,
-     "winner": null,
-     "rank1": false,
-     "quote": "신청서 접수 2026.11.23(월) ~ 2026.11.30"
-    }
-   ],
-   "complexes": [],
-   "units": [],
-   "rents": [],
-   "terms": null,
-   "files": [
-    {
-     "kind": "PDF 공고문",
-     "name": "옥류서원 입주자모집공고문.pdf",
-     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313647&fileSeq=3&fileTp=A"
-    },
-    {
-     "kind": "첨부",
-     "name": "[별지1~3] 옥류서원 입주신청서양식 (261123).docx",
-     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313647&fileSeq=4&fileTp=A"
-    }
-   ],
-   "notice_pdf": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313647&fileSeq=3&fileTp=A",
-   "notice_text": 11653,
-   "office": {
-    "place": null,
-    "tel": null
-   }
-  },
-  {
-   "id": "SH-313610",
-   "org": "SH",
-   "name": "2026년 영구임대주택 예비입주자모집 공고",
-   "type": "영구임대",
-   "youth": false,
-   "judge_type": false,
-   "region": "서울특별시",
-   "posted": "2026-11-19",
-   "close": null,
-   "status": null,
-   "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?multi_itm_seq=2&seq=313610",
-   "url_mobile": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=313610",
-   "schedule": [],
-   "complexes": [],
-   "units": [],
-   "rents": [],
-   "terms": null,
-   "files": [
-    {
-     "kind": "PDF 공고문",
-     "name": "26 영구임대 예비입주자 모집공고문.pdf",
-     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313610&fileSeq=1&fileTp=A"
-    },
-    {
-     "kind": "첨부",
-     "name": "영구임대주택신청양식(2026).hwp",
-     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313610&fileSeq=2&fileTp=A"
-    },
-    {
-     "kind": "첨부",
-     "name": "26 영구임대 예비입주자 모집공고 요약본.pdf",
-     "url": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313610&fileSeq=3&fileTp=A"
-    }
-   ],
-   "notice_pdf": "https://www.i-sh.co.kr/com/file/innoFD.do?brdId=GS0401&seq=313610&fileSeq=1&fileTp=A",
-   "notice_text": 32162,
    "office": {
     "place": null,
     "tel": null

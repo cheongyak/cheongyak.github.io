@@ -73971,6 +73971,256 @@
  {
   "id": "lhrent-437",
   "fn": "lhrent",
+  "notice": "SH-315688",
+  "profile": {
+   "household": "head",
+   "selfOwn": false,
+   "spouseOwn": false,
+   "married": false,
+   "marriedOn": "",
+   "birth": "1993-05-01",
+   "hhSize": 2,
+   "hhIncomeYear": 3000,
+   "income": 3000,
+   "spouseIncome": 0,
+   "realEstate": 0,
+   "carValue": 0,
+   "cash": 3000,
+   "liquid": 0,
+   "deposit": 0,
+   "townInsurance": 0,
+   "townFinOther": 0,
+   "townOtherAsset": 0,
+   "townDebt": 0,
+   "youthAsset": 3000,
+   "kidsMinor": 1,
+   "youngestBirth": "2020-03-01",
+   "pregnant": false,
+   "homeSido": "서울",
+   "homeSigun": "",
+   "acctType": "all",
+   "hhHomes": "0",
+   "lhPreWed": false,
+   "kidsOnDeed": 1,
+   "lhSingleParent": true,
+   "shSupportSingle": true,
+   "_set": [
+    "cash",
+    "deposit",
+    "income",
+    "liquid",
+    "spouseIncome",
+    "spouseOwn"
+   ]
+  },
+  "expect": {
+   "지원대상한부모": "ok"
+  },
+  "basis": "SH 2026년 3차 청년안심주택(공공임대) 신혼부부Ⅱ 신청자격 '지원대상 한부모가족'·기타사항 '… 지원대상 한부모가족, 차상위계층은 소득·자산검증 불필요'(공고일 2026-12-28) — 지원대상 한부모 2인 · 소득 낮음"
+ },
+ {
+  "id": "lhrent-438",
+  "fn": "lhrent",
+  "notice": "SH-315688",
+  "profile": {
+   "household": "head",
+   "selfOwn": false,
+   "spouseOwn": false,
+   "married": false,
+   "marriedOn": "",
+   "birth": "1993-05-01",
+   "hhSize": 2,
+   "hhIncomeYear": 9856,
+   "income": 9856,
+   "spouseIncome": 0,
+   "realEstate": 0,
+   "carValue": 0,
+   "cash": 3000,
+   "liquid": 0,
+   "deposit": 0,
+   "townInsurance": 0,
+   "townFinOther": 0,
+   "townOtherAsset": 0,
+   "townDebt": 0,
+   "youthAsset": 3000,
+   "kidsMinor": 1,
+   "youngestBirth": "2020-03-01",
+   "pregnant": false,
+   "homeSido": "서울",
+   "homeSigun": "",
+   "acctType": "all",
+   "hhHomes": "0",
+   "lhPreWed": false,
+   "kidsOnDeed": 1,
+   "lhSingleParent": true,
+   "shSupportSingle": true,
+   "_set": [
+    "cash",
+    "deposit",
+    "income",
+    "liquid",
+    "spouseIncome",
+    "spouseOwn"
+   ]
+  },
+  "expect": {
+   "지원대상한부모": "ok"
+  },
+  "basis": "SH 2026년 3차 청년안심주택(공공임대) 신혼부부Ⅱ 신청자격 '지원대상 한부모가족'·기타사항 '… 지원대상 한부모가족, 차상위계층은 소득·자산검증 불필요'(공고일 2026-12-28) — 지원대상 한부모 2인 · 소득 2인 140% 초과(검증 면제)"
+ },
+ {
+  "id": "lhrent-439",
+  "fn": "lhrent",
+  "notice": "SH-315688",
+  "profile": {
+   "household": "head",
+   "selfOwn": false,
+   "spouseOwn": false,
+   "married": false,
+   "marriedOn": "",
+   "birth": "1993-05-01",
+   "hhSize": 2,
+   "hhIncomeYear": 3000,
+   "income": 3000,
+   "spouseIncome": 0,
+   "realEstate": 50000,
+   "carValue": 0,
+   "cash": 3000,
+   "liquid": 0,
+   "deposit": 0,
+   "townInsurance": 0,
+   "townFinOther": 0,
+   "townOtherAsset": 0,
+   "townDebt": 0,
+   "youthAsset": 3000,
+   "kidsMinor": 1,
+   "youngestBirth": "2020-03-01",
+   "pregnant": false,
+   "homeSido": "서울",
+   "homeSigun": "",
+   "acctType": "all",
+   "hhHomes": "0",
+   "lhPreWed": false,
+   "kidsOnDeed": 1,
+   "lhSingleParent": true,
+   "shSupportSingle": true,
+   "_set": [
+    "cash",
+    "deposit",
+    "income",
+    "liquid",
+    "spouseIncome",
+    "spouseOwn"
+   ]
+  },
+  "expect": {
+   "지원대상한부모": "ok"
+  },
+  "basis": "SH 2026년 3차 청년안심주택(공공임대) 신혼부부Ⅱ 신청자격 '지원대상 한부모가족'·기타사항 '… 지원대상 한부모가족, 차상위계층은 소득·자산검증 불필요'(공고일 2026-12-28) — 지원대상 한부모 · 총자산 50,000만(검증 면제)"
+ },
+ {
+  "id": "lhrent-440",
+  "fn": "lhrent",
+  "notice": "SH-315688",
+  "profile": {
+   "household": "head",
+   "selfOwn": false,
+   "spouseOwn": false,
+   "married": false,
+   "marriedOn": "",
+   "birth": "1993-05-01",
+   "hhSize": 2,
+   "hhIncomeYear": 3000,
+   "income": 3000,
+   "spouseIncome": 0,
+   "realEstate": 0,
+   "carValue": 0,
+   "cash": 3000,
+   "liquid": 0,
+   "deposit": 0,
+   "townInsurance": 0,
+   "townFinOther": 0,
+   "townOtherAsset": 0,
+   "townDebt": 0,
+   "youthAsset": 3000,
+   "kidsMinor": 1,
+   "youngestBirth": "2020-03-01",
+   "pregnant": false,
+   "homeSido": "서울",
+   "homeSigun": "",
+   "acctType": "all",
+   "hhHomes": "0",
+   "lhPreWed": false,
+   "kidsOnDeed": 1,
+   "lhSingleParent": true,
+   "shSupportSingle": false,
+   "_set": [
+    "cash",
+    "deposit",
+    "income",
+    "liquid",
+    "spouseIncome",
+    "spouseOwn"
+   ]
+  },
+  "expect": {
+   "지원대상한부모": "na"
+  },
+  "basis": "SH 2026년 3차 청년안심주택(공공임대) 신혼부부Ⅱ 신청자격 '지원대상 한부모가족'·기타사항 '… 지원대상 한부모가족, 차상위계층은 소득·자산검증 불필요'(공고일 2026-12-28) — 한부모가족 증명서 없음(지원대상 아님)"
+ },
+ {
+  "id": "lhrent-441",
+  "fn": "lhrent",
+  "notice": "SH-315688",
+  "profile": {
+   "household": "head",
+   "selfOwn": false,
+   "spouseOwn": false,
+   "married": true,
+   "marriedOn": "2024-01-01",
+   "birth": "1993-05-01",
+   "hhSize": 2,
+   "hhIncomeYear": 3000,
+   "income": 3000,
+   "spouseIncome": 0,
+   "realEstate": 0,
+   "carValue": 0,
+   "cash": 3000,
+   "liquid": 0,
+   "deposit": 0,
+   "townInsurance": 0,
+   "townFinOther": 0,
+   "townOtherAsset": 0,
+   "townDebt": 0,
+   "youthAsset": 3000,
+   "kidsMinor": 1,
+   "youngestBirth": "2020-03-01",
+   "pregnant": false,
+   "homeSido": "서울",
+   "homeSigun": "",
+   "acctType": "all",
+   "hhHomes": "0",
+   "lhPreWed": false,
+   "kidsOnDeed": 1,
+   "lhSingleParent": true,
+   "shSupportSingle": null,
+   "_set": [
+    "cash",
+    "deposit",
+    "income",
+    "liquid",
+    "spouseIncome",
+    "spouseOwn"
+   ]
+  },
+  "expect": {
+   "지원대상한부모": "na"
+  },
+  "basis": "SH 2026년 3차 청년안심주택(공공임대) 신혼부부Ⅱ 신청자격 '지원대상 한부모가족'·기타사항 '… 지원대상 한부모가족, 차상위계층은 소득·자산검증 불필요'(공고일 2026-12-28) — 혼인 중"
+ },
+ {
+  "id": "lhrent-442",
+  "fn": "lhrent",
   "notice": "LH-SYN-LOCAL",
   "profile": {
    "household": "head",
@@ -74015,7 +74265,7 @@
   "basis": "모의 공고: 거주 요건 문장을 못 읽으면 거주 요건을 '확인'으로(요건 없음으로 보지 않음) — 부산 거주"
  },
  {
-  "id": "lhrent-438",
+  "id": "lhrent-443",
   "fn": "lhrent",
   "notice": "LH-SYN-LOCAL",
   "profile": {
@@ -74061,7 +74311,7 @@
   "basis": "모의 공고: 거주 요건 문장을 못 읽으면 거주 요건을 '확인'으로(요건 없음으로 보지 않음) — 서울 거주"
  },
  {
-  "id": "lhrent-439",
+  "id": "lhrent-444",
   "fn": "lhrent",
   "notice": "LH-SYN-PUBLIC",
   "profile": {
@@ -74109,7 +74359,7 @@
   "basis": "모의 공고: 공공임대 거주지역·청약통장 요건을 못 읽으면 확인 — 경남·청약통장 있음"
  },
  {
-  "id": "lhrent-440",
+  "id": "lhrent-445",
   "fn": "lhrent",
   "notice": "LH-SYN-PUBLIC",
   "profile": {
@@ -74155,7 +74405,7 @@
   "basis": "모의 공고: 공공임대 거주지역·청약통장 요건을 못 읽으면 확인 — 통장 없음"
  },
  {
-  "id": "lhrent-441",
+  "id": "lhrent-446",
   "fn": "lhrent",
   "notice": "LH-SYN-UNCLEAR",
   "profile": {
@@ -74201,7 +74451,7 @@
   "basis": "모의 공고: 무주택 요건이 '무주택자로서'뿐이면 본인 집은 불가, 세대 0채는 가능, 그 사이는 확인 (SH 유니버설디자인하우스_장안 311375 '서울시에 거주하는 무주택자로서') — 본인 집 있음(어느 쪽으로 읽어도 불가)"
  },
  {
-  "id": "lhrent-442",
+  "id": "lhrent-447",
   "fn": "lhrent",
   "notice": "LH-SYN-UNCLEAR",
   "profile": {
@@ -74247,7 +74497,7 @@
   "basis": "모의 공고: 무주택 요건이 '무주택자로서'뿐이면 본인 집은 불가, 세대 0채는 가능, 그 사이는 확인 (SH 유니버설디자인하우스_장안 311375 '서울시에 거주하는 무주택자로서') — 세대 전체 0채(어느 쪽으로 읽어도 가능)"
  },
  {
-  "id": "lhrent-443",
+  "id": "lhrent-448",
   "fn": "lhrent",
   "notice": "LH-SYN-UNCLEAR",
   "profile": {
@@ -74294,7 +74544,7 @@
   "basis": "모의 공고: 무주택 요건이 '무주택자로서'뿐이면 본인 집은 불가, 세대 0채는 가능, 그 사이는 확인 (SH 유니버설디자인하우스_장안 311375 '서울시에 거주하는 무주택자로서') — 본인 무주택·부모님(같은 등본) 집 있음 → 확인"
  },
  {
-  "id": "lhrent-444",
+  "id": "lhrent-449",
   "fn": "lhrent",
   "notice": "LH-SYN-UNCLEAR",
   "profile": {
@@ -74340,7 +74590,7 @@
   "basis": "모의 공고: 무주택 요건이 '무주택자로서'뿐이면 본인 집은 불가, 세대 0채는 가능, 그 사이는 확인 (SH 유니버설디자인하우스_장안 311375 '서울시에 거주하는 무주택자로서') — 본인 무주택·세대 주택 1채 → 확인"
  },
  {
-  "id": "lhrent-445",
+  "id": "lhrent-450",
   "fn": "lhrent",
   "notice": "LH-SYN-UNCLEAR",
   "profile": {
@@ -74386,7 +74636,7 @@
   "basis": "모의 공고: 무주택 요건이 '무주택자로서'뿐이면 본인 집은 불가, 세대 0채는 가능, 그 사이는 확인 (SH 유니버설디자인하우스_장안 311375 '서울시에 거주하는 무주택자로서') — 본인 무주택·세대 주택 수 모름 → 확인"
  },
  {
-  "id": "lhrent-446",
+  "id": "lhrent-451",
   "fn": "lhrent",
   "notice": "LH-SYN-UNCLEAR",
   "profile": {
@@ -74432,7 +74682,7 @@
   "basis": "모의 공고: 무주택 요건이 '무주택자로서'뿐이면 본인 집은 불가, 세대 0채는 가능, 그 사이는 확인 (SH 유니버설디자인하우스_장안 311375 '서울시에 거주하는 무주택자로서') — 본인 집 모름 → 확인"
  },
  {
-  "id": "lhrent-447",
+  "id": "lhrent-452",
   "fn": "lhrent",
   "notice": "LH-SYN-ACCOUNT",
   "profile": {
@@ -74478,7 +74728,7 @@
   "basis": "모의 공고: 공공임대 청약통장 요건만 못 읽어도 확인 — 경남·통장 없음"
  },
  {
-  "id": "lhrent-448",
+  "id": "lhrent-453",
   "fn": "lhrent",
   "notice": "LH-SYN-EXCL",
   "profile": {
@@ -74524,7 +74774,7 @@
   "basis": "모의 공고: 완화 공고가 아닌데 기준을 '미적용'으로 읽으면 판정하지 않음(확인) — 소득·자산 낮음"
  },
  {
-  "id": "lhrent-449",
+  "id": "lhrent-454",
   "fn": "lhrent",
   "notice": "LH-SYN-EXCL",
   "profile": {
@@ -74570,7 +74820,7 @@
   "basis": "모의 공고: 완화 공고가 아닌데 기준을 '미적용'으로 읽으면 판정하지 않음(확인) — 소득·자산 높음"
  },
  {
-  "id": "lhrent-450",
+  "id": "lhrent-455",
   "fn": "lhrent",
   "notice": "LH-SYN-NULL",
   "profile": {
@@ -74619,7 +74869,7 @@
   "basis": "모의 공고: 기준을 못 읽은 칸·모르는 계층은 '가능'이 될 수 없음 — 기본"
  },
  {
-  "id": "lhrent-451",
+  "id": "lhrent-456",
   "fn": "lhrent",
   "notice": "LH-SYN-NULL",
   "profile": {
@@ -74668,7 +74918,7 @@
   "basis": "모의 공고: 기준을 못 읽은 칸·모르는 계층은 '가능'이 될 수 없음 — 혼인 중·맞벌이"
  },
  {
-  "id": "lhrent-452",
+  "id": "lhrent-457",
   "fn": "lhrent",
   "notice": "LH-SYN-NULL",
   "profile": {
@@ -74717,7 +74967,7 @@
   "basis": "모의 공고: 기준을 못 읽은 칸·모르는 계층은 '가능'이 될 수 없음 — 65세"
  },
  {
-  "id": "lhrent-453",
+  "id": "lhrent-458",
   "fn": "lhrent",
   "notice": "LH-SYN-NULL",
   "profile": {
@@ -74767,7 +75017,7 @@
   "basis": "모의 공고: 기준을 못 읽은 칸·모르는 계층은 '가능'이 될 수 없음 — 예비신혼부부 예"
  },
  {
-  "id": "lhrent-454",
+  "id": "lhrent-459",
   "fn": "lhrent",
   "notice": "LH-SYN-NODUAL",
   "profile": {
@@ -74814,7 +75064,7 @@
   "basis": "모의 공고: 맞벌이 가산을 못 읽으면 가산 없이 판정하고 가산이 있어야 되는 구간은 확인 · 나이 한쪽 기준만 읽으면 확인 — 31세 미혼(상한 못 읽음)"
  },
  {
-  "id": "lhrent-455",
+  "id": "lhrent-460",
   "fn": "lhrent",
   "notice": "LH-SYN-NODUAL",
   "profile": {
@@ -74861,7 +75111,7 @@
   "basis": "모의 공고: 맞벌이 가산을 못 읽으면 가산 없이 판정하고 가산이 있어야 되는 구간은 확인 · 나이 한쪽 기준만 읽으면 확인 — 맞벌이 2인 110% 초과 140% 이하(가산 못 읽음)"
  },
  {
-  "id": "lhrent-456",
+  "id": "lhrent-461",
   "fn": "lhrent",
   "notice": "LH-SYN-NODUAL",
   "profile": {
@@ -74908,7 +75158,7 @@
   "basis": "모의 공고: 맞벌이 가산을 못 읽으면 가산 없이 판정하고 가산이 있어야 되는 구간은 확인 · 나이 한쪽 기준만 읽으면 확인 — 외벌이 2인 110% 이하"
  },
  {
-  "id": "lhrent-457",
+  "id": "lhrent-462",
   "fn": "lhrent",
   "notice": "LH-2015122300020818",
   "profile": {
@@ -74954,7 +75204,7 @@
   "basis": "부산 영구임대 2015122300020818 소득 및 자산 보유기준(차목 일반 50%, 1인 70%·2인 60%, 총자산 24,500만원·자동차 4,542만원) · 모르는 칸 — 총자산 1만원 초과·출산 여부 모름"
  },
  {
-  "id": "lhrent-458",
+  "id": "lhrent-463",
   "fn": "lhrent",
   "notice": "LH-2015122300020818",
   "profile": {
@@ -75000,7 +75250,7 @@
   "basis": "부산 영구임대 2015122300020818 소득 및 자산 보유기준(차목 일반 50%, 1인 70%·2인 60%, 총자산 24,500만원·자동차 4,542만원) · 모르는 칸 — 혼인 여부 빈 글자"
  },
  {
-  "id": "lhrent-459",
+  "id": "lhrent-464",
   "fn": "lhrent",
   "notice": "LH-2015122300020806",
   "profile": {

@@ -54,6 +54,8 @@ description: 청약패스(cheongyakpass.kr, 저장소 cheongyak/cheongyak.github
 - **청약봇 /free 모델 = Sonnet 5.5 (2026-11-04~)**: `claude-sonnet-5-5` 는 temperature·top_p 를 보내면 400, 생각(adaptive thinking)이 기본으로 켜져 있어 max_tokens 는 생각+답 합계(6000), effort 는 output_config.effort. 'thinking: disabled' 도 400. 월 한도 계산은 llm.js PRICE(모델별). /chat·/v2 는 Haiku 4.5 그대로.
 - **ubuntu-latest = Ubuntu 26 (2026-11-02~)**: Playwright 1.56 `install --with-deps` 가 실패해 브라우저 검사가 통째로 안 돎(판정 검증 단계 2초) → 브라우저 쓰는 작업은 runs-on: ubuntu-24.04. Playwright 를 1.61 이상으로 올리면 되돌릴 수 있음.
 - 근거 자료 갱신(evidence-collect)으로 새 공고문 원문이 들어오면 '저장 원문 전수' 시험(resale·residence·score_ratio·pay)이 다음 아침 수집 pytest 에서 실패해 수집이 멈출 수 있다. 같은 날 손 실행 collect 는 daily-run 이 이미 있으면 pytest 까지 건너뛰어 미리 안 걸린다 → 작업 전 `git pull` 뒤 로컬 pytest 로 새 원문 실패를 먼저 본다 (10-31: 527·528·539·820013). LH 임대 계층 추가 요건 문구(notes)는 화면 lhNoteKey·LH_Q·생성기 nk 세 곳에 함께 넣어야 '답하기'가 생기고 lh_unread 가 안 걸린다
+- pytest 가 evidence/qa/lh-pdf-tools.json 을 다시 써서 ship.sh 의 `pull --rebase` 가 '받기 실패'로 멈춘다(2026-12-25 두 번) — 커밋은 로컬에 있으니 `git checkout evidence/qa/lh-pdf-tools.json && git pull --rebase origin main && git push origin HEAD:main`.
+- 같은 날 새 원문 두 건이 함께 들어와 '저장 원문 전수' 시험이 둘 다 걸리면 한 공고만 고친 커밋은 pytest 를 못 지난다 — 한 커밋으로 묶고 WORK.md 에 이유를 적는다(2026-12-25 608·652).
 - 새 '확인 필요'·'입력 필요' 문구를 만들면 바로 답하기(inline_fix)의 질문 매핑(FIX_KEYS·SP_FIX·PEND_FIX)에도 넣고 `node tools/qa/fixflow.cjs` 로 답한 뒤 판정되는지 확인한다. 사용자가 '입력했는데 계속 확인 필요'라고 하면 이 매핑부터 본다.
 - 판정 정확도 점검은 블라인드 감사로: tools/qa/audit/README.md (검토자는 공고문·법령 원문만 보고, 앱 코드·결과는 안 봄). 불일치는 원문으로 누가 맞는지 가린 뒤 앱이 틀렸을 때만 사례 추가·수정.
 - 판정 사례 기대값은 공고문 문장으로 따로 계산한다. 생성기 기본 프로필끼리 모순(예: 노부모 부양함 + 같은 등본 부모 0명)이 있으면 사례가 엉뚱하게 실패하니 먼저 의심.

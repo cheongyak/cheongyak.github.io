@@ -1904,6 +1904,17 @@ def main() -> None:
                    ("신혼 출산 1명 총자산 39,601만", dict(nw, kidsMinor=1, youngestBirth="2025-02-01", lhBirthKids=1, hhSize=3, kidsOnDeed=1, realEstate=39600 - 3000 + 1)),
                    ("신혼 자동차 6,000만(총자산에만 합산)", dict(nw, carValue=6000)), ("예비신혼부부 예", {"lhPreWed": True, "hhSize": 2, "hhIncomeYear": 5000})]:
         lh_add(YS, ["청년", "신생아가구", "신혼부부·한부모", "혼인가구"], nm, dict(sh_y, **ch), bYS)
+    # 청년안심주택 3차(315688, 공고일 2026-12-28): 신혼부부Ⅱ 기타사항 '수급자(생계·의료·주거·교육급여), 지원대상 한부모가족, 차상위계층은 소득·자산검증 불필요'
+    # — 지원대상 한부모가족(증명서)은 소득·자산을 보지 않음(소득이 높아도 소득 칸으로 막지 않음), 혼인 중이거나 미성년 자녀가 없으면 해당 없음 (2026-12-29 아침 자동 고치기)
+    YS3 = "SH-315688"
+    bYS3 = "SH 2026년 3차 청년안심주택(공공임대) 신혼부부Ⅱ 신청자격 '지원대상 한부모가족'·기타사항 '… 지원대상 한부모가족, 차상위계층은 소득·자산검증 불필요'(공고일 2026-12-28)"
+    sp1 = dict(sh_s, birth="1993-05-01", married=False, kidsMinor=1, youngestBirth="2020-03-01", hhSize=2, kidsOnDeed=1, lhSingleParent=True, shSupportSingle=True)
+    for nm, ch in [("지원대상 한부모 2인 · 소득 낮음", {"hhIncomeYear": 3000, "income": 3000}),
+                   ("지원대상 한부모 2인 · 소득 2인 140% 초과(검증 면제)", {"hhIncomeYear": yr(URB[2] * 1.4) + 1, "income": yr(URB[2] * 1.4) + 1}),
+                   ("지원대상 한부모 · 총자산 50,000만(검증 면제)", {"realEstate": 50000}),
+                   ("한부모가족 증명서 없음(지원대상 아님)", {"shSupportSingle": False}),
+                   ("혼인 중", {"married": True, "marriedOn": "2024-01-01", "shSupportSingle": None})]:
+        lh_add(YS3, ["지원대상한부모"], nm, dict(sp1, **ch), bYS3)
 
     # 공고문을 잘못 읽은 경우 모의(tests/judge/lh_synthetic.json — 정답 공고를 복사해 기준 칸을 비우거나 '미적용'으로 바꾼 것. 실제 공고 아님)
     import copy
