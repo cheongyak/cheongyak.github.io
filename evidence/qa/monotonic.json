@@ -1,15 +1,38 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "listings": 118,
  "profiles": 6,
- "info_checks": 27240,
+ "info_checks": 27252,
  "value_points": 163194,
- "violations": 0,
- "kinds": {},
- "examples": [],
+ "violations": 2,
+ "kinds": {
+  "정보↓ 가능↑ · 공고 pubLimits · b": 2
+ },
+ "examples": [
+  {
+   "kind": "정보↓ 가능↑",
+   "id": "2026000655-084.9800A",
+   "name": "고양창릉지구 S-2블록 지분적립형 분양주택",
+   "profile": 0,
+   "field": "공고 pubLimits",
+   "what": "b",
+   "before": "no",
+   "after": "ok"
+  },
+  {
+   "kind": "정보↓ 가능↑",
+   "id": "2026000655-084.9800A",
+   "name": "고양창릉지구 S-2블록 지분적립형 분양주택",
+   "profile": 3,
+   "field": "공고 pubLimits",
+   "what": "b",
+   "before": "no",
+   "after": "ok"
+  }
+ ],
  "pageErrors": [],
  "_data": {
-  "listings": "3f4094095a34",
-  "code": "b824078a48bc"
+  "listings": "514c022312e4",
+  "code": "29fbd4b0009e"
  }
 }
