@@ -1992,6 +1992,19 @@ def main() -> None:
     zv(tz, "zero-08", {"cash": 0, "liquid": 0, "deposit": 0}, ["cash", "liquid", "deposit"], {"총자산": "warn"}, "③ 2026820010 신혼희망타운 총자산 · 현금·예금·주식·보증금을 하나도 넣지 않음 → 총자산 확인")
     zv(tz, "zero-09", {"cash": 0, "liquid": 0, "deposit": 0}, [], {"총자산": "ok"}, "③ 대조: 현금 등 0원이라고 넣음 → 총자산 충족")
 
+    # ---------- 지분적립형 일반공급 소득은 면적과 관계없이 (2026-12-31 아침 자동 고치기, 2026000655 고양창릉 S-2) ----------
+    # 공고문 '다자녀가구ㆍ신혼부부ㆍ생애최초ㆍ노부모부양ㆍ신생아 특별공급 및 일반공급은 아래 <표5> … 기준을 충족하여야 합니다'(면적 조건 없음, 공공주택 특별법 시행규칙 별표 6의5),
+    # <표5> 일반공급 추첨공급(20%) '도시근로자 가구당 월평균소득액의 100% 7,533,763'(3인 이하, 원) — 금액은 원문에서 이 파일에 따로 옮겨 적는다.
+    # 84㎡ 주택형도 소득 기준이 있다: 기준을 못 읽으면(-NOLIM) 공공분양처럼 '60㎡ 초과는 기준 없음'으로 넘기지 않고 확인 필요.
+    EQ, EQ_INC3 = "2026000655-084.9800A", 7533763
+    eq = dict(pub_base, homeSido="경기", homeSigun="고양시", acctSince="2014-01-01", acctCount=30, spouseIncome=0, income=0, hhSize=3)
+    eq["_set"] = list(ZERO_ALL)
+    for y in (9040, 9041):
+        add(id=f"equity-{y}", fn="pubgen", listing=EQ, profile=dict(eq, hhIncomeYear=y), expect={"소득": "ok" if y * 10000 / 12 <= EQ_INC3 else "fail"},
+            basis=f"2026000655 <표5> 일반공급 추첨공급 100% 3인 이하 월 7,533,763원 · 외벌이 3인 세대 연 {y}만원(월 {y * 10000 / 12:,.0f}원) · 84㎡도 적용(면적 조건 없음)")
+    add(id="equity-nolim", fn="pubgen", listing=EQ + "-NOLIM", profile=dict(eq, hhIncomeYear=9040), expect={"소득": "warn"},
+        basis="2026000655 지분적립형 일반공급 소득·총자산 기준은 면적과 관계없이 적용 — 공고문에서 기준을 못 읽으면 84㎡도 확인 필요('기준 없음'으로 넘기지 않음)")
+
     OUT.write_text(json.dumps(cases, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(cases)}건 → {OUT}")
 
