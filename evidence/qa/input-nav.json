@@ -1,12 +1,12 @@
 {
- "clicks": 3415,
+ "clicks": 3455,
  "byKind": {
   "score": 282,
   "fix": 1423,
   "edit": 112,
   "restart": 7,
-  "rq": 1451,
-  "go": 140
+  "rq": 1484,
+  "go": 147
  },
  "problems": {},
  "notes": {
@@ -1158,8 +1158,29 @@
    ]
   },
   "내 조건 화면으로만 이동 (내 조건 고치기)": {
-   "n": 140,
+   "n": 147,
    "ex": [
+    {
+     "profile": "빠른 시작(미혼)",
+     "scene": "임대 2015122300021214",
+     "button": "go:me \"내 조건 고치기\"",
+     "ctx": "내 자격 (계층별 · 입력한 조건 기준) 고령자(65세 이상) 확인 필요 입력 필요 생년월일 입력 필요 답하기 입력 필요 생년월일 입력 필요 (성년자인지 확인) ",
+     "p": {
+      "homeSido": "서울",
+      "homeArea": "seoul",
+      "household": "head",
+      "headSince": "2019-01-01",
+      "selfOwn": false,
+      "married": false,
+      "acctType": "all",
+      "acctSince": "",
+      "hhHomes": "0",
+      "everWin": "none"
+     },
+     "landed": "me",
+     "focus": null,
+     "reds": []
+    },
     {
      "profile": "빠른 시작(미혼)",
      "scene": "임대 2015122300021249",
@@ -1186,27 +1207,6 @@
      "scene": "임대 2015122300021261",
      "button": "go:me \"내 조건 고치기\"",
      "ctx": "내 자격 (계층별 · 입력한 조건 기준) 청년 확인 필요 입력 필요 생년월일 입력 필요 답하기 충족 본인 무주택 입력 필요 가구원 수 입력 필요 답하기 입력 필요",
-     "p": {
-      "homeSido": "서울",
-      "homeArea": "seoul",
-      "household": "head",
-      "headSince": "2019-01-01",
-      "selfOwn": false,
-      "married": false,
-      "acctType": "all",
-      "acctSince": "",
-      "hhHomes": "0",
-      "everWin": "none"
-     },
-     "landed": "me",
-     "focus": null,
-     "reds": []
-    },
-    {
-     "profile": "빠른 시작(미혼)",
-     "scene": "임대 2015122300021262",
-     "button": "go:me \"내 조건 고치기\"",
-     "ctx": "내 자격 (계층별 · 입력한 조건 기준) 고령자(65세 이상) 확인 필요 입력 필요 생년월일 입력 필요 답하기 입력 필요 생년월일 입력 필요 (성년자인지 확인) ",
      "p": {
       "homeSido": "서울",
       "homeArea": "seoul",
