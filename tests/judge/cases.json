@@ -63771,6 +63771,645 @@
   "basis": "영종에테르자이르네 입주자모집공고 (주택관리번호 2026000628) — 저장 원문 evidence/notices/2026000628.txt — 경기 → 기타지역 50%"
  },
  {
+  "id": "region-10",
+  "fn": "region",
+  "listing": null,
+  "raw": {
+   "id": "2026000621-059.0000A",
+   "name": "의정부법조타운지구 S1블록 공공분양주택",
+   "address": "경기도 의정부시 고산동 698번지 일원 의정부법조타운 공공주택지구 내 S1블록",
+   "region": "경기",
+   "sigungu": "의정부시",
+   "sido": "경기",
+   "district": "의정부시",
+   "supply_type": "APT",
+   "house_secd": "01",
+   "house_dtl": "국민",
+   "rent_secd": "분양주택",
+   "rental": false,
+   "land_lease": false,
+   "land_rent": null,
+   "land_rent_rate": null,
+   "special_apply": "2026-12-15",
+   "special_apply_end": "2026-12-16",
+   "kind": "일반분양 (특별공급·1순위)",
+   "category": "general",
+   "target": null,
+   "unit": "59A",
+   "area": 59.0,
+   "households": 49,
+   "complex": {
+    "households": 354,
+    "buildings": 7,
+    "single": "no",
+    "status": "확인",
+    "src": "모집공고문 공급규모",
+    "quote": "․공급대상 및 공급가격 등 1. 공급규모 ■ 의정부법조타운 S1블록 : 공공분양주택 13∼25층 7개동 전용면적 84㎡ 이하 354세대 2. 공급대상 ※ 금회 공급되는 주택은 전세대 발코니 확장형으로 시공되며, 발코"
+   },
+   "mc_quota": {
+    "buckets": [
+     {
+      "name": "경기도",
+      "pct": 50,
+      "regions": [
+       "경기"
+      ],
+      "rest_months": 0
+     },
+     {
+      "name": "기타지역(수도권)",
+      "pct": 50,
+      "regions": [
+       "서울",
+       "인천"
+      ]
+     }
+    ]
+   },
+   "youth": null,
+   "resale": {
+    "base": "당첨자 발표일",
+    "forbidden": false,
+    "months": 36,
+    "none": false,
+    "passed": false,
+    "registration": false,
+    "until_reg": false
+   },
+   "score_ratio": null,
+   "pub_limits": {
+    "area_max": 60,
+    "cap": [
+     100,
+     200
+    ],
+    "car": 4542,
+    "priority": [
+     100,
+     140
+    ],
+    "real_estate": 21550
+   },
+   "residence": {
+    "area": {
+     "name": "의정부시",
+     "sigungu": "의정부시"
+    },
+    "months": 0,
+    "since": null,
+    "quota": {
+     "해당": 100,
+     "기타": 0
+    },
+    "others": [
+     "서울",
+     "경기",
+     "인천"
+    ]
+   },
+   "special_units": {
+    "newborn": 38,
+    "newlywed": 19,
+    "first": 29,
+    "multichild": 19,
+    "elder": 6,
+    "agency": 29,
+    "relocated": 0,
+    "youth": 0,
+    "etc": 4,
+    "total": 144
+   },
+   "notice": "2026-12-04",
+   "apply": "2026-12-15",
+   "apply_end": "2026-12-18",
+   "winner": "2027-01-06",
+   "contract": "2027-03-25",
+   "balance": null,
+   "move_in": "2030-08",
+   "price": 4.4807,
+   "ext": 0.0,
+   "pay_ratio": {
+    "balance": 0.3,
+    "contract": 0.1,
+    "mid": 0.6
+   },
+   "contract_split": null,
+   "contract_rate": 0.1,
+   "mid_rate": 0.6,
+   "mkt_low": 3.6,
+   "mkt_base": 3.68,
+   "mkt_count": 5,
+   "mkt_direct_excluded": 0,
+   "jeonse": 2.88,
+   "capital": true,
+   "regulated": false,
+   "reg_kind": "비규제",
+   "land_permit": false,
+   "price_cap": true,
+   "residence_duty": null,
+   "duty_from": null,
+   "duty_silent": true,
+   "jeonse_weak": false,
+   "unregistered": true,
+   "need_head": false,
+   "need_account": true,
+   "limits": [
+    [
+     "재당첨 제한",
+     "10년"
+    ],
+    [
+     "실거주 의무",
+     "공고문 확인"
+    ],
+    [
+     "전매 제한",
+     "3년 (~30.01.06)"
+    ]
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000621&pblancNo=2026000621",
+   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69935454",
+   "from_notice": [
+    "1순위 가입기간",
+    "납입 인정 횟수",
+    "다자녀 지역 배정",
+    "세대주 요건",
+    "계약금 비율",
+    "분양가상한제",
+    "공공 일반공급 소득·자산",
+    "전매 제한",
+    "거주 지역 요건",
+    "재당첨 제한",
+    "접수 일정"
+   ],
+   "geo": {
+    "lat": 37.72723,
+    "lng": 127.098606,
+    "precision": "exact",
+    "query": "경기도 의정부시 고산동 698",
+    "matched": "경기도 의정부시 고산동 698",
+    "source": "네이버 클라우드 플랫폼 Geocoding"
+   },
+   "account_months": 12,
+   "deposit_count": 12,
+   "map_query": "경기도 의정부시 고산동 698",
+   "sample": false
+  },
+  "profile": {
+   "homeSido": "경기",
+   "homeSigun": "의정부시",
+   "areaSince": "2015-01-01",
+   "sidoOwnSince": "2015-01-01",
+   "sidoSince": "2015-01-01",
+   "_set": [
+    "spouseOwn",
+    "spouseIncome",
+    "spouseLoan",
+    "recentWin",
+    "acctAmount",
+    "cash",
+    "liquid",
+    "deposit",
+    "income",
+    "loanMonthly"
+   ]
+  },
+  "expect": {
+   "s": "ok",
+   "v": "해당지역",
+   "pct": 100,
+   "few": false,
+   "reach": 19
+  },
+  "basis": "의정부법조타운지구 S1블록 공공분양주택 입주자모집공고 (주택관리번호 2026000621) — 저장 원문 evidence/notices/2026000621.txt — 의정부시 거주(거주기간 요건 없음) → 해당지역 100%, 신혼부부 19세대 전체"
+ },
+ {
+  "id": "region-11",
+  "fn": "region",
+  "listing": null,
+  "raw": {
+   "id": "2026000621-059.0000A",
+   "name": "의정부법조타운지구 S1블록 공공분양주택",
+   "address": "경기도 의정부시 고산동 698번지 일원 의정부법조타운 공공주택지구 내 S1블록",
+   "region": "경기",
+   "sigungu": "의정부시",
+   "sido": "경기",
+   "district": "의정부시",
+   "supply_type": "APT",
+   "house_secd": "01",
+   "house_dtl": "국민",
+   "rent_secd": "분양주택",
+   "rental": false,
+   "land_lease": false,
+   "land_rent": null,
+   "land_rent_rate": null,
+   "special_apply": "2026-12-15",
+   "special_apply_end": "2026-12-16",
+   "kind": "일반분양 (특별공급·1순위)",
+   "category": "general",
+   "target": null,
+   "unit": "59A",
+   "area": 59.0,
+   "households": 49,
+   "complex": {
+    "households": 354,
+    "buildings": 7,
+    "single": "no",
+    "status": "확인",
+    "src": "모집공고문 공급규모",
+    "quote": "․공급대상 및 공급가격 등 1. 공급규모 ■ 의정부법조타운 S1블록 : 공공분양주택 13∼25층 7개동 전용면적 84㎡ 이하 354세대 2. 공급대상 ※ 금회 공급되는 주택은 전세대 발코니 확장형으로 시공되며, 발코"
+   },
+   "mc_quota": {
+    "buckets": [
+     {
+      "name": "경기도",
+      "pct": 50,
+      "regions": [
+       "경기"
+      ],
+      "rest_months": 0
+     },
+     {
+      "name": "기타지역(수도권)",
+      "pct": 50,
+      "regions": [
+       "서울",
+       "인천"
+      ]
+     }
+    ]
+   },
+   "youth": null,
+   "resale": {
+    "base": "당첨자 발표일",
+    "forbidden": false,
+    "months": 36,
+    "none": false,
+    "passed": false,
+    "registration": false,
+    "until_reg": false
+   },
+   "score_ratio": null,
+   "pub_limits": {
+    "area_max": 60,
+    "cap": [
+     100,
+     200
+    ],
+    "car": 4542,
+    "priority": [
+     100,
+     140
+    ],
+    "real_estate": 21550
+   },
+   "residence": {
+    "area": {
+     "name": "의정부시",
+     "sigungu": "의정부시"
+    },
+    "months": 0,
+    "since": null,
+    "quota": {
+     "해당": 100,
+     "기타": 0
+    },
+    "others": [
+     "서울",
+     "경기",
+     "인천"
+    ]
+   },
+   "special_units": {
+    "newborn": 38,
+    "newlywed": 19,
+    "first": 29,
+    "multichild": 19,
+    "elder": 6,
+    "agency": 29,
+    "relocated": 0,
+    "youth": 0,
+    "etc": 4,
+    "total": 144
+   },
+   "notice": "2026-12-04",
+   "apply": "2026-12-15",
+   "apply_end": "2026-12-18",
+   "winner": "2027-01-06",
+   "contract": "2027-03-25",
+   "balance": null,
+   "move_in": "2030-08",
+   "price": 4.4807,
+   "ext": 0.0,
+   "pay_ratio": {
+    "balance": 0.3,
+    "contract": 0.1,
+    "mid": 0.6
+   },
+   "contract_split": null,
+   "contract_rate": 0.1,
+   "mid_rate": 0.6,
+   "mkt_low": 3.6,
+   "mkt_base": 3.68,
+   "mkt_count": 5,
+   "mkt_direct_excluded": 0,
+   "jeonse": 2.88,
+   "capital": true,
+   "regulated": false,
+   "reg_kind": "비규제",
+   "land_permit": false,
+   "price_cap": true,
+   "residence_duty": null,
+   "duty_from": null,
+   "duty_silent": true,
+   "jeonse_weak": false,
+   "unregistered": true,
+   "need_head": false,
+   "need_account": true,
+   "limits": [
+    [
+     "재당첨 제한",
+     "10년"
+    ],
+    [
+     "실거주 의무",
+     "공고문 확인"
+    ],
+    [
+     "전매 제한",
+     "3년 (~30.01.06)"
+    ]
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000621&pblancNo=2026000621",
+   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69935454",
+   "from_notice": [
+    "1순위 가입기간",
+    "납입 인정 횟수",
+    "다자녀 지역 배정",
+    "세대주 요건",
+    "계약금 비율",
+    "분양가상한제",
+    "공공 일반공급 소득·자산",
+    "전매 제한",
+    "거주 지역 요건",
+    "재당첨 제한",
+    "접수 일정"
+   ],
+   "geo": {
+    "lat": 37.72723,
+    "lng": 127.098606,
+    "precision": "exact",
+    "query": "경기도 의정부시 고산동 698",
+    "matched": "경기도 의정부시 고산동 698",
+    "source": "네이버 클라우드 플랫폼 Geocoding"
+   },
+   "account_months": 12,
+   "deposit_count": 12,
+   "map_query": "경기도 의정부시 고산동 698",
+   "sample": false
+  },
+  "profile": {
+   "homeSido": "경기",
+   "homeSigun": "수원시",
+   "areaSince": "2015-01-01",
+   "sidoOwnSince": "2015-01-01",
+   "sidoSince": "2015-01-01",
+   "_set": [
+    "spouseOwn",
+    "spouseIncome",
+    "spouseLoan",
+    "recentWin",
+    "acctAmount",
+    "cash",
+    "liquid",
+    "deposit",
+    "income",
+    "loanMonthly"
+   ]
+  },
+  "expect": {
+   "s": "ok",
+   "v": "기타지역",
+   "pct": 0,
+   "few": true,
+   "reach": null
+  },
+  "basis": "의정부법조타운지구 S1블록 공공분양주택 입주자모집공고 (주택관리번호 2026000621) — 저장 원문 evidence/notices/2026000621.txt — 경기 수원 → 기타지역 몫 0% — 해당지역 미달 물량만"
+ },
+ {
+  "id": "region-12",
+  "fn": "region",
+  "listing": null,
+  "raw": {
+   "id": "2026000621-059.0000A",
+   "name": "의정부법조타운지구 S1블록 공공분양주택",
+   "address": "경기도 의정부시 고산동 698번지 일원 의정부법조타운 공공주택지구 내 S1블록",
+   "region": "경기",
+   "sigungu": "의정부시",
+   "sido": "경기",
+   "district": "의정부시",
+   "supply_type": "APT",
+   "house_secd": "01",
+   "house_dtl": "국민",
+   "rent_secd": "분양주택",
+   "rental": false,
+   "land_lease": false,
+   "land_rent": null,
+   "land_rent_rate": null,
+   "special_apply": "2026-12-15",
+   "special_apply_end": "2026-12-16",
+   "kind": "일반분양 (특별공급·1순위)",
+   "category": "general",
+   "target": null,
+   "unit": "59A",
+   "area": 59.0,
+   "households": 49,
+   "complex": {
+    "households": 354,
+    "buildings": 7,
+    "single": "no",
+    "status": "확인",
+    "src": "모집공고문 공급규모",
+    "quote": "․공급대상 및 공급가격 등 1. 공급규모 ■ 의정부법조타운 S1블록 : 공공분양주택 13∼25층 7개동 전용면적 84㎡ 이하 354세대 2. 공급대상 ※ 금회 공급되는 주택은 전세대 발코니 확장형으로 시공되며, 발코"
+   },
+   "mc_quota": {
+    "buckets": [
+     {
+      "name": "경기도",
+      "pct": 50,
+      "regions": [
+       "경기"
+      ],
+      "rest_months": 0
+     },
+     {
+      "name": "기타지역(수도권)",
+      "pct": 50,
+      "regions": [
+       "서울",
+       "인천"
+      ]
+     }
+    ]
+   },
+   "youth": null,
+   "resale": {
+    "base": "당첨자 발표일",
+    "forbidden": false,
+    "months": 36,
+    "none": false,
+    "passed": false,
+    "registration": false,
+    "until_reg": false
+   },
+   "score_ratio": null,
+   "pub_limits": {
+    "area_max": 60,
+    "cap": [
+     100,
+     200
+    ],
+    "car": 4542,
+    "priority": [
+     100,
+     140
+    ],
+    "real_estate": 21550
+   },
+   "residence": {
+    "area": {
+     "name": "의정부시",
+     "sigungu": "의정부시"
+    },
+    "months": 0,
+    "since": null,
+    "quota": {
+     "해당": 100,
+     "기타": 0
+    },
+    "others": [
+     "서울",
+     "경기",
+     "인천"
+    ]
+   },
+   "special_units": {
+    "newborn": 38,
+    "newlywed": 19,
+    "first": 29,
+    "multichild": 19,
+    "elder": 6,
+    "agency": 29,
+    "relocated": 0,
+    "youth": 0,
+    "etc": 4,
+    "total": 144
+   },
+   "notice": "2026-12-04",
+   "apply": "2026-12-15",
+   "apply_end": "2026-12-18",
+   "winner": "2027-01-06",
+   "contract": "2027-03-25",
+   "balance": null,
+   "move_in": "2030-08",
+   "price": 4.4807,
+   "ext": 0.0,
+   "pay_ratio": {
+    "balance": 0.3,
+    "contract": 0.1,
+    "mid": 0.6
+   },
+   "contract_split": null,
+   "contract_rate": 0.1,
+   "mid_rate": 0.6,
+   "mkt_low": 3.6,
+   "mkt_base": 3.68,
+   "mkt_count": 5,
+   "mkt_direct_excluded": 0,
+   "jeonse": 2.88,
+   "capital": true,
+   "regulated": false,
+   "reg_kind": "비규제",
+   "land_permit": false,
+   "price_cap": true,
+   "residence_duty": null,
+   "duty_from": null,
+   "duty_silent": true,
+   "jeonse_weak": false,
+   "unregistered": true,
+   "need_head": false,
+   "need_account": true,
+   "limits": [
+    [
+     "재당첨 제한",
+     "10년"
+    ],
+    [
+     "실거주 의무",
+     "공고문 확인"
+    ],
+    [
+     "전매 제한",
+     "3년 (~30.01.06)"
+    ]
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000621&pblancNo=2026000621",
+   "notice_pdf": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69935454",
+   "from_notice": [
+    "1순위 가입기간",
+    "납입 인정 횟수",
+    "다자녀 지역 배정",
+    "세대주 요건",
+    "계약금 비율",
+    "분양가상한제",
+    "공공 일반공급 소득·자산",
+    "전매 제한",
+    "거주 지역 요건",
+    "재당첨 제한",
+    "접수 일정"
+   ],
+   "geo": {
+    "lat": 37.72723,
+    "lng": 127.098606,
+    "precision": "exact",
+    "query": "경기도 의정부시 고산동 698",
+    "matched": "경기도 의정부시 고산동 698",
+    "source": "네이버 클라우드 플랫폼 Geocoding"
+   },
+   "account_months": 12,
+   "deposit_count": 12,
+   "map_query": "경기도 의정부시 고산동 698",
+   "sample": false
+  },
+  "profile": {
+   "homeSido": "서울",
+   "homeSigun": "",
+   "areaSince": "2015-01-01",
+   "sidoOwnSince": "2015-01-01",
+   "sidoSince": "2015-01-01",
+   "_set": [
+    "spouseOwn",
+    "spouseIncome",
+    "spouseLoan",
+    "recentWin",
+    "acctAmount",
+    "cash",
+    "liquid",
+    "deposit",
+    "income",
+    "loanMonthly"
+   ]
+  },
+  "expect": {
+   "s": "ok",
+   "v": "기타지역",
+   "pct": 0,
+   "few": true,
+   "reach": null
+  },
+  "basis": "의정부법조타운지구 S1블록 공공분양주택 입주자모집공고 (주택관리번호 2026000621) — 저장 원문 evidence/notices/2026000621.txt — 서울 → 기타지역(수도권) 몫 0% — 해당지역 미달 물량만"
+ },
+ {
   "id": "lhrent-229",
   "fn": "lhrent",
   "notice": "SH-310650",

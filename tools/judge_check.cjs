@@ -64,7 +64,7 @@ const results = await page.evaluate(({ cases, listings, lhNotices }) => {
         try { const L2 = fromApi(c.raw), inc = eok((p.income || 0) + (p.married ? (p.spouseIncome || 0) : 0)), D = dsrDetail(L2, p, inc), has = L2.mktBase > 0;
           const P = policyLoan(c.key, L2, p, D, has ? Math.min(L2.price, L2.mktBase) : L2.price, has ? Math.max(L2.price, L2.mktBase) : L2.price, L2.area, c.asOf);
           got = P.ok ? { ok: true, cap: Math.round(P.cap * 10000), ltv: Math.round(P.ltv * 100), dti: Math.round(P.dti * 100), loan: Math.round(P.loan * 10000) } : { ok: false, cap: null, ltv: null, dti: null, loan: 0 }; } finally { S.loan = LN0; } }
-      else if (c.fn === 'region') { const L2 = fromApi(c.raw), r = residenceItem(L2, p), w = wsRegion(L2, p, 'newlywed'); got = { s: r.s, v: r.v.startsWith(c.expect.v) ? c.expect.v : r.v, pct: w ? w.pct : null, ...('few' in c.expect ? { few: /기회가 적어요/.test(r.note) } : {}) }; }   /* 지역별 배정 비율: 어느 몫인지·노릴 수 있는 몫 % (2026-12-21) */
+      else if (c.fn === 'region') { const L2 = fromApi(c.raw), r = residenceItem(L2, p), w = wsRegion(L2, p, 'newlywed'); got = { s: r.s, v: r.v.startsWith(c.expect.v) ? c.expect.v : r.v, pct: w ? w.pct : null, ...('few' in c.expect ? { few: /기회가 적어요/.test(r.note) } : {}), ...('reach' in c.expect ? { reach: wsPlan(L2, p, { type:'newlywed', pub: L2.houseDtl === '국민', stage:null }).reach } : {}) }; }   /* 지역별 배정 비율: 어느 몫인지·노릴 수 있는 몫 % (2026-12-21) */
       else if (c.fn === 'duty') got = { s: jeonseCheck(fromApi(c.raw)).status };   /* 실거주 의무 → 전세 가능 여부 (사례에 공고 원자료를 함께 둔다, 2026-11-11) */
       else if (c.fn === 'residence') { const r = residenceItem(L, p); got = { s: r.s, v: r.v.startsWith(c.expect.v) ? c.expect.v : r.v }; }
     } catch (e) { got = { error: e.message }; }
