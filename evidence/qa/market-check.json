@@ -1,9 +1,28 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "checked": 8,
  "fails": 0,
  "comps_checked": 57,
  "items": [
+  {
+   "id": "2026930052-084.9807B",
+   "name": "평택지제역자이",
+   "lawd": "41220",
+   "app": {
+    "mkt_basis": "same_complex",
+    "mkt_base": 7.75,
+    "mkt_low": 7.47,
+    "mkt_count": 12
+   },
+   "raw": {
+    "basis": "same_complex",
+    "base": 7.75,
+    "low": 7.47,
+    "count": 12
+   },
+   "comps": 8,
+   "bad": []
+  },
   {
    "id": "2026930054-042.7600C",
    "name": "동작 보라매역 프리센트",
@@ -136,28 +155,9 @@
    },
    "comps": 8,
    "bad": []
-  },
-  {
-   "id": "2026000534-084.9840A",
-   "name": "천안역 파크드림 리센트",
-   "lawd": "44133",
-   "app": {
-    "mkt_basis": "near_newbuild",
-    "mkt_base": 3.8,
-    "mkt_low": 3.71,
-    "mkt_count": 18
-   },
-   "raw": {
-    "basis": "near_newbuild",
-    "base": 3.8,
-    "low": 3.71,
-    "count": 18
-   },
-   "comps": 8,
-   "bad": []
   }
  ],
  "_data": {
-  "listings": "3e6e266c9aac"
+  "listings": "9aaa028e5ddc"
  }
 }
